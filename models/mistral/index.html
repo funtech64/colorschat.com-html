@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Mistral Models — Efficient Private AI for Teams That Value European Data Standards | NoCloudGPT</title>
+  <meta name="description" content="Deploy Mistral, Mistral Nemo, Mistral Small, or Mistral Large privately with NoCloudGPT. Europe's leading open-weight AI family runs on your own server — no data leaves your infrastructure.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/mistral/">
+  <meta property="og:title" content="Mistral — Private AI for Teams That Value European Data Standards | NoCloudGPT">
+  <meta property="og:description" content="Run Mistral Nemo, Mistral Small, or Mistral Large on your own infrastructure. Long-context document work, coding support, and multilingual AI — fully private.">
+  <meta property="og:image" content="/models/mistral/og.webp">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <a href="/models/" class="text-sm font-semibold text-cyan-300 hover:text-cyan-200">← Back to model catalog</a>
+            <!-- INTERNAL: hero.webp sourced from https://ollama.com/library/mistral -->
+      <a href="https://ollama.com/library/mistral" target="_blank" rel="noopener noreferrer" class="inline-block">
+<img
+        src="/models/mistral/hero.webp"
+        alt="Mistral model family — European open AI privately deployed with NoCloudGPT"
+        width="1200"
+        height="600"
+        class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/mistral" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+      <div class="mt-8 mb-6 flex h-28 w-full max-w-xs items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900 text-sm text-slate-500" style="display:none;">
+      </div>
+
+      <p class="text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">Mistral Model Family</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">
+        Europe's Leading Open AI Running Entirely on Your Infrastructure
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg text-slate-300">
+        Mistral AI's open-weight models combine strong general capability, long-context document
+        handling, and European data sovereignty design — all deployable on your own server with
+        Ollama and OpenWebUI. No inference routed through third-party APIs by default.
+      </p>
+      <p class="mt-4 max-w-3xl text-slate-400">
+        The Mistral family covers every major use case: a compact 7B model for fast daily
+        assistants, a 12B long-context workhorse for document-heavy teams, a 22B professional
+        model for complex analysis, and the Mixtral MoE architecture for high-capability
+        deployments on mid-range hardware.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/models/quote.html"
+           class="rounded-xl bg-cyan-300 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-200">
+          Build your deployment quote
+        </a>
+        <a href="/models/deploy/lightsail-guide.html"
+           class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">
+          Start the 90-day pilot
+        </a>
+        <a href="/models/deploy/on-premise.html"
+           class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">
+          Request on-premise installation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAIN CONTENT + SIDEBAR
+  ============================================================ -->
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <div class="grid gap-10 lg:grid-cols-[1.55fr_0.95fr]">
+
+      <!-- ── LEFT COLUMN ── -->
+      <div class="space-y-14">
+
+        <!-- SECTION 1: What this model family is -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">What this model family is</p>
+          <h2 class="mt-3 text-3xl font-black">A Complete Tiered AI Family From Everyday Assistants to Production-Grade Reasoning</h2>
+          <p class="mt-5 text-slate-300">
+            Mistral AI's open-weight models are among the most capable and well-licensed in the
+            open AI landscape. The family covers an unusually wide range: compact 7B–12B models
+            for fast daily use, a 22B model that sits between efficiency and frontier performance,
+            a Mixture-of-Experts architecture (Mixtral) that provides large-model capability at
+            smaller compute cost, and a 123B flagship when maximum quality is non-negotiable.
+          </p>
+          <p class="mt-4 text-slate-300">
+            Every Mistral model in the standard family is released under the Apache 2.0 license —
+            one of the most permissive commercial licenses in the open-weight AI space. This
+            matters for legal and procurement teams reviewing AI deployment: Apache 2.0 permits
+            unrestricted commercial use, redistribution, and integration without royalty obligations.
+            NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.
+            before production deployment, as newer releases may carry updated terms.
+          </p>
+
+          <!-- Model line cards -->
+          <div class="mt-8 grid gap-5 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-cyan-500/30 bg-cyan-950/40 p-6">
+              <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Mistral 7B / Ministral 8B</p>
+              <h3 class="mt-2 text-lg font-bold text-white">Fast everyday assistant</h3>
+              <p class="mt-3 text-sm text-slate-300">
+                The entry-point Mistral models. Run on an 8 GB instance or consumer GPU.
+                Best for high-volume, low-complexity workflows: email drafting, summarization,
+                quick Q&amp;A, and single-user interactive assistants.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-emerald-500/30 bg-emerald-950/40 p-6">
+              <p class="text-xs font-bold uppercase tracking-widest text-emerald-300">Mistral Nemo 12B</p>
+              <h3 class="mt-2 text-lg font-bold text-white">Long-context production workhorse</h3>
+              <p class="mt-3 text-sm text-slate-300">
+                128K context window. The most widely deployed Mistral model for professional
+                document work. Entire contracts, earnings reports, or codebases fit in a single
+                context. Developed jointly with NVIDIA. Apache 2.0 license.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-violet-500/30 bg-violet-950/40 p-6">
+              <p class="text-xs font-bold uppercase tracking-widest text-violet-300">Mistral Small 22B</p>
+              <h3 class="mt-2 text-lg font-bold text-white">Professional-grade analysis and reasoning</h3>
+              <p class="mt-3 text-sm text-slate-300">
+                The enterprise balance point. Significantly stronger reasoning than 12B models
+                while remaining practical on professional GPU hardware. The right choice when
+                Nemo starts to show limits on complex tasks.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-amber-500/30 bg-amber-950/40 p-6">
+              <p class="text-xs font-bold uppercase tracking-widest text-amber-300">Pixtral 12B</p>
+              <h3 class="mt-2 text-lg font-bold text-white">Vision and document image analysis</h3>
+              <p class="mt-3 text-sm text-slate-300">
+                Mistral's multimodal model. Processes images alongside text — scanned contracts,
+                financial charts, engineering diagrams, and OCR-style document extraction.
+                128K context, Apache 2.0. Covered in detail on its own page.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 2: Who developed it -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who developed it</p>
+          <h2 class="mt-3 text-3xl font-black">Mistral AI</h2>
+          <!-- INTERNAL: Verify /assets/models/mistral/mistral-developer.webp — 320×80 recommended before publishing. -->
+          <div class="mt-6 flex h-20 w-full max-w-xs items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900 text-sm text-slate-500">
+          </div>
+
+          <p class="mt-6 text-slate-300">
+            Mistral AI is a Paris-based AI company founded in 2023 by former researchers from Meta
+            AI and Google DeepMind. The company has established itself as the leading European
+            AI laboratory focused on open-weight models. Mistral is notable for consistently
+            releasing genuinely capable models under permissive licenses rather than using openness
+            as a marketing term for restricted releases.
+          </p>
+          <p class="mt-4 text-slate-300">
+            Operating under European data protection principles by design, Mistral's model releases
+            are particularly attractive to organizations working under GDPR, or those who prefer
+            that the AI infrastructure they depend on is developed and maintained under EU legal
+            frameworks rather than US tech company policies.
+          </p>
+          <p class="mt-4 text-slate-300">
+            NoCloudGPT is an independent deployment service. We are not affiliated with,
+            endorsed by, or partnered with Mistral AI. We help businesses deploy Mistral models
+            on their own infrastructure using Ollama and open-source tooling.
+          </p>
+        </section>
+
+        <!-- SECTION 3: Why teams choose it -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Why teams choose it</p>
+          <h2 class="mt-3 text-3xl font-black">Five Reasons Teams Choose Mistral for Private Deployment</h2>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">1. Apache 2.0 — the clearest commercial license</h3>
+              <p class="mt-3 text-slate-400">
+                Most Mistral models carry Apache 2.0 licensing, which legal and procurement teams
+                can approve without lengthy review. No royalties, no usage restrictions, no
+                community-license edge cases. For commercial integrations, this is a significant
+                practical advantage over Llama's custom license.
+                NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">2. Long-context document handling with Nemo</h3>
+              <p class="mt-3 text-slate-400">
+                Mistral Nemo's 128K context window means you can feed entire contracts, annual
+                reports, or codebase files into a single context without chunking. For legal,
+                finance, and engineering teams, this changes how AI-assisted document work
+                actually functions.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">3. European compliance alignment</h3>
+              <p class="mt-3 text-slate-400">
+                For European organizations, running Mistral privately means both the model
+                development and the data processing stay within European legal frameworks.
+                Combined with on-premise deployment, this creates a defensible compliance
+                architecture for GDPR Article 9 sensitive data.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">4. Strong multilingual capability</h3>
+              <p class="mt-3 text-slate-400">
+                Mistral models perform notably well across European languages — French, Spanish,
+                German, Italian — making them a practical choice for international businesses
+                with multilingual documentation or customer communication needs.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 md:col-span-2">
+              <h3 class="text-lg font-bold text-cyan-200">5. A clear upgrade path without switching families</h3>
+              <p class="mt-3 text-slate-400">
+                Start with Mistral 7B for fast pilots, move to Nemo 12B for production document
+                work, step up to Mistral Small 22B when analysis quality demands it. Each tier
+                runs the same tooling, the same system prompts, and the same Ollama configuration.
+                Your investment in workflow design transfers across the family.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- SECTION: Who this model family is for -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who this model family is for</p>
+          <h2 class="mt-3 text-3xl font-black">Four Perspectives on Deploying This Family</h2>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">👤</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Personal use</span>
+              </div>
+              <h3 class="text-base font-bold text-cyan-200">Long-document assistant for anyone who reads a lot</h3>
+              <p class="mt-2 text-sm text-slate-400">Mistral Nemo 12B's 128K context window handles full documents — entire contracts, full research papers, long meeting transcripts — without the chunking problems that limit smaller-context models. For individuals who regularly need to query, summarize, or analyze lengthy texts, this context capacity is practically significant, not just a spec on paper.</p>
+              
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🏢</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Business &amp; team use</span>
+              </div>
+              <h3 class="text-base font-bold text-cyan-200">Professional services firms and European businesses</h3>
+              <p class="mt-2 text-sm text-slate-400">Mistral's combination of strong multilingual European language performance and EU-based development makes it a natural fit for European organizations. Nemo 12B covers most professional document work at Standard AI hardware cost. For legal, finance, and consulting teams, the Apache 2.0 license removes the license review burden that other families create.</p>
+              
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">⚙️</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Developer &amp; technical use</span>
+              </div>
+              <h3 class="text-base font-bold text-cyan-200">Commercial integrations and agentic pipelines at any hardware tier</h3>
+              <p class="mt-2 text-sm text-slate-400">Apache 2.0 across the core Mistral family means no legal friction for commercial product integration. Function calling support in Nemo, Small, and Large enables reliable tool-calling agents. The consistent family structure — each tier in the same family with the same API patterns — lets developers build once and scale hardware independently.</p>
+              <p class="mt-2 text-xs text-slate-500 italic">Mistral Large uses a Research License, not Apache 2.0 — verify terms before commercial deployment of the flagship model.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🔬</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Data science &amp; research</span>
+              </div>
+              <h3 class="text-base font-bold text-cyan-200">Architecture research and efficient transformer studies</h3>
+              <p class="mt-2 text-sm text-slate-400">Mistral's sliding window attention, grouped query attention, and early MoE contributions (Mixtral) are well-documented innovations in transformer efficiency. For teams studying model architecture, Mistral's technical papers are specific, citable, and historically significant in the efficiency-quality literature.</p>
+              
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Best-fit workloads -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Best-fit workloads</p>
+          <h2 class="mt-3 text-3xl font-black">What to Use Mistral For</h2>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Long-document analysis and contract review</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Mistral Nemo's 128K context handles entire contract packages, financial reports,
+                and regulatory filings in a single prompt. Legal and finance teams use it for
+                clause extraction, risk flagging, and structured document summarization without
+                chunking workflows that lose cross-document context.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">European multilingual business work</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Correspondence, translation assistance, and documentation across French, Spanish,
+                German, Italian, and other European languages. Particularly strong for businesses
+                with multi-region customer communication requirements.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Professional writing and analysis</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Reports, proposals, competitive intelligence, executive briefings, and research
+                synthesis. Mistral Small 22B handles complex analytical tasks that benefit from
+                stronger reasoning without requiring GPU infrastructure.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Commercial AI product integration</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                For startups and software companies embedding a language model into a commercial
+                product, Apache 2.0 Mistral models provide the cleanest path to production without
+                license review complications or usage restriction risk.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Code generation and technical assistance</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Mistral Nemo and Mistral Small handle code generation, debugging, and technical
+                documentation for common languages. Proprietary code stays on your server.
+                For dedicated coding deployments, see Codestral on its own page.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Visual document processing (Pixtral)</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Pixtral 12B adds image and document analysis — processing scanned files,
+                financial charts, and engineering diagrams without cloud OCR services.
+                See the Pixtral page for dedicated guidance.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 5: Which size should you choose? -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Which size should you choose?</p>
+          <h2 class="mt-3 text-3xl font-black">Matching Mistral Model Size to Your Project</h2>
+          <p class="mt-5 text-slate-300">
+            The Mistral family gives you a genuine upgrade path at every tier.
+            All figures below assume Q4 quantization. NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.
+            for each variant before deployment.
+          </p>
+
+          <div class="mt-6 space-y-4">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="text-lg font-bold text-white">Mistral 7B / Ministral 8B — Starter AI</h3>
+                <span class="rounded-full bg-slate-700 px-3 py-1 text-xs font-bold text-slate-200">Fast / Entry</span>
+              </div>
+              <p class="mt-3 text-slate-400">
+                Runs on an 8 GB instance or consumer GPU. Fast responses, solid instruction
+                following, and Apache 2.0 licensing. Best for high-volume, lower-complexity tasks:
+                email drafting, summarization, simple Q&amp;A, and customer communication. A good
+                first deployment to validate private AI workflows before stepping up.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="text-lg font-bold text-white">Mistral Nemo 12B — Standard AI</h3>
+                <span class="rounded-full bg-cyan-800 px-3 py-1 text-xs font-bold text-cyan-100">Practical default</span>
+              </div>
+              <p class="mt-3 text-slate-400">
+                The most widely deployed Mistral model for professional use. 128K context window
+                handles entire documents. Requires 10–12 GB RAM at Q4. This is the recommended
+                tier for most small business, legal, and professional services teams that need
+                document-heavy private AI without GPU infrastructure.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="text-lg font-bold text-white">Mistral Small 22B — Professional AI</h3>
+                <span class="rounded-full bg-violet-800 px-3 py-1 text-xs font-bold text-violet-100">Stronger reasoning</span>
+              </div>
+              <p class="mt-3 text-slate-400">
+                Substantial improvement in reasoning and analytical depth over the 12B tier.
+                Requires 16 GB VRAM at Q4 — a professional GPU workstation (RTX 4080, RTX 4090,
+                or A4000). For organizations where Nemo handles volume tasks but needs a
+                more capable model for demanding analysis and multi-step reasoning.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="text-lg font-bold text-white">Pixtral 12B — Standard/Professional AI</h3>
+                <span class="rounded-full bg-amber-800 px-3 py-1 text-xs font-bold text-amber-100">Vision workflows</span>
+              </div>
+              <p class="mt-3 text-slate-400">
+                Adds image processing to the Mistral family. If your workflow includes scanned
+                documents, charts, or diagrams, Pixtral processes them alongside text in the
+                same 128K context. Requires a GPU-capable instance for practical speeds.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- SECTION: Licensing information (improved) -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Licensing information</p>
+          <h2 class="mt-3 text-3xl font-black">License Summary</h2>
+          <p class="mt-5 text-slate-300">The Mistral family has a split licensing structure. The standard-tier models (7B, Nemo, Small, Ministral, Pixtral) carry Apache 2.0 — highly permissive for commercial use. Mistral Large uses a separate Research License that restricts redistribution and third-party hosting. Mixtral models are Apache 2.0. Know which tier you are deploying before committing.</p>
+          <div class="mt-5 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200">
+                <tr>
+                  <th class="px-4 py-3">Model / generation</th>
+                  <th class="px-4 py-3">License</th>
+                  <th class="px-4 py-3">Commercial use</th>
+                  <th class="px-4 py-3">Verify</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr><td class="px-4 py-3  font-semibold text-white">Mistral 7B v0.3</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3"><span class="text-green-400">✓ Permitted</span></td><td class="px-4 py-3"><a href="https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">mistralai/Mistral-7B-Instruct-v0.3 →</a></td></tr>
+<tr><td class="px-4 py-3  font-semibold text-white">Mistral Nemo 12B</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3"><span class="text-green-400">✓ Permitted</span></td><td class="px-4 py-3"><a href="https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">mistralai/Mistral-Nemo-Instruct-2407 →</a></td></tr>
+<tr><td class="px-4 py-3  font-semibold text-white">Mistral Small 22B</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3"><span class="text-green-400">✓ Permitted</span></td><td class="px-4 py-3"><a href="https://huggingface.co/mistralai/Mistral-Small-Instruct-2409" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">mistralai/Mistral-Small-Instruct-2409 →</a></td></tr>
+<tr><td class="px-4 py-3  font-semibold text-white">Ministral 8B</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3"><span class="text-green-400">✓ Permitted</span></td><td class="px-4 py-3"><a href="https://huggingface.co/mistralai/Ministral-8B-Instruct-2410" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">mistralai/Ministral-8B-Instruct-2410 →</a></td></tr>
+<tr><td class="px-4 py-3  font-semibold text-white">Pixtral 12B</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3"><span class="text-green-400">✓ Permitted</span></td><td class="px-4 py-3"><a href="https://huggingface.co/mistralai/Pixtral-12B-2409" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">mistralai/Pixtral-12B-2409 →</a></td></tr>
+<tr><td class="px-4 py-3  font-semibold text-white">Mistral Large 2 (123B)</td><td class="px-4 py-3">Mistral Research License</td><td class="px-4 py-3"><span class="text-red-400">Restricted</span></td><td class="px-4 py-3"><a href="https://huggingface.co/mistralai/Mistral-Large-Instruct-2407" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">mistralai/Mistral-Large-Instruct-2407 →</a></td></tr>
+
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-xs text-slate-500">Mistral Research License permits internal use and research but restricts redistribution and hosting as a service for third parties. Apache 2.0 models in this family have no such restrictions. License information sourced from Hugging Face. Always verify before commercial deployment.</p>
+        </section>
+
+        <!-- SECTION 6: Hardware and deployment reality -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Hardware and deployment reality</p>
+          <h2 class="mt-3 text-3xl font-black">What You Actually Need to Run Mistral</h2>
+          <p class="mt-5 text-slate-300">
+            RAM requirements shown are approximate at Q4_K_M quantization. Full precision
+            requires approximately 2× more. CPU-only inference is possible but significantly
+            slower — realistic for async batch tasks, not interactive use.
+          </p>
+
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200">
+                <tr>
+                  <th class="px-4 py-3">Model</th>
+                  <th class="px-4 py-3">NoCloudGPT tier</th>
+                  <th class="px-4 py-3">Best use</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Mistral 7B / Ministral 8B</td>
+                  <td class="px-4 py-3">Starter AI (8 GB)</td>
+                  <td class="px-4 py-3">Fast daily assistant, high-volume simple tasks</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Mistral Nemo 12B</td>
+                  <td class="px-4 py-3">Standard AI (10–12 GB)</td>
+                  <td class="px-4 py-3">Long-context documents, professional daily use</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Mistral Small 22B</td>
+                  <td class="px-4 py-3">Professional AI (16 GB GPU)</td>
+                  <td class="px-4 py-3">Complex analysis, stronger reasoning, professional workloads</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Pixtral 12B</td>
+                  <td class="px-4 py-3">Standard/Professional AI (GPU)</td>
+                  <td class="px-4 py-3">Vision + text, scanned documents, image Q&amp;A</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="mt-5 text-sm text-slate-400">
+            Most NoCloudGPT Mistral deployments start with Mistral Nemo on a Standard AI
+            instance. It handles the full range of professional document work at a practical
+            monthly cost. Teams step up to Mistral Small when analysis tasks consistently
+            push Nemo to its limits. NoCloudGPT guides the hardware conversation before
+            your pilot begins.
+          </p>
+        </section>
+
+        <!-- SECTION 7: When to choose another model -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Honest guidance</p>
+          <h2 class="mt-3 text-3xl font-black">When to Choose a Different Model Instead</h2>
+          <p class="mt-5 text-slate-300">
+            Mistral is a strong all-purpose family but not always the best fit for every workload.
+          </p>
+          <div class="mt-6 space-y-4">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">You need the widest model size ladder from pilot to production</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Qwen runs from 0.5B to 72B in the same family. For organizations that want
+                a tiny pilot model and a large production model without switching families,
+                Qwen's range spans more hardware tiers than Mistral's.
+                <a href="/models/qwen/" class="ml-1 text-cyan-300 hover:text-cyan-200">See Qwen →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">Your priority is mathematical or scientific reasoning</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                DeepSeek R1 is purpose-built for chain-of-thought reasoning, quantitative
+                analysis, and structured problem decomposition. For finance, engineering,
+                or science workloads, DeepSeek typically outperforms Mistral at comparable sizes.
+                <a href="/models/deepseek/" class="ml-1 text-cyan-300 hover:text-cyan-200">See DeepSeek →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">You need a dedicated coding assistant</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Codestral is Mistral's dedicated coding model and outperforms general Mistral
+                models on code generation, completion, and code review. See the Codestral page
+                for software development deployments.
+                <a href="/models/codestral/" class="ml-1 text-cyan-300 hover:text-cyan-200">See Codestral →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">You want MoE efficiency for high-capability work on mid-range hardware</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Mixtral's Mixture-of-Experts architecture delivers near-70B-class performance
+                at lower active compute cost. If you have sufficient RAM for the full model
+                load, Mixtral may give stronger output than Mistral Small at similar hardware cost.
+                <a href="/models/mixtral/" class="ml-1 text-cyan-300 hover:text-cyan-200">See Mixtral →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">You need private document search or RAG</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Mistral is a generative model. For private semantic search and retrieval over
+                internal documents, you need a dedicated embedding model alongside your generative
+                deployment.
+                <a href="/models/nomic-embed/" class="ml-1 text-cyan-300 hover:text-cyan-200">See Nomic Embed →</a>
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 8: Deploy CTA -->
+        <section class="rounded-3xl border border-cyan-500/30 bg-cyan-950/40 p-8 md:p-10">
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Deploy with NoCloudGPT</p>
+          <h2 class="mt-3 text-3xl font-black">Start Your Private Mistral Deployment</h2>
+          <p class="mt-5 text-slate-300">
+            NoCloudGPT installs Mistral on your Lightsail instance or on-premise server,
+            configures Ollama and OpenWebUI, and selects the right model tier for your hardware
+            and primary use case. Most installations are live within one business day.
+          </p>
+          <p class="mt-4 text-slate-300">
+            We help you choose between Mistral 7B, Nemo, Small, and Pixtral, select the right
+            quantization for your hardware, and configure the system prompt for your team's
+            primary workflow before the first session. No Linux administration skills required
+            on your side.
+          </p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <a href="/models/quote.html"
+               class="rounded-2xl bg-cyan-300 p-5 text-center font-bold text-slate-950 hover:bg-cyan-200">
+              Build your deployment quote
+            </a>
+            <a href="/models/deploy/lightsail-guide.html"
+               class="rounded-2xl border border-slate-600 p-5 text-center font-bold text-white hover:bg-slate-900">
+              Start the 90-day pilot
+            </a>
+            <a href="/models/deploy/on-premise.html"
+               class="rounded-2xl border border-slate-600 p-5 text-center font-bold text-white hover:bg-slate-900">
+              Request on-premise installation
+            </a>
+          </div>
+        </section>
+
+      </div>
+      <!-- ── END LEFT COLUMN ── -->
+
+      <!-- ── RIGHT SIDEBAR ── -->
+      <aside class="space-y-6 lg:sticky lg:top-8 lg:self-start">
+
+        <!-- Quick-reference card -->
+        <div class="rounded-3xl border border-cyan-500/30 bg-cyan-950/60 p-7">
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Quick reference</p>
+          <h2 class="mt-3 text-2xl font-black">Mistral deployment</h2>
+          <p class="mt-3 text-sm text-cyan-50">
+            Europe's leading open AI family. Tiered from fast daily assistants to high-capability
+            professional deployments — all Apache 2.0 licensed.
+          </p>
+          <dl class="mt-5 space-y-3 text-sm">
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Developer</dt>
+              <dd class="font-semibold text-white">Mistral AI (Paris)</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Key models</dt>
+              <dd class="font-semibold text-white">7B, Nemo 12B, Small 22B</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">License</dt>
+              <dd class="font-semibold text-white">NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.0</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Starter tier</dt>
+              <dd class="font-semibold text-white">Starter AI (8 GB)</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Context (Nemo)</dt>
+              <dd class="font-semibold text-white">128K tokens</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-400">Vision</dt>
+              <dd class="font-semibold text-white">Pixtral 12B</dd>
+            </div>
+          </dl>
+          <a href="/models/quote.html"
+             class="mt-6 block rounded-xl bg-cyan-300 px-5 py-3 text-center font-bold text-slate-950 hover:bg-cyan-200">
+            Build a Mistral quote
+          </a>
+        </div>
+
+        <!-- Best-fit workloads -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Best-fit workloads</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Long-context document analysis</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Contract review and legal Q&amp;A</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> European multilingual workflows</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Professional writing and analysis</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Commercial AI product integration</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Visual document processing (Pixtral)</li>
+          </ul>
+        </div>
+
+        <!-- INTERNAL: Verify final model artwork before publishing. -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Model artwork</h3>
+          <!-- INTERNAL: Verify /assets/models/mistral/mistral-card.webp — 300×128 recommended before publishing. -->
+          <div class="mt-4 flex h-32 w-full items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-950 text-xs text-slate-500 text-center px-4">
+          </div>
+        </div>
+
+        <!-- Related pages -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Related pages</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/mixtral/">Mixtral — MoE high-capability models</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/codestral/">Codestral — dedicated code generation</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/pixtral/">Pixtral — vision and document images</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/llama/">Llama — general-purpose private AI</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/qwen/">Qwen — multilingual and broad scale</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/deepseek/">DeepSeek — reasoning and technical work</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/deploy/lightsail-guide.html">90-day Lightsail pilot guide</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/deploy/on-premise.html">On-premise Linux installation</a></li>
+          </ul>
+        </div>
+
+      </aside>
+      <!-- ── END SIDEBAR ── -->
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="border-t border-slate-800 bg-slate-950 px-6 py-10 text-center text-sm text-slate-500">
+    <p>NoCloudGPT is an independent deployment service. All model names and trademarks are the property of their respective developers. NoCloudGPT is not affiliated with or endorsed by Mistral AI or any model developer referenced on this page.</p>
+  </footer>
+
+
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section class="border-t border-slate-800 bg-slate-900 px-6 py-8">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Artwork and source references</p>
+      <div class="mt-4 grid gap-4 text-xs text-slate-500 md:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <p class="font-semibold text-slate-400">Hero image</p>
+          <p class="mt-1">AI-generated abstract artwork created for NoCloudGPT. Original work, no third-party license required.</p>
+          <!-- INTERNAL: Verify Replace with licensed photo from Unsplash when available before publishing. -->
+          <!-- Unsplash search reference: https://unsplash.com/s/photos/data-center -->
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Developer reference</p>
+          <p class="mt-1">Mistral is developed by <a href="https://mistral.ai/" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">Mistral AI</a>. NoCloudGPT is an independent deployment service and is not affiliated with or endorsed by Mistral AI.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Model catalog reference</p>
+          <p class="mt-1">See the <a href="https://ollama.com/library/mistral" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">Ollama library page for Mistral</a> for current model tags, sizes, and release notes.</p>
+          <!-- card.webp, sidebar.webp, og.webp: TODO — see models/artwork-sources.md -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

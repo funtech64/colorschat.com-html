@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>MiniMax M3 Cloud — Cloud-Accelerated Private AI | Terminal Glass</title>
+  <meta name="description" content="Run MiniMax M3 through Terminal Glass and Ollama Cloud. Coding, agents, and multimodal context without local frontier hardware — honest trade-offs on data movement and high-usage cost.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/minimax-m3-cloud/">
+  <meta property="og:title" content="MiniMax M3 Cloud — Terminal Glass | NoCloudGPT">
+  <meta property="og:description" content="MiniMax M3 on Ollama Cloud via Terminal Glass. OpenWebUI locally, inference in the cloud. Honest trade-offs on data residency, cost, and hardware.">
+  <meta property="og:image" content="/models/minimax-m3-cloud/hero.webp">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- 1. Hero -->
+  <section class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <a href="/models/" class="text-sm font-semibold text-cyan-300 hover:text-cyan-200">← Back to model catalog</a>
+      <a href="https://ollama.com/library/minimax-m3" target="_blank" rel="noopener noreferrer" class="inline-block">
+        <img
+          src="/models/minimax-m3-cloud/hero.webp"
+          alt="MiniMax M3 Cloud — Terminal Glass workflow with Ollama Cloud inference"
+          width="1200" height="600"
+          class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/minimax-m3" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+      <div class="mt-8 mb-6 flex h-28 w-full max-w-xs items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900 text-sm text-slate-500" style="display:none;">
+        MiniMax M3 artwork placeholder
+      </div>
+      <p class="text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">MiniMax M3 · Terminal Glass</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">
+        MiniMax M3 Cloud — Coding, Agents, and Multimodal Context Without Local Frontier Hardware
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg text-slate-300">
+        Run MiniMax's M3 cloud model through OpenWebUI on a modest Terminal Glass host while Ollama Cloud
+        handles inference — a frontier coding and agentic model with 512K listed context, text and image input,
+        thinking support, and native tool use for autonomous task workflows. You reduce local hardware requirements;
+        in exchange, prompts, images, code, retrieved context, tool outputs, and usage costs leave your
+        infrastructure at Ollama's high-usage tier.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/models/quote.html" class="rounded-xl bg-cyan-300 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-200">Get quote →</a>
+        <a href="#how-it-works" class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">See how it works</a>
+        <a href="/models/minimax/" class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">Compare NoCloudGPT Private Instances</a>
+      </div>
+      <p class="mt-6 text-sm text-emerald-400">
+        Terminal Glass runs OpenWebUI on your server while MiniMax M3 inference happens on Ollama Cloud.
+      </p>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-6xl px-6 py-12 space-y-12">
+
+    <!-- 2. Overview -->
+    <section>
+      <h2 class="text-3xl font-black">What MiniMax M3 is</h2>
+      <p class="mt-5 max-w-3xl text-lg text-slate-300">
+        MiniMax M3 is a frontier MiniMax model for coding, agentic workflows, long-context reasoning, tool use,
+        and native multimodal tasks. It targets autonomous task decomposition, multi-step reasoning, coding
+        assistants, visual understanding, and workflows that combine documents, images, code, and tool output.
+        Ollama lists 512K context, text and image input, tool support, and thinking support on the cloud tag.
+      </p>
+      <p class="mt-4 max-w-3xl text-slate-400">
+        On Ollama today, MiniMax M3 is available as a cloud-only tag:
+        <code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">minimax-m3:cloud</code> (high usage tier).
+        MiniMax describes the architecture as supporting up to 1M tokens with a guaranteed minimum of 512K — treat
+        the Ollama listing as the practical deployment reference for Terminal Glass.</a>.
+      </p>
+    </section>
+
+    <!-- 3. The Terminal Glass Trade-off -->
+    <section class="rounded-3xl border border-amber-500/30 bg-amber-950/20 p-8">
+      <h2 class="text-2xl font-black text-amber-200">The Terminal Glass trade-off</h2>
+      <p class="mt-4 text-slate-300">
+        <strong class="text-white">Terminal Glass</strong> gives you the same OpenWebUI chat experience
+        and locally stored RAG index you would use on a private deployment — but routes each inference
+        request to Ollama Cloud. Your server runs the Ollama client, OpenWebUI, and your document index;
+        a small cloud VM, NUC, or mini-PC is usually enough. You do not need to host a frontier coding and
+        multimodal agent model locally to start evaluating M3 workflows.
+      </p>
+      <p class="mt-4 text-sm text-amber-300">
+        <strong>Honest reality:</strong> Prompts, uploaded images, source-code snippets, documents, RAG passages,
+        tool outputs, and conversation context leave your infrastructure and are processed on Ollama Cloud. This is
+        not air-gapped and is not equivalent to
+        <a href="/models/minimax/" class="underline hover:text-amber-200">NoCloudGPT Private Instances</a>,
+        where inference stays on hardware you control. MiniMax M3 cloud is rated high usage on Ollama — expect
+        higher per-token cost than compact models, especially with images and long 512K contexts. Ollama states
+        its MiniMax M3 cloud offering is US-based with zero data retention on Ollama's side — that does not change
+        the fact that content you send through Terminal Glass leaves your network for cloud inference. You also
+        accept network-dependent latency and less control over strict reproducibility. When sensitive or regulated
+        material must never leave your network, choose a <a href="/models/">NoCloudGPT Air Gapped</a> deployment instead.
+      </p>
+    </section>
+    <section>
+      <h2>What about the video card?</h2>
+      <p>
+        This is the question most buyers are actually trying to answer.
+      </p>
+      <p>
+        Running these models without a proper GPU usually means falling back to CPU only. 
+        This works for very light use, but it becomes extremely slow for normal workloads. 
+        Many people discover this the hard way after spinning up a cloud server that ends up being too expensive or too slow.
+      </p>
+      <p>
+        Some teams want to avoid dealing with GPUs altogether. 
+        For them, Terminal Glass Cloud is usually the simpler option — you get capable models through a familiar OpenWebUI interface without having to select, size, or manage video cards.
+      </p>
+      <p>
+        Other teams prefer to run on infrastructure they control. In that case, they typically choose a GPU-based instance (on AWS Lightsail, Digital Ocean, or their own servers) and install NoCloudGPT on it. 
+        Because these models are designed to run with local Ollama, you become responsible for selecting and managing the GPU.
+      </p>
+      <p>
+        Some organizations need everything to stay fully inside their own environment from day one. 
+        For those teams, a <a href="/models/">NoCloudGPT Air Gapped</a> deployment on their own hardware is the right approach.
+      </p>
+      <p class="text-sm text-slate-400">
+        There isn’t a single right answer. The right answer depends on your constraints around cost, privacy, compliance, latency, and long-term ownership.
+      </p>
+    </section>
+
+    <!-- 4. Who This Model Family is For -->
+    <section>
+      <h2 class="text-3xl font-black">Who This Model Family is For</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span>👤</span> Personal Use
+          </h3>
+          <p class="mt-3 text-sm text-slate-400">
+            Useful for advanced users who want help with app design, coding, visual interpretation, long-document
+            synthesis, research planning, or multi-step technical work without maintaining large local inference
+            hardware. Every prompt and image you upload is sent to Ollama Cloud — avoid private photos, credentials,
+            financial records, and sensitive documents. Choose NoCloudGPT Private Instances if keeping data fully
+            private is your priority.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span>🏢</span> Business / Team Use
+          </h3>
+          <p class="mt-3 text-sm text-slate-400">
+            A strong fit for teams evaluating coding assistants, multimodal support workflows, internal research
+            agents, visual document review, tool-based automation, and long-context project analysis when your
+            data policy permits cloud processing. Use NoCloudGPT Private Instances for regulated data,
+            confidential client material, sensitive screenshots, or source code that must remain inside your
+            environment.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span>⚙️</span> Developer &amp; Technical Use
+          </h3>
+          <p class="mt-3 text-sm text-slate-400">
+            Well suited for agentic coding, autonomous task decomposition, repository analysis, tool-calling
+            prototypes, long-range coding tasks, debugging workflows, and assistants that combine code, screenshots,
+            documents, and tool output. Generated code and tool actions still need tests, review, permissions, and
+            rollback discipline regardless of model capability.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span>🔬</span> Data Science &amp; Research Use
+          </h3>
+          <p class="mt-3 text-sm text-slate-400">
+            Practical for public multimodal datasets, long-context literature review, benchmark exploration, visual
+            reasoning research, code-heavy analysis, and agent workflow testing. Cloud inference does not pin model
+            versions the way a local checkpoint does. Confidential, unpublished, or regulated datasets should stay on
+            fully local NoCloudGPT Private Instances.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How Terminal Glass Works with This Model -->
+    <section id="how-it-works">
+      <h2 class="text-3xl font-black">How Terminal Glass Works with This Model</h2>
+      <p class="mt-5 max-w-3xl text-slate-300">
+        You interact through <strong class="text-white">OpenWebUI</strong> on your Terminal Glass host
+        (or via the command line). Chat history, user accounts, and your locally built RAG document index
+        stay on hardware you control. When you submit a prompt to
+        <code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">minimax-m3:cloud</code>,
+        the request — including images, code excerpts, and retrieved passages — is forwarded to Ollama Cloud;
+        the response streams back to your browser.
+      </p>
+      <p class="mt-4 max-w-3xl text-slate-300">
+        Cloud access requires an Ollama account (<code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">ollama signin</code>)
+        on the Terminal Glass machine. MiniMax M3 is rated high usage on Ollama — budget accordingly for image
+        inputs, long 512K contexts, thinking-mode prompts, and agentic tool loops.
+      </p>
+      <pre class="mt-5 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900 p-5 text-sm text-cyan-200"><code>ollama signin
+ollama run minimax-m3:cloud</code></pre>
+      <p class="mt-5 text-sm text-amber-300">
+        <strong>What leaves your infrastructure:</strong> prompt text, uploaded images, code snippets, documents,
+        RAG-retrieved passages, and tool context. Local RAG indexes and retrieves your documents, but any retrieved
+        passages and images included in a prompt are sent to cloud inference. <strong>Latency</strong> includes
+        network round-trips. <strong>Cost</strong> is usage-based at the high-usage tier.</p>
+    </section>
+
+    <!-- 6. Honest Guidance -->
+    <section>
+      <h2 class="text-3xl font-black">Honest Guidance: When to Choose a Different Path</h2>
+      <ul class="mt-5 max-w-3xl space-y-3 text-slate-300">
+        <li>
+          <strong class="text-white">Regulated, confidential, or strict data-residency requirements</strong> —
+          Choose <a href="/models/minimax/" class="text-cyan-300 hover:text-cyan-200">NoCloudGPT Private Instances</a>
+          with a local MiniMax build. Terminal Glass routes prompts, images, and code to Ollama Cloud.
+        </li>
+        <li>
+          <strong class="text-white">Routine drafting or tighter budgets</strong> —
+          A smaller MiniMax model such as
+          <a href="/models/minimax-m2-cloud/" class="text-cyan-300 hover:text-cyan-200">MiniMax M2 Cloud</a>
+          or <a href="/models/minimax-m2.7-cloud/" class="text-cyan-300 hover:text-cyan-200">MiniMax M2.7 Cloud</a>
+          may be enough when M3 frontier capacity is more than the task requires.
+        </li>
+        <li>
+          <strong class="text-white">Steady daily high-volume team usage</strong> —
+          Recurring high-usage cloud tokens may exceed owned inference hardware over many months of heavy daily use.
+        </li>
+        <li>
+          <strong class="text-white">Unreviewed agent automation</strong> —
+          Browsing, coding, tool execution, visual analysis, scheduled tasks, and multi-step workflows need
+          permissions, logs, validation, and rollback practices regardless of which model you use.
+        </li>
+        <li>
+          <strong class="text-white">Model-version pinning or audit-grade reproducibility</strong> —
+          A pinned local deployment on NoCloudGPT Private Instances provides more control than a cloud-only tag.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 7. Recommended Terminal Glass Deployment -->
+    <section>
+      <h2 class="text-3xl font-black">Recommended Terminal Glass Deployment</h2>
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-950 text-cyan-200">
+            <tr>
+              <th class="px-4 py-3">Variant / Tag</th>
+              <th class="px-4 py-3">Recommended For</th>
+              <th class="px-4 py-3">Notes</th>
+              <th class="px-4 py-3"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+            <tr>
+              <td class="px-4 py-3 font-mono text-cyan-200">minimax-m3:cloud</td>
+              <td class="px-4 py-3">Teams evaluating frontier coding and agents</td>
+              <td class="px-4 py-3">512K listed context, text and image input, thinking and tools, high usage tier. Only verified MiniMax M3 cloud tag on Ollama. Coding assistants, multimodal agents, long-context project work, tool use, and autonomous task workflows when content may leave your network.</td>
+              <td class="px-4 py-3 whitespace-nowrap"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200">Get quote →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-slate-400">
+        Ollama currently lists no local weight variants for MiniMax M3 — cloud is the practical access path.
+        Confirm availability at
+        <a href="https://ollama.com/library/minimax-m3" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">ollama.com/library/minimax-m3</a>
+        before deployment.
+      </p>
+    </section>
+
+    <!-- 8. Licensing & Access -->
+    <section>
+      <h2 class="text-3xl font-black">Licensing &amp; Access</h2>
+      <p class="mt-5 max-w-3xl text-slate-300">
+        Ollama states that Ollama Cloud is officially licensed with MiniMax for commercial usage and that the
+        MiniMax M3 model on Ollama Cloud is US-based with zero data retention on Ollama's side per the
+        <a href="https://ollama.com/library/minimax-m3" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">Ollama model card</a>.
+        Cloud access requires an Ollama Cloud account with usage-based pricing; rate limits and tiers apply and may
+        change. Ollama Cloud usage is separately governed by Ollama's terms. Review MiniMax and Ollama terms
+        before production deployment — treat licensing, retention, pricing, and access details as prerequisites,
+        not assumptions.
+      </p>
+      <p class="mt-4 max-w-3xl text-slate-300">
+        Official catalog:
+        <a href="https://ollama.com/library/minimax-m3" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">ollama.com/library/minimax-m3</a>
+        · Reference:
+        <a href="https://www.minimax.io/models/text/m3" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">MiniMax M3 on minimax.io</a>
+      </p>
+      <div class="mt-6 rounded-2xl border border-slate-800 bg-slate-900 p-5 text-sm text-slate-400">
+        <strong class="text-slate-300">Disclaimer:</strong> Terminal Glass is an independent deployment
+        workflow operated by NoCloudGPT. We do not own or control MiniMax M3 or Ollama Cloud. Model availability,
+        exact tags, cloud pricing, retention policies, and inference behavior are controlled by MiniMax and Ollama
+        and may change without notice. Data and images sent to Ollama Cloud leave your infrastructure. This page is
+        not legal advice.
+      </div>
+    </section>
+
+    <!-- 9. Final note -->
+    <section class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+      <h2 class="text-2xl font-black text-white">What Terminal Glass adds</h2>
+      <p class="mt-4 text-slate-300">
+        Terminal Glass packages a unified OpenWebUI interface, locally stored private RAG over your
+        documentation, multi-user access controls, and guidance on monitoring cloud usage so spend stays
+        predictable.
+      </p>
+    </section>
+
+    <div class="text-center">
+      <a href="/models/quote.html" class="inline-block rounded-2xl bg-cyan-300 px-8 py-4 text-lg font-bold text-slate-950 hover:bg-cyan-200">
+        Get a quote for MiniMax M3 Cloud →
+      </a>
+      <p class="mt-3 text-sm text-slate-500">We help you size the local host and choose the right cloud variant for your team.</p>
+    </div>
+
+  </main>
+
+  <section class="border-t border-slate-800 bg-slate-900 px-6 py-8">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Artwork and source references</p>
+      <div class="mt-4 grid gap-4 text-xs text-slate-500 md:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <p class="font-semibold text-slate-400">Hero image</p>
+          <p class="mt-1">Artwork shared with the <a href="/models/minimax/" class="text-cyan-600 hover:text-cyan-500">MiniMax family page</a>. Sourced from the Ollama library listing.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Model developer</p>
+          <p class="mt-1">MiniMax M3 is developed by <a href="https://www.minimax.io/" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">MiniMax</a>. Terminal Glass and NoCloudGPT are independent services not affiliated with MiniMax or Ollama.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Private deployment</p>
+          <p class="mt-1">For local MiniMax deployments on hardware you control, see <a href="/models/minimax/" class="text-cyan-600 hover:text-cyan-500">MiniMax — NoCloudGPT Private Instances</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

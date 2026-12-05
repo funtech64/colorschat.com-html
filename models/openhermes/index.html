@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>OpenHermes & Nous Hermes | NoCloudGPT Model Menu</title>
+  <meta name="description" content="OpenHermes and Nous Hermes: high-quality instruction-following models fine-tuned on curated synthetic datasets. Ideal for private AI assistants, agentic pipelines, and tool-use tasks. Runs on 4GB–8GB Lightsail instances." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- Nav -->
+  <nav class="bg-gray-900 border-b border-gray-800 px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-xl font-bold text-indigo-400 tracking-tight">NoCloudGPT</a>
+    <div class="flex gap-6 text-sm text-gray-400">
+      <a href="/models/" class="hover:text-white transition">Model Menu</a>
+      <a href="/pricing" class="hover:text-white transition">Pricing</a>
+      <a href="/contact" class="hover:text-white transition">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/openhermes -->
+      <a href="https://ollama.com/library/openhermes" target="_blank" rel="noopener noreferrer" class="inline-block">
+        <img
+          src="/models/openhermes/hero.webp"
+          alt="openhermes model family hero"
+          width="1200"
+          height="600"
+          class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+        />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/openhermes" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+<section class="bg-gradient-to-br from-gray-900 via-gray-950 to-indigo-950 px-6 py-20 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="inline-block bg-indigo-900 text-indigo-300 text-xs font-semibold px-3 py-1 rounded-full mb-4 uppercase tracking-widest">Instruction · Agentic · Tool Use</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
+        OpenHermes &amp; Nous Hermes
+      </h1>
+  <!-- INTERNAL: Verify Add hero.webp — see models/artwork-sources.md, row: openhermes before publishing. -->
+
+      <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+        High-fidelity instruction-following models fine-tuned by Nous Research on meticulously curated synthetic datasets. Renowned for sharp reasoning, reliable tool use, and agentic task execution — all without cloud exposure.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/contact" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-xl transition">Request a Quote</a>
+        <a href="/models/deploy/lightsail-guide.html" class="border border-indigo-500 text-indigo-300 hover:bg-indigo-900 font-semibold px-6 py-3 rounded-xl transition">Start 90-Day Pilot</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="max-w-4xl mx-auto px-6 py-16">
+    <h2 class="text-2xl font-bold text-white mb-6">What Are OpenHermes &amp; Nous Hermes?</h2>
+    <p class="text-gray-300 leading-relaxed mb-4">
+      The Hermes family of models originates from <strong class="text-white">Nous Research</strong>, an open-source AI lab focused on building high-quality fine-tunes of foundational models. Rather than training from scratch, Nous Research applies rigorous dataset curation and supervised fine-tuning (SFT) techniques to base models — primarily Mistral and Llama variants — to produce assistants that dramatically outperform their base counterparts on instruction-following benchmarks.
+    </p>
+    <p class="text-gray-300 leading-relaxed mb-4">
+      <strong class="text-white">OpenHermes 2.5</strong> (fine-tuned on Mistral 7B) became a community landmark by demonstrating that a 7B-parameter model, when trained on a high-quality synthetic dataset of roughly one million samples, could match or exceed much larger models on coding, reasoning, and multi-turn conversation tasks. Its successor variants have continued this trajectory.
+    </p>
+    <p class="text-gray-300 leading-relaxed">
+      <strong class="text-white">Nous Hermes 2</strong> extended this approach to larger base models including Llama 2 13B and Mixtral 8x7B, offering enterprise-grade instruction quality at open-weight sizes. These models are especially well-suited for private deployments where you need reliable, nuanced assistant behavior without depending on external APIs or commercial model agreements.
+    </p>
+  </section>
+
+  <!-- Strengths -->
+  <section class="bg-gray-900 px-6 py-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl font-bold text-white mb-10">Core Strengths</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+          <div class="text-indigo-400 text-2xl mb-3">🧠</div>
+          <h3 class="text-white font-semibold text-lg mb-2">Instruction Fidelity</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Trained on large-scale curated synthetic datasets, Hermes models follow complex, multi-step instructions with exceptional accuracy. They handle nuanced prompts, conditional logic, and structured output formats reliably across sessions.</p>
+        </div>
+
+        <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+          <div class="text-indigo-400 text-2xl mb-3">🔧</div>
+          <h3 class="text-white font-semibold text-lg mb-2">Tool Use &amp; Function Calling</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Nous Hermes 2 Pro variants include explicit function-calling support, enabling structured JSON output and tool invocation suitable for agentic pipelines, API orchestration, and autonomous workflows — all without cloud intermediaries.</p>
+        </div>
+
+        <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+          <div class="text-indigo-400 text-2xl mb-3">💻</div>
+          <h3 class="text-white font-semibold text-lg mb-2">Code Generation</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">OpenHermes 2.5 consistently ranks among the top 7B models for code generation tasks, producing functional Python, JavaScript, SQL, and shell scripts from natural language descriptions — critical for private developer tooling and internal automation.</p>
+        </div>
+
+        <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+          <div class="text-indigo-400 text-2xl mb-3">🔒</div>
+          <h3 class="text-white font-semibold text-lg mb-2">Privacy-First by Design</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Open weights mean full local deployment. No prompts, no completions, no fine-tuning data ever leaves your infrastructure. Ideal for legal, financial, healthcare, and government use cases with strict data residency requirements.</p>
+        </div>
+
+        <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+          <div class="text-indigo-400 text-2xl mb-3">📐</div>
+          <h3 class="text-white font-semibold text-lg mb-2">Reasoning &amp; Chain-of-Thought</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Hermes models exhibit strong chain-of-thought reasoning when prompted, enabling structured problem decomposition, step-by-step analysis, and logical inference tasks that benefit from transparent intermediate reasoning.</p>
+        </div>
+
+        <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+          <div class="text-indigo-400 text-2xl mb-3">⚡</div>
+          <h3 class="text-white font-semibold text-lg mb-2">Lightweight Hardware Fit</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">OpenHermes 7B runs comfortably on 4GB RAM via Q4 quantization — one of the most capable models available for minimal Lightsail instances. The 13B variant requires 8GB RAM, and Mixtral-based Hermes targets GPU deployments.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Who this model family is for -->
+  <section class="max-w-4xl mx-auto px-6 py-16">
+    <h2 class="text-2xl font-bold text-white mb-6">Who This Model Family Is For</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+        <div class="flex items-center gap-2 mb-2"><span class="text-xl">👤</span><span class="text-xs font-semibold uppercase tracking-widest text-gray-500">Personal use</span></div>
+        <h3 class="text-white font-semibold text-lg mb-2">A sharp, instruction-friendly assistant on 4GB</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">OpenHermes 2.5 (7B) runs comfortably on a 4GB instance and follows instructions far more reliably than the raw base model — ideal for a personal assistant that does what you ask without heavy prompt-wrangling. Apache 2.0 licensing on the Mistral-based variants means no restrictions for personal projects.</p>
+      </div>
+      <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+        <div class="flex items-center gap-2 mb-2"><span class="text-xl">🏢</span><span class="text-xs font-semibold uppercase tracking-widest text-gray-500">Business &amp; team use</span></div>
+        <h3 class="text-white font-semibold text-lg mb-2">GPT-3.5-class instruction quality, privately</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">For teams that want reliable assistant behavior without API bills or data egress, Hermes models deliver consistent instruction following on modest hardware. The Mistral- and Mixtral-based variants are Apache 2.0; the Llama-based Hermes 3 follows the Llama 3.1 Community License — confirm which variant fits your commercial terms.</p>
+      </div>
+      <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+        <div class="flex items-center gap-2 mb-2"><span class="text-xl">⚙️</span><span class="text-xs font-semibold uppercase tracking-widest text-gray-500">Developer &amp; technical use</span></div>
+        <h3 class="text-white font-semibold text-lg mb-2">Function-calling backends for agentic pipelines</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Nous Hermes 2 Pro variants add explicit function-calling and structured JSON output, making them a ready-made reasoning core for LangChain, LlamaIndex, and custom agents that call internal APIs — all without a cloud dependency. Strong code generation at 7B suits internal copilots and automation.</p>
+      </div>
+      <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+        <div class="flex items-center gap-2 mb-2"><span class="text-xl">🔬</span><span class="text-xs font-semibold uppercase tracking-widest text-gray-500">Data science &amp; research</span></div>
+        <h3 class="text-white font-semibold text-lg mb-2">A reference for synthetic-data fine-tuning</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">OpenHermes 2.5 is a landmark demonstration that a 7B model trained on ~1M high-quality synthetic samples can rival much larger models — making it a valuable reference for teams researching SFT, synthetic data curation, and instruction-tuning effectiveness at small scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who Should Use This -->
+  <section class="max-w-4xl mx-auto px-6 py-16">
+    <h2 class="text-2xl font-bold text-white mb-6">Who Should Deploy Hermes Models?</h2>
+    <p class="text-gray-300 leading-relaxed mb-6">
+      Hermes models occupy a sweet spot between raw capability and deployment practicality. They are not the largest models available — but for a wide range of business tasks, they deliver results that rival much larger systems while fitting comfortably into modest private infrastructure.
+    </p>
+    <div class="space-y-4">
+
+      <div class="flex gap-4 items-start bg-gray-900 rounded-xl p-5 border border-gray-800">
+        <span class="text-indigo-400 text-xl mt-1">👨‍💻</span>
+        <div>
+          <h3 class="text-white font-semibold mb-1">Developer Teams</h3>
+          <p class="text-gray-400 text-sm">Teams building internal copilots, code review assistants, or automated documentation tools need a model that understands code context and follows structured prompts precisely. OpenHermes 2.5 delivers this at 7B-parameter efficiency.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start bg-gray-900 rounded-xl p-5 border border-gray-800">
+        <span class="text-indigo-400 text-xl mt-1">⚖️</span>
+        <div>
+          <h3 class="text-white font-semibold mb-1">Legal &amp; Compliance Teams</h3>
+          <p class="text-gray-400 text-sm">Summarizing contracts, extracting clauses, drafting responses — Hermes handles structured legal workflows with the instruction fidelity needed to act as a reliable first-pass analyst, entirely within your own network boundary.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start bg-gray-900 rounded-xl p-5 border border-gray-800">
+        <span class="text-indigo-400 text-xl mt-1">🏥</span>
+        <div>
+          <h3 class="text-white font-semibold mb-1">Healthcare &amp; Research Organizations</h3>
+          <p class="text-gray-400 text-sm">When handling PHI or proprietary research data, cloud models are not viable. Hermes runs on-premise with zero data egress, supporting clinical documentation, literature summarization, and structured data extraction.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start bg-gray-900 rounded-xl p-5 border border-gray-800">
+        <span class="text-indigo-400 text-xl mt-1">🤖</span>
+        <div>
+          <h3 class="text-white font-semibold mb-1">Agentic Pipeline Builders</h3>
+          <p class="text-gray-400 text-sm">The Pro variants with function-calling support are ready-made for LangChain, LlamaIndex, and custom agent frameworks. Deploy Hermes as the reasoning core of an autonomous agent that calls internal APIs without cloud dependency.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Hardware Table -->
+  <section class="bg-gray-900 px-6 py-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl font-bold text-white mb-4">Hardware Requirements</h2>
+      <p class="text-gray-400 mb-8 text-sm">All estimates assume Ollama-based deployment with GGUF quantization. Lightsail pricing is approximate monthly cost at time of publication.</p>
+      <div class="overflow-x-auto rounded-2xl border border-gray-700">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-gray-800 text-gray-400 uppercase text-xs tracking-wider">
+            <tr>
+              <th class="px-6 py-4">Model Variant</th>
+              <th class="px-6 py-4">Parameters</th>
+              <th class="px-6 py-4">Quantization</th>
+              <th class="px-6 py-4">RAM Required</th>
+              <th class="px-6 py-4">Lightsail Tier</th>
+              <th class="px-6 py-4">Est. Cost/Mo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-800">
+            <tr class="bg-gray-950 hover:bg-gray-900 transition">
+              <td class="px-6 py-4 text-white font-medium">OpenHermes 2.5</td>
+              <td class="px-6 py-4 text-gray-300">7B</td>
+              <td class="px-6 py-4 text-gray-300">Q4_K_M</td>
+              <td class="px-6 py-4 text-gray-300">4GB</td>
+              <td class="px-6 py-4 text-indigo-400">4GB Lightsail</td>
+              <td class="px-6 py-4 text-gray-300">~$20/mo</td>
+            </tr>
+            <tr class="bg-gray-900 hover:bg-gray-800 transition">
+              <td class="px-6 py-4 text-white font-medium">Nous Hermes 2 (Mistral)</td>
+              <td class="px-6 py-4 text-gray-300">7B</td>
+              <td class="px-6 py-4 text-gray-300">Q4_K_M</td>
+              <td class="px-6 py-4 text-gray-300">4GB</td>
+              <td class="px-6 py-4 text-indigo-400">4GB Lightsail</td>
+              <td class="px-6 py-4 text-gray-300">~$20/mo</td>
+            </tr>
+            <tr class="bg-gray-950 hover:bg-gray-900 transition">
+              <td class="px-6 py-4 text-white font-medium">Nous Hermes 2 (Llama 2)</td>
+              <td class="px-6 py-4 text-gray-300">13B</td>
+              <td class="px-6 py-4 text-gray-300">Q4_K_M</td>
+              <td class="px-6 py-4 text-gray-300">8GB</td>
+              <td class="px-6 py-4 text-indigo-400">8GB Lightsail</td>
+              <td class="px-6 py-4 text-gray-300">~$40/mo</td>
+            </tr>
+            <tr class="bg-gray-900 hover:bg-gray-800 transition">
+              <td class="px-6 py-4 text-white font-medium">Nous Hermes 2 Pro</td>
+              <td class="px-6 py-4 text-gray-300">7B</td>
+              <td class="px-6 py-4 text-gray-300">Q4_K_M</td>
+              <td class="px-6 py-4 text-gray-300">4GB</td>
+              <td class="px-6 py-4 text-indigo-400">4GB Lightsail</td>
+              <td class="px-6 py-4 text-gray-300">~$20/mo</td>
+            </tr>
+            <tr class="bg-gray-950 hover:bg-gray-900 transition">
+              <td class="px-6 py-4 text-white font-medium">Nous Hermes 2 (Mixtral)</td>
+              <td class="px-6 py-4 text-gray-300">8x7B MoE</td>
+              <td class="px-6 py-4 text-gray-300">Q4_K_M</td>
+              <td class="px-6 py-4 text-gray-300">24GB VRAM</td>
+              <td class="px-6 py-4 text-yellow-400">GPU Required</td>
+              <td class="px-6 py-4 text-gray-300">Contact Us</td>
+            </tr>
+            <tr class="bg-gray-900 hover:bg-gray-800 transition">
+              <td class="px-6 py-4 text-white font-medium">Hermes 3 (Llama 3.1)</td>
+              <td class="px-6 py-4 text-gray-300">8B / 70B</td>
+              <td class="px-6 py-4 text-gray-300">Q4_K_M</td>
+              <td class="px-6 py-4 text-gray-300">4GB / 40GB</td>
+              <td class="px-6 py-4 text-indigo-400">4GB / GPU</td>
+              <td class="px-6 py-4 text-gray-300">~$20 / Contact</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Available Model Sizes -->
+  <section class="max-w-4xl mx-auto px-6 py-16">
+    <h2 class="text-2xl font-bold text-white mb-4">Available Model Sizes</h2>
+    <p class="text-gray-400 mb-8 text-sm">NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins. NoCloudGPT confirms hardware requirements and selects the right quantization before your pilot begins.</p>
+    <div class="overflow-x-auto rounded-2xl border border-gray-700">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-gray-800 text-gray-400 uppercase text-xs tracking-wider">
+          <tr>
+            <th class="px-6 py-4">Model</th>
+            <th class="px-6 py-4">Deployment tier</th>
+            <th class="px-6 py-4">Best for</th>
+            <th class="px-6 py-4"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+          <tr class="bg-gray-950">
+            <td class="px-6 py-4 text-white font-medium">OpenHermes 2.5 (7B)</td>
+            <td class="px-6 py-4 text-gray-300">Standard AI — 4 GB</td>
+            <td class="px-6 py-4 text-gray-300">Instruction following, code, agents — recommended</td>
+            <td class="px-6 py-4"><a href="/models/quote.html" class="text-indigo-400 hover:text-indigo-300">Get quote →</a></td>
+          </tr>
+          <tr class="bg-gray-900">
+            <td class="px-6 py-4 text-white font-medium">Nous Hermes 2 Pro (7B)</td>
+            <td class="px-6 py-4 text-gray-300">Standard AI — 4 GB</td>
+            <td class="px-6 py-4 text-gray-300">Function calling and agentic pipelines</td>
+            <td class="px-6 py-4"><a href="/models/quote.html" class="text-indigo-400 hover:text-indigo-300">Get quote →</a></td>
+          </tr>
+          <tr class="bg-gray-950">
+            <td class="px-6 py-4 text-white font-medium">Nous Hermes 2 (Llama 2 13B)</td>
+            <td class="px-6 py-4 text-gray-300">Standard AI — 8 GB</td>
+            <td class="px-6 py-4 text-gray-300">Higher-quality instruction following</td>
+            <td class="px-6 py-4"><a href="/models/quote.html" class="text-indigo-400 hover:text-indigo-300">Get quote →</a></td>
+          </tr>
+          <tr class="bg-gray-900">
+            <td class="px-6 py-4 text-white font-medium">Hermes 3 (Llama 3.1 8B / 70B)</td>
+            <td class="px-6 py-4 text-gray-300">Standard AI 4 GB / Heavy AI GPU</td>
+            <td class="px-6 py-4 text-gray-300">Latest-generation reasoning and agentic loops</td>
+            <td class="px-6 py-4"><a href="/models/quote.html" class="text-indigo-400 hover:text-indigo-300">Get quote →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-gray-500 text-xs mt-3">Detailed model-size planning, pull commands, quantization guidance, and deployment pricing can be reviewed during NoCloudGPT scoping.
+      <!-- INTERNAL: Verify Link each row to individual model-size pages when created before publishing. --></p>
+  </section>
+
+  <!-- Licensing Information -->
+  <section class="bg-gray-900 px-6 py-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl font-bold text-white mb-4">Licensing Information</h2>
+      <p class="text-gray-300 mb-8 text-sm leading-relaxed">Hermes licensing follows the base model each variant was fine-tuned on. The Mistral- and Mixtral-based models (OpenHermes 2.5, Nous Hermes 2 Mistral/Mixtral) are Apache 2.0 — clean for commercial use. Llama-based variants follow the relevant Llama Community License (Llama 2 for the 13B, Llama 3.1 for Hermes 3), which permit commercial use with attribution and a large-platform condition. Verify the specific variant before deploying commercially.</p>
+      <div class="overflow-x-auto rounded-2xl border border-gray-700">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-gray-800 text-gray-400 uppercase text-xs tracking-wider">
+            <tr>
+              <th class="px-6 py-4">Model</th>
+              <th class="px-6 py-4">License</th>
+              <th class="px-6 py-4">Commercial use</th>
+              <th class="px-6 py-4">Model card</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-800">
+            <tr class="bg-gray-950"><td class="px-6 py-4 text-white font-medium">OpenHermes 2.5 (Mistral 7B)</td><td class="px-6 py-4 text-gray-300">Apache 2.0</td><td class="px-6 py-4 text-green-400">Permitted</td><td class="px-6 py-4"><a href="https://huggingface.co/teknium/OpenHermes-2.5-Mistral-7B" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300">teknium/OpenHermes-2.5-Mistral-7B →</a></td></tr>
+            <tr class="bg-gray-900"><td class="px-6 py-4 text-white font-medium">Nous Hermes 2 Mistral 7B DPO</td><td class="px-6 py-4 text-gray-300">Apache 2.0</td><td class="px-6 py-4 text-green-400">Permitted</td><td class="px-6 py-4"><a href="https://huggingface.co/NousResearch/Nous-Hermes-2-Mistral-7B-DPO" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300">NousResearch/Nous-Hermes-2-Mistral-7B-DPO →</a></td></tr>
+            <tr class="bg-gray-950"><td class="px-6 py-4 text-white font-medium">Nous Hermes 2 (Llama 2 13B)</td><td class="px-6 py-4 text-gray-300">Llama 2 Community License</td><td class="px-6 py-4 text-yellow-400">Permitted, conditions apply</td><td class="px-6 py-4"><a href="https://huggingface.co/NousResearch/Nous-Hermes-Llama2-13b" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300">NousResearch/Nous-Hermes-Llama2-13b →</a></td></tr>
+            <tr class="bg-gray-900"><td class="px-6 py-4 text-white font-medium">Hermes 3 (Llama 3.1 8B)</td><td class="px-6 py-4 text-gray-300">Llama 3.1 Community License</td><td class="px-6 py-4 text-yellow-400">Permitted, conditions apply</td><td class="px-6 py-4"><a href="https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300">NousResearch/Hermes-3-Llama-3.1-8B →</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-500 text-xs mt-3">Mistral/Mixtral-based Hermes models are Apache 2.0; Llama-based variants follow the relevant Llama Community License. License information sourced from Hugging Face model cards and may change between releases. Always verify current terms before commercial deployment. NoCloudGPT is not a legal advisor.</p>
+    </div>
+  </section>
+
+  <!-- Deployment -->
+  <section class="max-w-4xl mx-auto px-6 py-16">
+    <h2 class="text-2xl font-bold text-white mb-6">Deployment Paths</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div class="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+        <h3 class="text-white font-semibold mb-3">☁️ Lightsail Pilot</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">OpenHermes 2.5 and Hermes 2 Pro (7B) launch immediately on a 4GB AWS Lightsail instance via Ollama. We configure, deploy, and hand over your private endpoint in under 24 hours. Start your 90-day pilot for a flat monthly fee.</p>
+      </div>
+
+      <div class="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+        <h3 class="text-white font-semibold mb-3">🖥️ On-Premise</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Deploy Hermes models on your own servers — bare metal, internal VM, or air-gapped environment. We provide installation, model configuration, and optional Llama.cpp or vLLM integration for maximum inference performance.</p>
+      </div>
+
+      <div class="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+        <h3 class="text-white font-semibold mb-3">🔗 Agentic Integration</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Nous Hermes 2 Pro's function-calling capability integrates directly with LangChain, LlamaIndex, and custom API orchestration layers. We scope and deploy agentic pipelines for internal tools, document automation, and data workflows.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Comparison Note -->
+  <section class="bg-gray-900 px-6 py-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl font-bold text-white mb-6">Hermes vs. Base Models</h2>
+      <p class="text-gray-300 leading-relaxed mb-4">
+        A common question: why deploy a Hermes fine-tune rather than the underlying base model (Mistral 7B or Llama 3.1 8B)?
+      </p>
+      <p class="text-gray-300 leading-relaxed mb-4">
+        Base models are powerful but require careful prompting and often produce unpredictable behavior for instruction-following tasks. Hermes fine-tuning addresses this directly — the model has been trained on hundreds of thousands of high-quality instruction examples, dramatically improving response quality, formatting consistency, and task completion rates without any additional prompt engineering on your part.
+      </p>
+      <p class="text-gray-300 leading-relaxed">
+        For production assistant deployments — where reliability and consistency matter more than raw benchmark scores — a well-trained fine-tune like OpenHermes will outperform a larger, less-tuned base model in the majority of real-world use cases. This is the philosophy behind the Nous Research approach, and it has been validated by the community across thousands of real deployments.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-gradient-to-br from-indigo-950 via-gray-950 to-gray-900 px-6 py-20 text-center">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold text-white mb-4">Deploy Hermes in Your Private Environment</h2>
+      <p class="text-gray-300 mb-8 leading-relaxed">OpenHermes 2.5 on a 4GB Lightsail instance. Nous Hermes 2 on your own servers. Hermes 3 with Llama 3.1 for maximum modern capability. We configure, deploy, and support every step.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/contact" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-8 py-3 rounded-xl transition">Request a Quote</a>
+        <a href="/models/deploy/lightsail-guide.html" class="border border-indigo-500 text-indigo-300 hover:bg-indigo-900 font-semibold px-8 py-3 rounded-xl transition">Start 90-Day Pilot</a>
+        <a href="/contact" class="border border-gray-600 text-gray-300 hover:bg-gray-800 font-semibold px-8 py-3 rounded-xl transition">On-Premise Install</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 border-t border-gray-800 px-6 py-10 text-center text-sm text-gray-500">
+    <p class="mb-2"><a href="/models/" class="hover:text-white transition">← Back to Model Menu</a></p>
+    <p>© 2025 NoCloudGPT. All rights reserved. OpenHermes and Nous Hermes are open-weight models released by Nous Research under respective open-source licenses.</p>
+  </footer>
+
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section style="border-top:1px solid #1e293b; background:#0f172a; padding:2rem 1.5rem; margin-top:3rem;">
+    <div style="max-width:56rem; margin:0 auto; font-size:0.75rem; color:#64748b;">
+      <p style="font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Artwork and source references</p>
+      <div style="display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Hero image</p>
+          
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Developer reference</p>
+          <p style="margin-top:0.25rem;">OpenHermes is developed by <a href="https://huggingface.co/teknium" target="_blank" rel="noopener" style="color:#67e8f9;">teknium</a>. NoCloudGPT is an independent deployment service not affiliated with teknium.</p>
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Model catalog</p>
+          <p style="margin-top:0.25rem;">See <a href="https://ollama.com/library/openhermes" target="_blank" rel="noopener" style="color:#67e8f9;">Ollama library: openhermes</a> for current tags and sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

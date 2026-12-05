@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Qwen Models — Private AI from Pilot to Production | NoCloudGPT</title>
+  <meta name="description" content="Deploy Qwen privately on infrastructure you control. From 0.5B pilot models to 72B production deployments — plus Qwen Coder and Qwen VL for vision workflows. NoCloudGPT setup included.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/qwen/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <a href="/models/" class="text-sm font-semibold text-cyan-300 hover:text-cyan-200">← Back to model catalog</a>
+            <!-- INTERNAL: hero.webp sourced from https://ollama.com/library/qwen -->
+      <a href="https://ollama.com/library/qwen" target="_blank" rel="noopener noreferrer" class="inline-block">
+<img
+        src="/models/qwen/hero.webp"
+        alt="Qwen model family — private multilingual AI with NoCloudGPT"
+        width="1200"
+        height="600"
+        class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/qwen" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+      <div class="mt-8 mb-6 flex h-28 w-full max-w-xs items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900 text-sm text-slate-500" style="display:none;">
+      </div>
+
+      <p class="text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">Qwen Model Family</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">
+        The Private AI Family That Scales With You — From First Pilot to Full Deployment
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg text-slate-300">
+        Qwen is one of the most versatile open-weight model families available for private deployment.
+        Sub-1B models let teams start immediately on modest hardware. Mid-size models handle daily
+        business work. Qwen Coder supports developer workflows. Qwen VL adds vision and document
+        understanding. All of it runs on infrastructure you own.
+      </p>
+      <p class="mt-4 max-w-3xl text-slate-400">
+        No usage limits. No per-token billing. No data leaving your environment. NoCloudGPT
+        installs and configures the right Qwen model for where you are today, and helps you
+        grow into a stronger setup when your workload demands it.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/models/quote.html"
+           class="rounded-xl bg-cyan-300 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-200">
+          Build your deployment quote
+        </a>
+        <a href="/models/deploy/lightsail-guide.html"
+           class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">
+          Start the 90-day pilot
+        </a>
+        <a href="/models/deploy/on-premise.html"
+           class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">
+          Request on-premise installation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAIN CONTENT + SIDEBAR
+  ============================================================ -->
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <div class="grid gap-10 lg:grid-cols-[1.55fr_0.95fr]">
+
+      <!-- ── LEFT COLUMN ── -->
+      <div class="space-y-14">
+
+        <!-- SECTION 1: What this model family is -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">What this model family is</p>
+          <h2 class="mt-3 text-3xl font-black">A Complete Private AI Ladder — From Tiny to Production-Grade</h2>
+          <p class="mt-5 text-slate-300">
+            Qwen is a family of open-weight large language models developed by Alibaba Cloud's
+            research team. The family spans an unusually wide range of sizes — from models small
+            enough to run on basic cloud servers to 72B-parameter deployments suited to demanding
+            team workloads — and includes specialized variants for coding, multilingual use, and
+            vision-language tasks.
+          </p>
+          <p class="mt-4 text-slate-300">
+            This breadth is what makes Qwen particularly useful for private AI deployments. Most
+            organizations do not start with full clarity on exactly what they need. Qwen lets you
+            begin with a practical, low-cost pilot that demonstrates real value, then upgrade to a
+            stronger model configuration as your internal use case becomes clearer.
+          </p>
+          <p class="mt-4 text-slate-300">
+            The entire family runs through Ollama, integrates with OpenWebUI for browser-based
+            access, and can be deployed on Lightsail or on-premise Linux hardware. Your prompts,
+            your documents, and your data stay on your server throughout.
+          </p>
+
+          <!-- Four model line cards -->
+          <div class="mt-8 grid gap-5 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-emerald-500/30 bg-emerald-950/40 p-6">
+              <p class="text-xs font-bold uppercase tracking-widest text-emerald-300">Qwen — Small models</p>
+              <h3 class="mt-2 text-lg font-bold text-white">0.5B to 1.8B parameters</h3>
+              <p class="mt-3 text-sm text-slate-300">
+                Practical starting points for teams that want to prove the concept on minimal
+                hardware before committing to a larger deployment. Fast responses, low memory
+                requirements, and genuinely useful for focused single-task workflows.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-cyan-500/30 bg-cyan-950/40 p-6">
+              <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Qwen — General models</p>
+              <h3 class="mt-2 text-lg font-bold text-white">4B to 72B parameters</h3>
+              <p class="mt-3 text-sm text-slate-300">
+                The main business deployment range. Mid-size Qwen models handle drafting,
+                summarization, research assistance, internal Q&A, and multilingual work across
+                30+ languages. Larger variants approach frontier quality on general tasks.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-violet-500/30 bg-violet-950/40 p-6">
+              <p class="text-xs font-bold uppercase tracking-widest text-violet-300">Qwen Coder</p>
+              <h3 class="mt-2 text-lg font-bold text-white">Purpose-built for software work</h3>
+              <p class="mt-3 text-sm text-slate-300">
+                Qwen Coder is fine-tuned for code generation, explanation, debugging, and review
+                across Python, JavaScript, Go, SQL, and other languages. Covered in detail on
+                the dedicated Qwen Coder page.
+              </p>
+              <a href="/models/qwen2.5-coder/" class="mt-3 inline-block text-xs text-violet-300 hover:text-violet-200">
+                See Qwen Coder page →
+              </a>
+            </div>
+
+            <div class="rounded-2xl border border-amber-500/30 bg-amber-950/40 p-6">
+              <p class="text-xs font-bold uppercase tracking-widest text-amber-300">Qwen VL</p>
+              <h3 class="mt-2 text-lg font-bold text-white">Vision and document understanding</h3>
+              <p class="mt-3 text-sm text-slate-300">
+                Qwen VL adds image and document analysis — screenshots, scanned forms, diagrams,
+                charts, and visual Q&A. A higher-tier path for teams working with visual or
+                document-heavy workflows.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 2: Who developed it -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who developed it</p>
+          <h2 class="mt-3 text-3xl font-black">Alibaba Cloud — Qwen Research</h2>
+          <!-- INTERNAL: Verify Replace with Alibaba Cloud or Qwen developer artwork/logo treatment before publishing. -->
+          <div class="mt-6 flex h-20 w-full max-w-xs items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900 text-sm text-slate-500">
+          </div>
+
+          <p class="mt-6 text-slate-300">
+            Qwen is developed by the research team at Alibaba Cloud, the cloud computing division of
+            Alibaba Group. The models are released publicly with weights available for download and
+            private deployment. NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.
+            — earlier Qwen releases used Qwen-specific community licenses; terms have varied by
+            model generation. Confirm commercial use terms before publishing.
+          </p>
+          <p class="mt-4 text-slate-300">
+            The family is among the strongest multilingual open-weight families currently available,
+            with training emphasis on Chinese, English, and a broad range of other languages. This
+            has made it popular internationally as an alternative to English-centric model families
+            for teams with multilingual documentation or customer-facing workflows.
+          </p>
+          <p class="mt-4 text-slate-300">
+            NoCloudGPT is an independent deployment service and is not affiliated with or endorsed
+            by Alibaba Cloud. We help organizations deploy Qwen models on their own infrastructure
+            so that no data is routed through Alibaba or any other third party.
+          </p>
+        </section>
+
+        <!-- SECTION 3: Why teams choose it -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Why teams choose it</p>
+          <h2 class="mt-3 text-3xl font-black">Five Reasons Qwen Is the Right Starting Point for Private AI</h2>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">1. The widest size range of any private family</h3>
+              <p class="mt-3 text-slate-400">
+                Qwen runs from 0.5B to 72B parameters in the same model family. You can start a
+                pilot on a $20/month Lightsail instance and graduate to a full production deployment
+                on on-premise hardware without switching families, rewriting system prompts, or
+                retraining staff.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">2. Strong multilingual capability</h3>
+              <p class="mt-3 text-slate-400">
+                Qwen is one of the most capable open-weight families for non-English work. Teams
+                producing documentation, customer communications, or internal workflows in multiple
+                languages get noticeably better results from Qwen than from English-first families
+                at comparable sizes.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">3. Specialized variants for every major workload</h3>
+              <p class="mt-3 text-slate-400">
+                Rather than one general model trying to do everything, Qwen offers purpose-built
+                variants for code (Qwen Coder) and vision (Qwen VL). You deploy the variant suited
+                to your actual workload rather than compensating for a general model's limitations.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">4. A clear upgrade path as your needs grow</h3>
+              <p class="mt-3 text-slate-400">
+                Many organizations start private AI with uncertainty about what they actually need.
+                Qwen's ladder structure means you can start small, learn from real usage, and upgrade
+                model size or switch to a specialist variant when your workload makes the right move
+                obvious — without starting over.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 md:col-span-2">
+              <h3 class="text-lg font-bold text-cyan-200">5. Excellent Ollama availability across the family</h3>
+              <p class="mt-3 text-slate-400">
+                Qwen models are consistently well-supported in the Ollama library with current
+                quantized variants available for immediate deployment. This means setup is faster
+                and the NoCloudGPT pilot can typically be running within one business day of
+                installation.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- SECTION: Who this model family is for -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who this model family is for</p>
+          <h2 class="mt-3 text-3xl font-black">Who This Model Family is For</h2>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">👤</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Personal use</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">Qwen is a strong choice if you want a capable, private AI assistant that genuinely handles languages other than English — including Chinese, Japanese, Korean, and several European languages — without awkward degradation in quality. Smaller variants like Qwen2.5 7B run comfortably on a modern laptop or mini PC, making local deployment accessible without a server rack. If you write, research, or communicate across languages, Qwen's multilingual depth is one of the few areas where it measurably outperforms many Western-trained alternatives. It's honest, coherent, and doesn't require a cloud subscription to do useful work.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🏢</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Business / team use</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">Teams that operate across language boundaries — whether that means customer-facing content, internal documentation, or communications between international offices — will find Qwen's language coverage unusually practical. It handles business writing, summarization, classification, and structured data extraction reliably across model sizes, so you can right-size your deployment to your budget without sacrificing coherence. Qwen's instruction-following is tight enough that non-technical staff can use it productively with minimal prompt engineering. Because it runs entirely on your hardware through NoCloudGPT, there's no data leaving your network — a meaningful advantage if you work in finance, legal, healthcare, or any regulated industry.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">⚙️</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Developer &amp; technical use</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">Qwen consistently ranks among the top open model families for code generation, completion, and debugging across languages including Python, JavaScript, C++, and SQL. The dedicated Qwen2.5-Coder variants are specifically fine-tuned for software development tasks and outperform many general-purpose models on coding benchmarks. Developers building internal tools, code review assistants, or documentation generators will find these models a practical, private alternative to cloud-based coding copilots.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🔬</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Data science &amp; research</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">Qwen's strong reasoning capabilities across both quantitative and language tasks make it useful for research workflows — summarizing literature, drafting methodology sections, cleaning and labeling datasets, or running structured analytical prompts at volume. Alibaba's training approach has produced models that perform well on multi-step reasoning tasks, which matters when you're using the model as a thinking tool rather than just a text generator. Researchers working with non-English source material have a particular advantage here given the model's multilingual depth.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Best-fit workloads -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Best-fit workloads</p>
+          <h2 class="mt-3 text-3xl font-black">What to Use Qwen For</h2>
+          <p class="mt-5 text-slate-300">
+            Qwen covers a broader range of practical workloads than most single-family deployments.
+            The model line you choose should match your primary task.
+          </p>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Private AI pilots and proof-of-concept</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Small Qwen models (0.5B–1.8B) let organizations demonstrate private AI value to
+                internal stakeholders before committing to larger infrastructure investment. Fast
+                to set up, low cost to run, and genuinely capable for focused tasks.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Business writing and internal communications</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Mid-size general Qwen models (4B–14B) handle drafting, editing, summarization,
+                email preparation, meeting notes, and policy document review as well as any
+                comparable open model family.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Multilingual document work</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Qwen's training depth across 30+ languages makes it the right choice when teams
+                need to produce, translate, or analyze documents in languages beyond English.
+                International businesses, export teams, and multi-region customer support operations
+                see the strongest advantage here.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Knowledge base Q&A and RAG workflows</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Pairing a mid-size Qwen model with a private embedding model creates a fully private
+                internal search system. Staff can ask natural-language questions against internal
+                documentation, policies, contracts, or research without external API exposure.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Code generation and developer support</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Qwen Coder extends the family into software development workflows. For teams where
+                coding is a primary use case, see the dedicated Qwen Coder page for deployment
+                guidance.
+              </p>
+              <a href="/models/qwen2.5-coder/" class="mt-3 inline-block text-xs text-cyan-300 hover:text-cyan-200">
+                See Qwen Coder →
+              </a>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Visual document and image analysis</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Qwen VL handles screenshots, scanned forms, diagrams, charts, and images requiring
+                text extraction or visual interpretation. A higher-tier addition for teams where
+                document processing includes non-text content.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 5: Size selection guide -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Choosing the right size</p>
+          <h2 class="mt-3 text-3xl font-black">Which Qwen Model for Your Workload?</h2>
+          <p class="mt-5 text-slate-300">
+            The right Qwen model depends on your primary use case, team size, and hardware budget.
+            Use the table below as a starting guide. NoCloudGPT will confirm the right
+            configuration before the pilot begins.
+            NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.
+          </p>
+
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200">
+                <tr>
+                  <th class="px-4 py-3">Use case</th>
+                  <th class="px-4 py-3">Model track</th>
+                  <th class="px-4 py-3">Typical size</th>
+                  <th class="px-4 py-3">Starter hardware</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Proof-of-concept pilot</td>
+                  <td class="px-4 py-3">Qwen small</td>
+                  <td class="px-4 py-3">0.5B – 1.8B</td>
+                  <td class="px-4 py-3">Lightsail 4–8 GB</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">General business assistant</td>
+                  <td class="px-4 py-3">Qwen general</td>
+                  <td class="px-4 py-3">4B – 8B</td>
+                  <td class="px-4 py-3">Lightsail 8–16 GB</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Multilingual or demanding writing</td>
+                  <td class="px-4 py-3">Qwen general</td>
+                  <td class="px-4 py-3">14B – 32B</td>
+                  <td class="px-4 py-3">Entry GPU or on-premise</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Software development workflows</td>
+                  <td class="px-4 py-3">Qwen Coder</td>
+                  <td class="px-4 py-3">7B – 32B</td>
+                  <td class="px-4 py-3">Lightsail 16 GB or GPU</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Vision and document analysis</td>
+                  <td class="px-4 py-3">Qwen VL</td>
+                  <td class="px-4 py-3">7B – 72B</td>
+                  <td class="px-4 py-3">GPU instance or on-premise</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">High-volume team production</td>
+                  <td class="px-4 py-3">Qwen general</td>
+                  <td class="px-4 py-3">72B</td>
+                  <td class="px-4 py-3">Professional GPU / on-premise</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        
+
+        <!-- SECTION: Licensing information -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Licensing information</p>
+          <h2 class="mt-3 text-3xl font-black">Licensing Information</h2>
+          <p class="mt-5 text-slate-300">The Qwen model family is released by Alibaba Cloud under the <strong class="text-white">Qwen License</strong>, which is a custom license — not a standard open-source license like Apache 2.0 or MIT.</p>
+          <p class="mt-4 text-slate-300">Commercial use is permitted, but with conditions: you must comply with Alibaba's usage policy, you cannot use Qwen outputs to train models intended to compete with Qwen or Alibaba products, and deployments serving more than <strong class="text-white">100 million monthly active users</strong> require a separate commercial agreement with Alibaba Cloud.</p>
+          <p class="mt-4 text-slate-300">For most businesses, teams, and developers, the Qwen license is permissive enough for internal tools, customer-facing products, and SaaS applications — but you should review the terms carefully before deploying in large-scale consumer contexts.</p>
+          <p class="mt-5 text-slate-300"><strong class="text-white">Official model cards:</strong></p>
+          <ul class="mt-2 list-disc space-y-2 pl-5 text-slate-300">
+            <li><a href="https://huggingface.co/Qwen/Qwen2.5" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">Qwen2.5 on Hugging Face</a></li>
+            <li><a href="https://huggingface.co/Qwen/Qwen2.5-Coder" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">Qwen2.5-Coder on Hugging Face</a></li>
+          </ul>
+          <div class="mt-5 rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5">
+            <p class="text-sm text-slate-300"><strong class="text-amber-300">Disclaimer:</strong> NoCloudGPT provides this licensing summary as a convenience reference only. It does not constitute legal advice. License terms can change. Always review the official model card and consult your legal counsel before deploying any model in a commercial or regulated context.</p>
+          </div>
+        </section>
+
+        <!-- SECTION: Available model sizes -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Available model sizes</p>
+          <h2 class="mt-3 text-3xl font-black">Available Model Sizes</h2>
+          <p class="mt-5 text-slate-300">NoCloudGPT supports the full Qwen2.5 family, including both the general-purpose instruct models and the Coder-specific variants.</p>
+          <!-- INTERNAL: Verify Create individual size pages for each Qwen2.5 and Qwen2.5-Coder variant with hardware requirements, benchmark comparisons, and use-case-specific guidance before publishing. -->
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200">
+                <tr>
+                  <th class="px-4 py-3">Model Size</th>
+                  <th class="px-4 py-3">Ollama Tag</th>
+                  <th class="px-4 py-3">Recommended NoCloudGPT Tier</th>
+                  <th class="px-4 py-3">Notes</th>
+                  <th class="px-4 py-3"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Qwen2.5 0.5B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">qwen2.5:0.5b</code></td>
+                  <td class="px-4 py-3">Starter</td>
+                  <td class="px-4 py-3">Ultra-lightweight; useful for edge cases or embedded tools. Limited reasoning depth.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Qwen2.5 1.5B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">qwen2.5:1.5b</code></td>
+                  <td class="px-4 py-3">Starter</td>
+                  <td class="px-4 py-3">Fast and lean. Better for classification and short-form tasks than complex reasoning.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Qwen2.5 3B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">qwen2.5:3b</code></td>
+                  <td class="px-4 py-3">Starter</td>
+                  <td class="px-4 py-3">Solid entry point for personal use. Handles multilingual tasks better than comparably sized Western models.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Qwen2.5 7B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">qwen2.5:7b</code></td>
+                  <td class="px-4 py-3">Standard</td>
+                  <td class="px-4 py-3">The recommended starting point for most users. Strong multilingual output, capable coding, fast on modest hardware.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Qwen2.5 14B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">qwen2.5:14b</code></td>
+                  <td class="px-4 py-3">Standard</td>
+                  <td class="px-4 py-3">Noticeably sharper reasoning and writing quality. Good fit for team deployments and more demanding workflows.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Qwen2.5 32B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">qwen2.5:32b</code></td>
+                  <td class="px-4 py-3">Professional</td>
+                  <td class="px-4 py-3">Near-frontier quality for a locally-run model. Requires a capable GPU server.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Qwen2.5 72B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">qwen2.5:72b</code></td>
+                  <td class="px-4 py-3">Enterprise</td>
+                  <td class="px-4 py-3">Top of the open-weight Qwen family. Exceptional multilingual and reasoning performance. Requires serious GPU hardware.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Qwen2.5-Coder 1.5B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">qwen2.5-coder:1.5b</code></td>
+                  <td class="px-4 py-3">Starter</td>
+                  <td class="px-4 py-3">Purpose-built for code on minimal hardware. Useful for lightweight autocomplete or CI-adjacent tasks.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Qwen2.5-Coder 7B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">qwen2.5-coder:7b</code></td>
+                  <td class="px-4 py-3">Standard</td>
+                  <td class="px-4 py-3">Strong coding assistant at an accessible hardware cost. Recommended for most developer use cases.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Qwen2.5-Coder 32B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">qwen2.5-coder:32b</code></td>
+                  <td class="px-4 py-3">Professional</td>
+                  <td class="px-4 py-3">One of the best open coding models available. Handles complex, multi-file reasoning and uncommon languages well.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 6: Hardware and deployment reality -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Hardware and deployment reality</p>
+          <h2 class="mt-3 text-3xl font-black">What You Actually Need to Run Qwen</h2>
+          <p class="mt-5 text-slate-300">
+            Qwen's wide size range means hardware requirements vary significantly. The table below
+            is directional guidance. Actual RAM requirements depend on the specific model version,
+            quantization level, and context length in use. NoCloudGPT will confirm exact requirements
+            before your pilot begins.
+          </p>
+
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200">
+                <tr>
+                  <th class="px-4 py-3">Deployment tier</th>
+                  <th class="px-4 py-3">Typical model fit</th>
+                  <th class="px-4 py-3">Best use case</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Lightsail 4 GB</td>
+                  <td class="px-4 py-3">0.5B–1.8B at Q4 quantization</td>
+                  <td class="px-4 py-3">Single-user pilot. Demonstrating the concept. Entry-level focused tasks.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Lightsail 8–16 GB</td>
+                  <td class="px-4 py-3">4B–8B at Q4/Q5 quantization</td>
+                  <td class="px-4 py-3">Small team general assistant. Everyday business writing. Practical private AI for most organizations.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Entry GPU instance</td>
+                  <td class="px-4 py-3">14B–32B quantized, or 7B–8B full precision</td>
+                  <td class="px-4 py-3">Stronger multilingual quality. Qwen Coder. Multi-user workloads. Better reasoning on complex tasks.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Professional GPU server</td>
+                  <td class="px-4 py-3">32B–72B at production quantization</td>
+                  <td class="px-4 py-3">Full team production workloads. Qwen VL vision workflows. Maximum general quality.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">On-premise enterprise</td>
+                  <td class="px-4 py-3">Any size — spec to workload</td>
+                  <td class="px-4 py-3">Complete physical control. Strict data residency requirements. Large team deployments.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="mt-5 text-sm text-slate-400">
+            Most teams begin with a 4B–8B Qwen model on Lightsail. This covers the majority of
+            daily business writing and knowledge Q&A workloads at a predictable monthly cost.
+            Upgrading to a larger model or GPU hardware happens once the team has validated the
+            workflow and identified where more capability would save meaningful time.
+          </p>
+        </section>
+
+        <!-- SECTION 7: Ollama quick reference -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Technical reference</p>
+          <h2 class="mt-3 text-3xl font-black">Qwen on Ollama — Quick Reference</h2>
+          <p class="mt-5 text-slate-300">
+            All Qwen variants run through Ollama on your private server. NoCloudGPT handles the
+            installation and configuration. The commands below show the model lines available —
+            exact version tags should be verified against the live Ollama library before deployment.
+            NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.
+            time of installation.
+          </p>
+          <pre class="mt-5 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-6 text-sm text-slate-200"><code># Small pilot models
+ollama run qwen3:0.6b
+
+# General business assistant (verify current tag)
+ollama run qwen3
+
+# Larger general models
+ollama run qwen3:14b
+ollama run qwen3:32b
+
+# Coding assistant
+ollama run qwen2.5-coder
+
+# Vision and document analysis
+ollama run qwen2-vl</code></pre>
+          <p class="mt-4 text-sm text-slate-400">
+            NoCloudGPT selects the correct model tag, quantization level, and Ollama parameters
+            for your hardware tier and primary use case. You do not need to manage this yourself.
+          </p>
+        </section>
+
+        <!-- SECTION 8: When to choose another model -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Honest guidance</p>
+          <h2 class="mt-3 text-3xl font-black">When to Choose a Different Model Instead</h2>
+          <p class="mt-5 text-slate-300">
+            Qwen is an excellent general-purpose private AI family, but it is not always the
+            strongest choice for every workload.
+          </p>
+          <div class="mt-6 space-y-4">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">Your priority is legal, HR, or healthcare document work in English</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                For English-primary business document workflows, Llama offers a strong alternative
+                with a longer track record in Western business contexts and a large ecosystem of
+                fine-tuned variants.
+                <a href="/models/llama/" class="ml-1 text-cyan-300 hover:text-cyan-200">See Llama →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">Your primary need is mathematical reasoning or chain-of-thought analysis</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                DeepSeek R1 is purpose-built for reasoning-heavy workloads and may outperform Qwen
+                at similar hardware tiers on structured quantitative problems.
+                <a href="/models/deepseek/" class="ml-1 text-cyan-300 hover:text-cyan-200">See DeepSeek →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">You need the best possible quality on very small hardware</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Microsoft's Phi models are specifically designed for high reasoning quality at minimal
+                parameter counts. If hardware constraints are severe, Phi may deliver better output
+                than a small Qwen at the same memory footprint.
+                <a href="/models/phi/" class="ml-1 text-cyan-300 hover:text-cyan-200">See Phi →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">You need private document search rather than a generative assistant</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Qwen is a generative model. For semantic search and retrieval-augmented generation
+                (RAG) over internal documents, you also need a dedicated private embedding model.
+                <a href="/models/#embeddings" class="ml-1 text-cyan-300 hover:text-cyan-200">See Embeddings →</a>
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 9: Deploy CTA -->
+        <section class="rounded-3xl border border-cyan-500/30 bg-cyan-950/40 p-8 md:p-10">
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Deploy with NoCloudGPT</p>
+          <h2 class="mt-3 text-3xl font-black">Start Your Private Qwen Deployment</h2>
+          <p class="mt-5 text-slate-300">
+            NoCloudGPT installs Qwen on your Lightsail instance or on-premise server, configures
+            Ollama and OpenWebUI, and selects the right model variant and quantization for your
+            hardware and primary use case. Most installations are live within one business day.
+          </p>
+          <p class="mt-4 text-slate-300">
+            If you are not yet sure which Qwen model is right for your workload, the 90-day
+            Lightsail pilot is the lowest-friction starting point. Begin with a practical mid-size
+            model, learn from real usage, and adjust the configuration as your needs become clearer.
+          </p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <a href="/models/quote.html"
+               class="rounded-2xl bg-cyan-300 p-5 text-center font-bold text-slate-950 hover:bg-cyan-200">
+              Build your deployment quote
+            </a>
+            <a href="/models/deploy/lightsail-guide.html"
+               class="rounded-2xl border border-slate-600 p-5 text-center font-bold text-white hover:bg-slate-900">
+              Start the 90-day pilot
+            </a>
+            <a href="/models/deploy/on-premise.html"
+               class="rounded-2xl border border-slate-600 p-5 text-center font-bold text-white hover:bg-slate-900">
+              Request on-premise installation
+            </a>
+          </div>
+        </section>
+
+      </div>
+      <!-- ── END LEFT COLUMN ── -->
+
+      <!-- ── RIGHT SIDEBAR ── -->
+      <aside class="space-y-6 lg:sticky lg:top-8 lg:self-start">
+
+        <!-- Quick-reference card -->
+        <div class="rounded-3xl border border-cyan-500/30 bg-cyan-950/60 p-7">
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Quick reference</p>
+          <h2 class="mt-3 text-2xl font-black">Qwen deployment</h2>
+          <p class="mt-3 text-sm text-cyan-50">
+            The widest private AI ladder available — small pilots to 72B production.
+            General, Coder, and VL variants for every major workload.
+          </p>
+          <dl class="mt-5 space-y-3 text-sm">
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Developer</dt>
+              <dd class="font-semibold text-white">Alibaba Cloud</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Size range</dt>
+              <dd class="font-semibold text-white">0.5B – 72B+</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Variants</dt>
+              <dd class="font-semibold text-white">General, Coder, VL</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Multilingual</dt>
+              <dd class="font-semibold text-white">30+ languages</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Starter tier</dt>
+              <dd class="font-semibold text-white">Lightsail 4–8 GB</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-400">License</dt>
+              <dd class="font-semibold text-white">Confirm per generation</dd>
+            </div>
+          </dl>
+          <a href="/models/quote.html"
+             class="mt-6 block rounded-xl bg-cyan-300 px-5 py-3 text-center font-bold text-slate-950 hover:bg-cyan-200">
+            Build a Qwen quote
+          </a>
+        </div>
+
+        <!-- Model lines -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Model lines</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex gap-2"><span class="text-emerald-400">●</span> Small Qwen — pilots and tiny servers</li>
+            <li class="flex gap-2"><span class="text-cyan-400">●</span> Qwen general — everyday business assistant</li>
+            <li class="flex gap-2"><span class="text-violet-400">●</span> Qwen Coder — software development</li>
+            <li class="flex gap-2"><span class="text-amber-400">●</span> Qwen VL — vision and document workflows</li>
+          </ul>
+        </div>
+
+        <!-- Best-fit workloads -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Best-fit workloads</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Proof-of-concept pilots</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Business writing and communications</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Multilingual document work</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Internal knowledge base Q&A</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Code generation (Qwen Coder)</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Visual document analysis (Qwen VL)</li>
+          </ul>
+        </div>
+
+        <!-- INTERNAL: Verify final sidebar artwork before publishing. -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Model artwork</h3>
+          <!-- INTERNAL: Verify Replace with final Qwen family card artwork before publishing. -->
+          <div class="mt-4 flex h-32 w-full items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-950 text-xs text-slate-500 text-center px-4">
+          </div>
+        </div>
+
+        <!-- Related pages -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Related pages</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/qwen2.5-coder/">Qwen Coder — software engineering</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/llama/">Llama — general-purpose private AI</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/deepseek/">DeepSeek — technical reasoning</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/phi/">Phi — high quality on small hardware</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/llava/">LLaVA — vision and image understanding</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/#embeddings">Embeddings — private search and RAG</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/deploy/lightsail-guide.html">90-day Lightsail pilot guide</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/deploy/on-premise.html">On-premise Linux installation</a></li>
+          </ul>
+        </div>
+
+      </aside>
+      <!-- ── END SIDEBAR ── -->
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="border-t border-slate-800 bg-slate-950 px-6 py-10 text-center text-sm text-slate-500">
+    <p>NoCloudGPT is an independent deployment service. All model names and trademarks are the property of their respective developers. NoCloudGPT is not affiliated with or endorsed by Alibaba Cloud or any model developer referenced on this page.</p>
+  
+  <!-- ============================================================
+       LICENSING DISCLAIMER
+  ============================================================ -->
+  </footer>
+
+
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section class="border-t border-slate-800 bg-slate-900 px-6 py-8">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Artwork and source references</p>
+      <div class="mt-4 grid gap-4 text-xs text-slate-500 md:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <p class="font-semibold text-slate-400">Hero image</p>
+          <p class="mt-1">AI-generated abstract artwork created for NoCloudGPT. Original work, no third-party license required.</p>
+          <!-- INTERNAL: Verify Replace with licensed photo from Unsplash when available before publishing. -->
+          <!-- Unsplash search reference: https://unsplash.com/s/photos/global-network -->
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Developer reference</p>
+          <p class="mt-1">Qwen is developed by <a href="https://qwen.ai/" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">Alibaba Cloud</a>. NoCloudGPT is an independent deployment service and is not affiliated with or endorsed by Alibaba Cloud.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Model catalog reference</p>
+          <p class="mt-1">See the <a href="https://ollama.com/library/qwen" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">Ollama library page for Qwen</a> for current model tags, sizes, and release notes.</p>
+          <!-- card.webp, sidebar.webp, og.webp: TODO — see models/artwork-sources.md -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

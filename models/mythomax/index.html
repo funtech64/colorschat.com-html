@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>MythoMax — Private Creative and Roleplay AI for Writers and Studios | NoCloudGPT</title>
+  <meta name="description" content="Deploy MythoMax privately with NoCloudGPT. The community's most respected creative writing and roleplay model — uncensored, on your infrastructure, with no content moderation layer between you and your work.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/mythomax/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<header class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-12">
+      <a href="../index.html" class="text-sm font-semibold text-cyan-300">← Back to model menu</a>
+      <p class="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">MythoMax</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">MythoMax — The Creative Writing and Roleplay Model That Refuses to Break Character</h1>
+  <!-- INTERNAL: Verify Add hero.webp — see models/artwork-sources.md, row: mythomax before publishing. -->
+  <!-- Unsplash reference: https://unsplash.com/s/photos/fantasy-ai -->
+
+      <p class="mt-6 max-w-3xl text-lg text-slate-300">MythoMax is the open-source community's most enduring creative writing and collaborative fiction model — built through model merging to combine narrative depth, character consistency, and expressive range that instruction-tuned business models deliberately avoid. Deploy it privately and write without a safety layer second-guessing your fiction.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="../quote.html" class="rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+        <a href="../deploy/lightsail-guide.html" class="rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:bg-slate-900">Start the 90-day Lightsail pilot</a>
+        <a href="../deploy/on-premise.html" class="rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:bg-slate-900">Request on-premise installation</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <section class="grid gap-8 lg:grid-cols-[1.55fr_0.95fr]">
+      <article class="rounded-3xl border border-slate-800 bg-slate-900 p-8 md:p-10">
+
+        <p class="text-slate-300">Every commercial AI assistant — GPT-4, Claude, Gemini, and the rest — is built with a content moderation layer that has no interest in your fiction. It does not know the difference between you writing a villain's monologue for a published novel and someone attempting to extract harmful instructions. It treats both the same way, interrupting your work with refusals, warnings, and broken immersion that make it functionally useless as a creative partner for anything with moral complexity, darkness, or mature themes.
+<!-- Secondary artwork -->
+<div class="secondary-artwork my-8 md:float-right md:ml-6 md:mb-4 md:max-w-[42%]">
+  <a href="https://commons.wikimedia.org/wiki/File%3AArtemisa_edo_Efesoko_anderea.jpg" target="_blank" rel="noopener">
+    <img src="/models/mythomax/secondary.webp" alt="Mythomax secondary visual" class="rounded-xl border border-slate-700">
+  </a>
+  <p class="mt-1 text-center text-xs text-slate-400">
+    Source: <a href="https://commons.wikimedia.org/wiki/File%3AArtemisa_edo_Efesoko_anderea.jpg" class="underline">Wikimedia Commons</a>
+  </p>
+</div>
+</p>
+        <p class="mt-4 text-slate-300">MythoMax was built specifically to solve this problem. Created by Gryphe through a sophisticated merging of multiple fine-tuned models — including MythoLogic-L2, Chronos, and Hermes — MythoMax combines the narrative sophistication, character depth, and contextual awareness that makes a language model genuinely useful for creative work. It has been the community standard for serious creative AI since its release and has maintained that position through successive generations of model development because nothing else with similar accessibility matches it for sustained narrative quality.</p>
+        <p class="mt-4 text-slate-300">The model merging approach that produced MythoMax is worth understanding because it explains what makes the model distinctive. Rather than simply fine-tuning Llama 2 on creative writing data — which would produce a more capable but still constrained creative assistant — Gryphe combined models that had been separately optimized for different creative dimensions, then merged their learned representations. The result is a model that handles character voice, narrative consistency, emotional authenticity, plot coherence, and mature thematic content simultaneously — capabilities that a single fine-tuning run has difficulty developing at the same depth.</p>
+        <p class="mt-4 text-slate-300">Deploying MythoMax privately means the model runs entirely on your infrastructure with no external API call, no usage logging, and no content policy applied to your output. What you write stays on your machine. This matters both for creative freedom and for practical security: writers, screenwriters, and game designers working on unpublished projects have legitimate reasons not to submit their creative drafts to a cloud service's training pipeline.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Why Creative Professionals Need a Different Kind of Model</h2>
+        <p class="mt-5 text-slate-300">The tension between safety-tuned commercial AI and creative writing is not a minor inconvenience — it is a fundamental incompatibility. Fiction requires moral complexity. Literature requires villains who think they are right, trauma depicted honestly, violence with consequences, sexuality as human experience, and ideological perspectives the author may personally oppose but needs to render authentically. A model trained to avoid producing anything that could be considered harmful or offensive cannot do this work consistently.</p>
+        <p class="mt-4 text-slate-300">The commercial AI safety approach optimizes for the worst-case interpretation of any given prompt. When you write a war scene, the safety layer reads it as potential violence promotion. When you write a morally compromised character, it reads it as harmful content. When you write historical fiction involving atrocity, it reads it as atrocity normalization. The refusals are not targeted — they are pattern-matched, and the pattern matching catches an enormous amount of legitimate creative work in its net.</p>
+        <p class="mt-4 text-slate-300">MythoMax does not operate with this layer. It understands context, holds narrative frame across long exchanges, maintains character voice without breaking to add disclaimers, and engages with the full range of human experience that serious fiction requires. For professional writers, this is the difference between a collaborator and an editor who rewrites your manuscript to remove everything interesting.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Where MythoMax Consistently Delivers</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Sustained character voice across long sessions</h3>
+            <p class="mt-3 text-slate-400">MythoMax holds character voice, personality, speech patterns, and behavioral consistency across extended roleplay and collaborative fiction sessions in a way that most models — including much larger ones — fail to do. Characters built in session remain themselves ten thousand words later. This is the single most requested capability in creative AI and the one most models fail at first.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Narrative depth and plot coherence</h3>
+            <p class="mt-3 text-slate-400">The model maintains narrative threads, honors established world-building, remembers earlier plot events within its context window, and writes toward dramatic arc rather than filling space. It understands the difference between scenes that advance story and scenes that exist for their own sake, and produces the former when given appropriate direction.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Emotional register and tonal range</h3>
+            <p class="mt-3 text-slate-400">MythoMax writes with genuine emotional range — from dark and violent to tender and comedic — and shifts register cleanly when the narrative requires it. It does not flatten tone toward the safe middle that commercial models gravitate toward. This makes it usable for the full spectrum of fiction genres, not just the ones that happen to be inoffensive.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Collaborative worldbuilding and lore maintenance</h3>
+            <p class="mt-3 text-slate-400">Given a world bible, character sheets, or established lore, MythoMax integrates this material into its output without contradiction or drift. For game designers, tabletop RPG authors, and fiction writers building complex settings, this consistency dramatically reduces the editing burden of using AI assistance in a long-form creative process.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Prose quality that reads as intentional writing</h3>
+            <p class="mt-3 text-slate-400">MythoMax produces prose that reads as if a writer made choices — varied sentence rhythm, deliberate word selection, scene-appropriate pacing — rather than the statistically averaged text that feels undeniably AI-generated. For writers using AI assistance for drafts they intend to publish or produce, this quality floor matters enormously.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Runs well on modest hardware</h3>
+            <p class="mt-3 text-slate-400">Based on Llama 2 13B, MythoMax runs comfortably on an 8 GB Lightsail instance at Q4 quantization, making it one of the most accessible high-quality creative models in terms of deployment cost. Solo writers and small creative teams can have a private MythoMax instance running for a monthly cost well below most professional software subscriptions.</p>
+          </div>
+        </div>
+
+        <!-- SECTION: Who this model family is for -->
+        <p class="mt-10 text-sm font-bold uppercase tracking-widest text-cyan-400">Who this model family is for</p>
+        <h2 class="mt-3 text-3xl font-black">Who This Model Family is For</h2>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">👤</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Personal use</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">Mythomax is an excellent choice if you want a private creative writing partner that runs entirely on your own machine. It excels at storytelling, world-building, character-driven roleplay, and generating vivid, imaginative prose. Whether you're writing fiction, running solo tabletop campaigns, or exploring narrative ideas, Mythomax delivers consistent personas and engaging writing. It is not the right model for factual research, coding, or analytical tasks — its strength is creativity and narrative flair.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">🏢</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Business / team use</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">Teams in game development, interactive fiction, narrative design, and entertainment can use Mythomax to rapidly generate dialogue, brainstorm story arcs, and prototype characters while keeping unreleased intellectual property off third-party servers. It is particularly useful during early ideation and drafting phases. For customer-facing tools, legal content, financial analysis, or any work requiring high factual reliability, a more analytically grounded model family will serve you better.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">⚙️</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Developer &amp; technical use</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">Developers building roleplay applications, AI companions, text adventures, or interactive storytelling tools will find Mythomax a practical foundation for maintaining character consistency and narrative tone. It responds well to persona and style instructions. However, because many Mythomax variants are merges built on older Llama 2-era base models, they generally have smaller context windows and weaker performance on coding, tool use, and structured output compared to newer models.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">🔬</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Data science &amp; research</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">Researchers studying creative text generation, narrative coherence, persona modeling, or roleplay behavior will find Mythomax a well-known and useful baseline in the open-source community. Running it locally provides full control over sampling parameters and reproducibility for experiments. It is not suited for research requiring strong factual grounding, mathematical reasoning, or long-context analytical capabilities.</p>
+          </div>
+        </div>
+
+        <h2 class="mt-10 text-3xl font-black">Who Should Be Running MythoMax</h2>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Fiction writers — novelists, short story authors, and literary writers</h3>
+        <p class="mt-3 text-slate-300">Professional and serious amateur fiction writers who use AI assistance for drafting, brainstorming, character development, and prose generation need a model that does not sanitize their work. MythoMax can write the villain's scene without a disclaimer, continue the dark subplot without refusing, and maintain the morally ambiguous protagonist without editorializing.</p>
+        <p class="mt-4 text-slate-300">The private deployment aspect matters here beyond just creative freedom. Unpublished manuscripts have significant commercial value, and submitting chapters to an OpenAI or Anthropic API creates at minimum an ambiguity about whether that material enters a training pipeline. MythoMax on your own Lightsail instance means your unpublished novel stays yours, processed by a model that never phones home.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Screenwriters and television writers</h3>
+        <p class="mt-3 text-slate-300">Screenwriting involves creating characters who do terrible things, writing dialogue for perspectives you oppose, and depicting violence, abuse, addiction, and moral failure with unflinching specificity. The dramatic requirement for authentic darkness in character and conflict is not optional — it is what separates meaningful television from sanitized content that audiences rightly dismiss.</p>
+        <p class="mt-4 text-slate-300">MythoMax can write a scene from the antagonist's perspective without moral hedging. It can continue a difficult dialogue without inserting a redemption arc that was not requested. It can draft the scene your showrunner asked for without rewriting it into something safer and less true. For working screenwriters, this functional difference from commercial AI tools is significant.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Tabletop RPG game masters and campaign designers</h3>
+        <p class="mt-3 text-slate-300">Running a tabletop campaign — whether Dungeons and Dragons, Pathfinder, Call of Cthulhu, or any narrative RPG system — requires an enormous amount of improvisational content: NPC voices, villain motivations, atmosphere writing, encounter flavor, faction dialogue, and narrative responses to player choices. MythoMax handles all of this with the consistency and quality that makes it genuinely useful as a GM assistant rather than a liability that requires constant correction.</p>
+        <p class="mt-4 text-slate-300">The ability to maintain NPC voices over the course of a multi-session campaign, hold faction lore consistently, and respond to unexpected player actions in ways that feel organic rather than formulaic makes MythoMax particularly valuable for GMs running long-form campaigns with complex political or social dynamics.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Video game writers and narrative designers</h3>
+        <p class="mt-3 text-slate-300">Game narrative requires volume. A mid-sized RPG has more prose than most published novels — item descriptions, dialogue trees, codex entries, environmental storytelling, questline text, and character backstories all require consistent voice, world-coherent content, and genre-appropriate tone. MythoMax running on studio or personal infrastructure can generate draft content at scale that matches the game's established tone without the safety restrictions that make commercial AI tools consistently refuse to write conflict-appropriate content for mature-rated titles.</p>
+        <p class="mt-4 text-slate-300">For indie studios and solo developers, the economics are particularly compelling: a private MythoMax deployment for game writing costs a fraction of commercial AI API usage at the content volumes that game development requires.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Interactive fiction and adult visual novel developers</h3>
+        <p class="mt-3 text-slate-300">Adult interactive fiction, visual novels, and story-driven games represent a significant and economically substantial creative category that commercial AI services will not support. Developers in this category have no practical path to using OpenAI, Anthropic, or Google's AI services for content generation. MythoMax running privately is the model that makes AI-assisted adult content development technically and legally viable — the model runs on your server, generates into your pipeline, and the output is yours.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Collaborative fiction communities and platforms</h3>
+        <p class="mt-3 text-slate-300">Online roleplay communities, collaborative fiction platforms, and shared world-building projects increasingly want to offer AI-assisted writing tools to their members. A private MythoMax deployment gives a platform operator an AI writing assistant they can configure for their community's specific genre and content standards — without routing member creative work through a third-party API and without subjecting their community to a content policy written for a general audience.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Understanding What MythoMax Is and Is Not</h2>
+        <p class="mt-5 text-slate-300">MythoMax is a creative writing model. It is exceptional at character-driven fiction, narrative collaboration, roleplay, and prose generation with emotional and thematic depth. It is not optimized for business tasks, coding assistance, factual research, or analytical work — and using it for these purposes will produce noticeably weaker results than using a model designed for those tasks. The choice of model should match the task category.</p>
+        <p class="mt-4 text-slate-300">The model is based on Llama 2 13B, which means its world knowledge and reasoning capability reflect that generation of base model. It is not a frontier model in terms of general intelligence. It is a frontier model in terms of creative writing quality for its parameter count, which is the dimension that matters for its intended use.</p>
+        <p class="mt-4 text-slate-300">Organizations that need both creative writing capability and business AI assistance should consider running two models on the same infrastructure — MythoMax for creative work and a model like Mistral, Llama 3, or Gemma 3 for business tasks. This is technically straightforward with Ollama and significantly more cost-effective than maintaining separate deployments.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Hardware and Deployment Reality for MythoMax</h2>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200">
+              <tr>
+                <th class="px-4 py-3">Configuration</th>
+                <th class="px-4 py-3">Recommended instance</th>
+                <th class="px-4 py-3">Best use</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">MythoMax 13B Q4</td>
+                <td class="px-4 py-3">8 GB Lightsail</td>
+                <td class="px-4 py-3">Solo writer, individual GM, personal creative assistant</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">MythoMax 13B Q5/Q6</td>
+                <td class="px-4 py-3">16 GB Lightsail</td>
+                <td class="px-4 py-3">Higher quality output, small team creative platform</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">MythoMax + second model</td>
+                <td class="px-4 py-3">16–32 GB instance</td>
+                <td class="px-4 py-3">Creative AI plus business AI on shared infrastructure</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Studio / platform deployment</td>
+                <td class="px-4 py-3">GPU instance or on-premise</td>
+                <td class="px-4 py-3">Multi-user creative platform, game studio pipeline</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-5 text-slate-300">MythoMax at Q4 on an 8 GB Lightsail instance is one of the most cost-effective private AI deployments available. For solo writers and individual game masters, the monthly infrastructure cost is modest enough that it competes directly with a single software subscription. NoCloudGPT handles the setup so the writer can focus on writing rather than server configuration.</p>
+
+        <!-- SECTION: Licensing information -->
+        <p class="mt-10 text-sm font-bold uppercase tracking-widest text-cyan-400">Licensing information</p>
+        <h2 class="mt-3 text-3xl font-black">Licensing Information</h2>
+        <p class="mt-5 text-slate-300">Mythomax is a community merge (originally created by Gryphe) built primarily on Llama 2 base weights. As a result, it is governed by the <strong class="text-white">Meta Llama 2 Community License</strong>. This license permits commercial use for most organizations, but includes the standard restriction: if your product or service has more than 700 million monthly active users, you must request a separate license from Meta.</p>
+        <p class="mt-4 text-slate-300">You should always review the specific model card for the exact variant you intend to deploy.</p>
+        <p class="mt-5 text-slate-300"><strong class="text-white">Official source:</strong></p>
+        <ul class="mt-2 list-disc space-y-2 pl-5 text-slate-300">
+          <li><a href="https://huggingface.co/Gryphe/MythoMax-L2-13b" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">Gryphe/MythoMax-L2-13b on Hugging Face</a></li>
+        </ul>
+        <div class="mt-5 rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5">
+          <p class="text-sm text-slate-300"><strong class="text-amber-300">Disclaimer:</strong> NoCloudGPT provides this licensing summary as a convenience reference only. It does not constitute legal advice. License terms can change. Always review the official model card and consult your legal counsel before deploying any model in a commercial or regulated context.</p>
+        </div>
+
+        <!-- SECTION: Available model sizes -->
+        <p class="mt-10 text-sm font-bold uppercase tracking-widest text-cyan-400">Available model sizes</p>
+        <h2 class="mt-3 text-3xl font-black">Available Model Sizes</h2>
+        <!-- INTERNAL: Verify Create individual model size detail pages for each Mythomax variant with creative writing benchmarks and prompt examples before publishing. -->
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200">
+              <tr>
+                <th class="px-4 py-3">Model Size</th>
+                <th class="px-4 py-3">Ollama Tag</th>
+                <th class="px-4 py-3">Recommended NoCloudGPT Tier</th>
+                <th class="px-4 py-3">Notes</th>
+                <th class="px-4 py-3"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Mythomax 13B</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">mythomax:13b</code></td>
+                <td class="px-4 py-3">Starter / Professional</td>
+                <td class="px-4 py-3">The most widely used and recommended size. Excellent balance of creative quality, character consistency, and hardware requirements.</td>
+                <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Mythomax 13B (Q4/Q5)</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">mythomax:13b-q4_K_M</code></td>
+                <td class="px-4 py-3">Starter</td>
+                <td class="px-4 py-3">Quantized version for lower memory use. Still strong for creative writing and roleplay with only modest quality trade-offs.</td>
+                <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Mythomax 13B (Q8)</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">mythomax:13b-q8_0</code></td>
+                <td class="px-4 py-3">Professional</td>
+                <td class="px-4 py-3">Higher-fidelity quantization. Recommended when you want the best prose quality and character consistency your hardware can support.</td>
+                <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-5 rounded-2xl border border-slate-800 bg-slate-950 p-5">
+          <p class="text-sm text-slate-300"><strong class="text-white">Positioning note:</strong> Mythomax is optimized for <strong class="text-white">creative writing and roleplay</strong>. It produces imaginative, stylistically rich text and maintains consistent characters well. It is not the best choice for factual accuracy, coding, structured data tasks, or analytical reasoning. Newer generalist models generally outperform it in those areas.</p>
+        </div>
+
+        <h2 class="mt-10 text-3xl font-black">Deploy MythoMax on Your Infrastructure</h2>
+        <p class="mt-5 text-slate-300">NoCloudGPT configures MythoMax on your Lightsail instance or on-premise server with Ollama and OpenWebUI. System prompt configuration for your specific genre — dark fantasy, contemporary fiction, horror, science fiction, mature roleplay — is available on request. For platforms and studios, multi-user access configuration and API endpoint setup are included.</p>
+        <div class="mt-6 grid gap-3 md:grid-cols-3">
+          <a href="../quote.html" class="rounded-2xl bg-cyan-300 p-5 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+          <a href="../deploy/lightsail-guide.html" class="rounded-2xl border border-slate-700 p-5 font-bold text-white hover:bg-slate-950">Start the 90-day Lightsail pilot</a>
+          <a href="../deploy/on-premise.html" class="rounded-2xl border border-slate-700 p-5 font-bold text-white hover:bg-slate-950">Request on-premise installation</a>
+        </div>
+      </article>
+
+      <aside class="space-y-6">
+        <div class="rounded-3xl border border-cyan-500/30 bg-cyan-950/60 p-8">
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-200">MythoMax deployment</p>
+          <h2 class="mt-3 text-3xl font-black">Creative AI that stays in character. On your server. No content policy.</h2>
+          <p class="mt-4 text-cyan-50">MythoMax is the community standard for creative writing and roleplay AI — running privately means no moderation layer between you and your work, and no cloud service logging your drafts.</p>
+          <a href="../quote.html" class="mt-6 inline-block rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build a MythoMax quote</a>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Best-fit workloads</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li>Novel and short fiction drafting</li>
+            <li>Screenwriting with moral complexity</li>
+            <li>Tabletop RPG campaign assistance</li>
+            <li>Video game narrative content</li>
+            <li>Adult interactive fiction development</li>
+            <li>Collaborative fiction platforms</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Key differentiators</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>No commercial content moderation layer</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Sustained character voice across long sessions</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Full tonal and thematic range</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Model-merge architecture for narrative depth</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Runs on 8 GB Lightsail — very low cost</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Related pages</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li><a class="text-cyan-300" href="../mistral-family/index.html">Mistral — business AI</a></li>
+            <li><a class="text-cyan-300" href="../llama/index.html">Llama 3 — general purpose</a></li>
+            <li><a class="text-cyan-300" href="../deploy/lightsail-guide.html">Lightsail setup guide</a></li>
+            <li><a class="text-cyan-300" href="../deploy/on-premise.html">On-premise Linux guide</a></li>
+            <li><a class="text-cyan-300" href="../quote.html">Get a deployment quote</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="mt-16 border-t border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-10 text-sm text-slate-500">
+      <p>© 2025 NoCloudGPT. Private AI deployment on Amazon Lightsail and on-premise Linux servers.</p>
+      <p class="mt-2">
+        <a href="../../index.html" class="text-cyan-400 hover:text-cyan-300">Home</a> ·
+        <a href="../index.html" class="text-cyan-400 hover:text-cyan-300">Model menu</a> ·
+        <a href="../quote.html" class="text-cyan-400 hover:text-cyan-300">Get a quote</a>
+      </p>
+    </div>
+  </footer>
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section style="border-top:1px solid #1e293b; background:#0f172a; padding:2rem 1.5rem; margin-top:3rem;">
+    <div style="max-width:56rem; margin:0 auto; font-size:0.75rem; color:#64748b;">
+      <p style="font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Artwork and source references</p>
+      <div style="display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Hero image</p>
+          
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Developer reference</p>
+          <p style="margin-top:0.25rem;">MythoMax is developed by <a href="https://huggingface.co/Gryphe" target="_blank" rel="noopener" style="color:#67e8f9;">Gryphe</a>. NoCloudGPT is an independent deployment service not affiliated with Gryphe.</p>
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Model catalog</p>
+          <p style="margin-top:0.25rem;">See <a href="https://ollama.com/library/mythomax" target="_blank" rel="noopener" style="color:#67e8f9;">Ollama library: mythomax</a> for current tags and sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>PaliGemma Private Deployment | NoCloudGPT</title>
+  <meta name="description" content="Deploy Google's PaliGemma vision model privately with Ollama on AWS Lightsail. Specialized in image captioning, object detection, and visual QA — runs on 4GB RAM. No API keys required." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- Nav -->
+  <nav class="border-b border-gray-800 px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-xl font-bold text-white tracking-tight">NoCloudGPT</a>
+    <div class="flex gap-6 text-sm text-gray-400">
+      <a href="/models/" class="hover:text-white transition">Models</a>
+      <a href="/pricing" class="hover:text-white transition">Pricing</a>
+      <a href="/models/deploy/" class="hover:text-white transition">Docs</a>
+      <a href="/contact" class="hover:text-white transition">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-6 pt-20 pb-12 text-center">
+    <span class="inline-block bg-blue-500/10 text-blue-400 text-xs font-semibold px-3 py-1 rounded-full mb-4 uppercase tracking-widest">Vision · Multimodal · Google Open Model</span>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6">
+      PaliGemma: Google's Efficient Vision Model for Private Deployment
+    </h1>
+  <!-- INTERNAL: Verify Add hero.webp — see models/artwork-sources.md, row: paligemma before publishing. -->
+  <!-- Unsplash reference: https://unsplash.com/s/photos/vision-ai -->
+
+    <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-8">
+      PaliGemma is Google's open-weight vision-language model built for specialized tasks: image captioning, object detection, visual question answering, and scene understanding. It runs on just 4GB of RAM, making it one of the most cost-efficient vision models available for private infrastructure — no Google Cloud account required.
+    </p>
+    <a href="/contact" class="inline-block bg-blue-500 hover:bg-blue-400 text-white font-semibold px-8 py-3 rounded-lg transition">
+      Start Your 90-Day Pilot →
+    </a>
+  </section>
+
+  <!-- What Is PaliGemma -->
+  <section class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-2xl font-bold text-white mb-6">What Is PaliGemma</h2>
+    <p class="text-gray-400 mb-4">
+      PaliGemma combines Google's SigLIP vision encoder with a Gemma 2B language model. The design is deliberately task-focused: rather than trying to be a general-purpose conversational assistant, PaliGemma excels at <strong class="text-white">structured vision tasks</strong> — answering specific questions about images, generating accurate captions, detecting and localizing objects, and performing document understanding on visually rich inputs.
+    </p>
+
+<!-- Secondary artwork -->
+<div class="secondary-artwork my-8 md:float-right md:ml-6 md:mb-4 md:max-w-[42%]">
+  <a href="https://commons.wikimedia.org/wiki/File%3A2023-08-30_-_Fujinon_GF_120mm_F4_LM_OIS_WR_Macro_Lens_-_DSG6179_-_%28HiRes_focus_stack%29.jpg" target="_blank" rel="noopener">
+    <img src="/models/paligemma/secondary.webp" alt="Paligemma secondary visual" class="rounded-xl border border-slate-700">
+  </a>
+  <p class="mt-1 text-center text-xs text-slate-400">
+    Source: <a href="https://commons.wikimedia.org/wiki/File%3A2023-08-30_-_Fujinon_GF_120mm_F4_LM_OIS_WR_Macro_Lens_-_DSG6179_-_%28HiRes_focus_stack%29.jpg" class="underline">Wikimedia Commons</a>
+  </p>
+</div>
+    <p class="text-gray-400 mb-4">
+      This focused architecture means it performs at a level competitive with much larger models on captioning and detection benchmarks, while requiring a fraction of the compute. The 3B parameter model at Q4 quantization fits comfortably within 4GB of RAM — deployable on a Lightsail 4GB instance at roughly $16–20/month.
+    </p>
+    <p class="text-gray-400">
+      For organizations that don't need open-ended visual conversation but do need high-accuracy image understanding in a private, auditable environment, PaliGemma is often the most economical choice in the vision model tier.
+    </p>
+  </section>
+
+  <!-- Capability Clusters -->
+  <section class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-2xl font-bold text-white mb-8">Core Capabilities</h2>
+    <div class="grid sm:grid-cols-2 gap-6">
+
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="text-blue-400 text-2xl mb-3">🏷️</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Image Captioning</h3>
+        <p class="text-gray-400 text-sm">Generate accurate, natural-language descriptions of images at scale. PaliGemma's SigLIP encoder captures fine-grained visual details, and the Gemma language backbone produces fluent, well-structured captions. Use it to auto-generate alt text for accessibility compliance, metadata for media libraries, or descriptions for e-commerce product images without manual review queues.</p>
+      </div>
+
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="text-blue-400 text-2xl mb-3">🔲</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Object Detection & Localization</h3>
+        <p class="text-gray-400 text-sm">PaliGemma can identify and locate objects within images, outputting bounding box coordinates alongside class labels. This makes it useful for visual inspection workflows, inventory systems, safety compliance checks (e.g., PPE detection in facility photos), and content tagging pipelines that need spatial awareness, not just category labels.</p>
+      </div>
+
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="text-blue-400 text-2xl mb-3">❓</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Visual Question Answering</h3>
+        <p class="text-gray-400 text-sm">Ask PaliGemma specific, targeted questions about an image and receive concise, accurate answers. "What color is the roof?" "How many items are on the shelf?" "Is the circuit board visibly damaged?" This makes it highly practical for structured pipelines where discrete questions replace open-ended analysis — faster, cheaper, and easier to validate.</p>
+      </div>
+
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="text-blue-400 text-2xl mb-3">📑</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Document & Scene Understanding</h3>
+        <p class="text-gray-400 text-sm">Process images of documents, signage, charts, and mixed text-visual content. PaliGemma handles scene text recognition alongside semantic understanding — it can read visible text in an image and reason about the surrounding context, making it useful for retail shelf analysis, document classification, and visual content moderation workflows.</p>
+      </div>
+
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="text-blue-400 text-2xl mb-3">🗂️</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Automated Image Classification</h3>
+        <p class="text-gray-400 text-sm">Route images into categories, flag anomalies, or score content against defined criteria — all described in natural language prompts rather than trained classifiers. PaliGemma's zero-shot performance on classification tasks means you can deploy new categorization logic without retraining, just by updating your prompt definitions.</p>
+      </div>
+
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="text-blue-400 text-2xl mb-3">♿</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Accessibility & Compliance Pipelines</h3>
+        <p class="text-gray-400 text-sm">Generate WCAG-compliant alt text for image-heavy web properties, internal documentation systems, or content management platforms. PaliGemma can be integrated into publishing workflows to auto-tag images before they reach production — reducing manual accessibility review effort while keeping image content within your network.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Who Should Deploy PaliGemma -->
+  <section class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-2xl font-bold text-white mb-6">Who Should Deploy PaliGemma</h2>
+    <div class="space-y-4">
+      <div class="flex gap-4 items-start">
+        <span class="text-blue-400 mt-1">▸</span>
+        <p class="text-gray-400"><strong class="text-white">E-commerce and media teams</strong> managing large image libraries who need automated captioning, alt text generation, and product image tagging without sending catalog images to third-party APIs.</p>
+      </div>
+      <div class="flex gap-4 items-start">
+        <span class="text-blue-400 mt-1">▸</span>
+        <p class="text-gray-400"><strong class="text-white">Facilities and operations teams</strong> running visual inspection workflows — equipment photos, safety audits, inventory checks — who want a lightweight, private detection model that doesn't require GPU infrastructure.</p>
+      </div>
+      <div class="flex gap-4 items-start">
+        <span class="text-blue-400 mt-1">▸</span>
+        <p class="text-gray-400"><strong class="text-white">Content and accessibility teams</strong> at organizations with WCAG compliance obligations who need to process historical image archives or maintain ongoing alt text generation for new content.</p>
+      </div>
+      <div class="flex gap-4 items-start">
+        <span class="text-blue-400 mt-1">▸</span>
+        <p class="text-gray-400"><strong class="text-white">Developers building structured vision pipelines</strong> who need a reliable, fast model for discrete VQA tasks — where the answer is a word, a number, or a bounding box — rather than open-ended visual conversation.</p>
+      </div>
+      <div class="flex gap-4 items-start">
+        <span class="text-blue-400 mt-1">▸</span>
+        <p class="text-gray-400"><strong class="text-white">Budget-conscious teams</strong> who want production-grade vision capability without the cost of 8B+ model compute. PaliGemma on a 4GB Lightsail instance is among the lowest-cost private vision deployments available.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deployment -->
+  <section class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-2xl font-bold text-white mb-6">Deployment Configuration</h2>
+    <p class="text-gray-400 mb-6">
+      PaliGemma is available via Ollama. The 3B model at Q4 quantization requires approximately 3–4GB of RAM, fitting cleanly on a Lightsail 4GB instance. For higher throughput or concurrent users, the 4GB instance should be treated as single-user or low-frequency use; upgrade to 8GB for team-level deployments.
+    </p>
+
+    <div class="grid sm:grid-cols-3 gap-4 mb-8">
+      <div class="bg-gray-900 border border-orange-500/40 rounded-xl p-5 text-center ring-1 ring-orange-500/30">
+        <div class="text-sm text-orange-400 mb-1">Minimum / Dev</div>
+        <div class="text-xl font-bold text-white">4GB RAM</div>
+        <div class="text-sm text-blue-400 mt-1">Lightsail 4GB</div>
+        <div class="text-xs text-gray-500 mt-2">~$16–20/mo · Single user</div>
+      </div>
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 text-center">
+        <div class="text-sm text-gray-500 mb-1">Recommended</div>
+        <div class="text-xl font-bold text-white">8GB RAM</div>
+        <div class="text-sm text-blue-400 mt-1">Lightsail 8GB</div>
+        <div class="text-xs text-gray-500 mt-2">Team deployments</div>
+      </div>
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 text-center">
+        <div class="text-sm text-gray-500 mb-1">GPU Option</div>
+        <div class="text-xl font-bold text-white">4GB+ VRAM</div>
+        <div class="text-sm text-blue-400 mt-1">On-Premise GPU</div>
+        <div class="text-xs text-gray-500 mt-2">Fast inference · High volume</div>
+      </div>
+    </div>
+
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+      <h3 class="text-white font-semibold mb-3">Quick Start with Ollama</h3>
+      <pre class="text-sm text-green-400 overflow-x-auto"><code># Install Ollama
+curl -fsSL https://ollama.com/install.sh | sh
+
+# Pull PaliGemma (3B)
+ollama pull paligemma3b
+
+# Run inference
+ollama run paligemma3b</code></pre>
+      <p class="text-gray-500 text-xs mt-3">NoCloudGPT handles full server provisioning, Ollama installation, model configuration, and system monitoring as part of your pilot engagement.</p>
+    </div>
+  </section>
+
+  <!-- PaliGemma vs. Alternatives -->
+  <section class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-2xl font-bold text-white mb-6">PaliGemma vs. Other Vision Models</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left border border-gray-800 rounded-xl overflow-hidden">
+        <thead class="bg-gray-900 text-gray-400">
+          <tr>
+            <th class="px-4 py-3">Model</th>
+            <th class="px-4 py-3">RAM (Q4)</th>
+            <th class="px-4 py-3">Best For</th>
+            <th class="px-4 py-3">Conversational?</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+          <tr class="bg-gray-950">
+            <td class="px-4 py-3 text-white font-medium">PaliGemma 3B</td>
+            <td class="px-4 py-3 text-blue-400">~3–4GB</td>
+            <td class="px-4 py-3 text-gray-300">Captioning, detection, VQA</td>
+            <td class="px-4 py-3 text-gray-400">Limited</td>
+          </tr>
+          <tr class="bg-gray-900">
+            <td class="px-4 py-3 text-white font-medium">Moondream 2B</td>
+            <td class="px-4 py-3 text-gray-400">~2GB</td>
+            <td class="px-4 py-3 text-gray-300">Edge / minimal hardware</td>
+            <td class="px-4 py-3 text-gray-400">Basic</td>
+          </tr>
+          <tr class="bg-gray-950">
+            <td class="px-4 py-3 text-white font-medium">LLaVA-Phi-3</td>
+            <td class="px-4 py-3 text-gray-400">~4GB</td>
+            <td class="px-4 py-3 text-gray-300">General visual QA</td>
+            <td class="px-4 py-3 text-gray-400">Moderate</td>
+          </tr>
+          <tr class="bg-gray-900">
+            <td class="px-4 py-3 text-white font-medium">BakLLaVA 7B</td>
+            <td class="px-4 py-3 text-gray-400">~6–7GB</td>
+            <td class="px-4 py-3 text-gray-300">Visual reasoning, documents</td>
+            <td class="px-4 py-3 text-gray-400">Strong</td>
+          </tr>
+          <tr class="bg-gray-950">
+            <td class="px-4 py-3 text-white font-medium">Qwen2-VL 7B</td>
+            <td class="px-4 py-3 text-gray-400">~6–8GB</td>
+            <td class="px-4 py-3 text-gray-300">Charts, multilingual docs</td>
+            <td class="px-4 py-3 text-gray-400">Strong</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-4xl mx-auto px-6 py-16 text-center">
+    <h2 class="text-3xl font-bold text-white mb-4">Deploy PaliGemma for Under $20/Month</h2>
+    <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+      NoCloudGPT sets up PaliGemma on a Lightsail 4GB instance — fully configured, privately accessible, with no data leaving your infrastructure. Start a 90-day pilot and build your vision pipeline with predictable, flat-rate compute costs.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="/contact" class="bg-blue-500 hover:bg-blue-400 text-white font-semibold px-8 py-3 rounded-lg transition">
+        Start 90-Day Pilot
+      </a>
+      <a href="/models/" class="border border-gray-700 hover:border-gray-500 text-gray-300 font-semibold px-8 py-3 rounded-lg transition">
+        Compare All Vision Models
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800 px-6 py-8 text-center text-sm text-gray-600">
+    <p>© 2025 NoCloudGPT. Private AI deployment via Ollama — your data never leaves your infrastructure.</p>
+  </footer>
+
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section style="border-top:1px solid #1e293b; background:#0f172a; padding:2rem 1.5rem; margin-top:3rem;">
+    <div style="max-width:56rem; margin:0 auto; font-size:0.75rem; color:#64748b;">
+      <p style="font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Artwork and source references</p>
+      <div style="display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Hero image</p>
+          
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Developer reference</p>
+          <p style="margin-top:0.25rem;">PaliGemma is developed by <a href="https://deepmind.google/models/gemma/" target="_blank" rel="noopener" style="color:#67e8f9;">Google DeepMind</a>. NoCloudGPT is an independent deployment service not affiliated with Google DeepMind.</p>
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Model catalog</p>
+          <p style="margin-top:0.25rem;">See <a href="https://ollama.com/library/paligemma" target="_blank" rel="noopener" style="color:#67e8f9;">Ollama library: paligemma</a> for current tags and sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

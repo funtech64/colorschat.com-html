@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>IBM Granite on Ollama | Private Enterprise AI | NoCloudGPT</title>
+  <meta name="description" content="Run IBM Granite models privately with Ollama. Enterprise-grade AI with Apache 2.0 licensing, IBM transparency documentation, and full data sovereignty for legal, finance, and compliance teams." />
+  <meta name="keywords" content="IBM Granite Ollama, Granite private deployment, enterprise AI self-hosted, Granite 3B 8B 20B, IBM AI compliance, private LLM enterprise" />
+  <link rel="canonical" href="https://nocloudgpt.com/models/granite/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- Nav -->
+  <nav class="border-b border-gray-800 px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-xl font-bold text-blue-400">NoCloudGPT</a>
+    <div class="flex gap-6 text-sm text-gray-400">
+      <a href="/models/" class="hover:text-white">Models</a>
+      <a href="/models/deploy/" class="hover:text-white">Deploy</a>
+      <a href="/pricing.html" class="hover:text-white">Pricing</a>
+      <a href="/contact.html" class="hover:text-white">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-6 py-16">
+        <!-- INTERNAL: hero.webp sourced from https://ollama.com/library/granite -->
+    <a href="https://ollama.com/library/granite" target="_blank" rel="noopener noreferrer" class="inline-block w-full">
+<img
+      src="/models/granite/hero.webp"
+      alt="IBM Granite model family — enterprise AI privately deployed with NoCloudGPT"
+      width="1200" height="600"
+      class="w-full rounded-2xl mb-2 object-cover max-h-64"
+      onerror="this.style.display='none';"
+    />
+    </a>
+    <p class="mb-6 text-xs text-gray-500">Source: <a href="https://ollama.com/library/granite" target="_blank" rel="noopener noreferrer" class="underline hover:text-gray-400">Ollama</a></p>
+    <div class="flex items-center gap-3 mb-4">
+      <span class="bg-blue-900 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full">IBM Research</span>
+      <span class="bg-green-900 text-green-300 text-xs font-semibold px-3 py-1 rounded-full">Apache 2.0</span>
+      <span class="bg-purple-900 text-purple-300 text-xs font-semibold px-3 py-1 rounded-full">Enterprise Grade</span>
+    </div>
+    <h1 class="text-4xl font-bold mb-4">IBM Granite: Enterprise AI You Can Actually Trust</h1>
+    <p class="text-xl text-gray-400 mb-8">
+      IBM Granite brings Fortune 500-grade AI to your private infrastructure. With published transparency documentation, Apache 2.0 licensing, and IBM's indemnification backing, Granite is the only open-weight model family where an enterprise vendor stands behind what's in the training data.
+    </p>
+    <div class="flex gap-4 flex-wrap">
+      <a href="/models/deploy/" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold">Deploy Granite Now</a>
+      <a href="/models/granite-code/" class="border border-gray-600 hover:border-gray-400 text-gray-300 px-6 py-3 rounded-lg font-semibold">Granite Code →</a>
+    </div>
+  </section>
+
+  <!-- Why Granite for Enterprise -->
+  <section class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-800">
+    <h2 class="text-2xl font-bold mb-6">Why Enterprise Teams Choose Granite Over Other Open Models</h2>
+    <p class="text-gray-300 mb-6">
+      The open-weight AI landscape is crowded. Llama, Mistral, Qwen, Gemma — all are strong models with permissive licenses. So why does Granite occupy a distinct position for enterprise buyers? The answer comes down to one word: accountability.
+    </p>
+    <p class="text-gray-300 mb-6">
+      IBM published detailed model cards for every Granite variant, specifying which datasets were used in training, what filtering was applied, and what benchmarks were run. IBM also provides indemnification coverage for enterprise customers using Granite through its WatsonX platform — meaning IBM accepts legal liability if Granite output infringes third-party intellectual property. No other model family in the open-weight space makes that commitment.
+    </p>
+    <p class="text-gray-300 mb-6">
+      For legal departments, financial services compliance teams, and government contractors, that accountability layer changes the conversation. You are not just deploying an AI model — you are deploying an AI model backed by a 100-year-old enterprise technology company that has staked its reputation on the model's provenance.
+    </p>
+    <p class="text-gray-300">
+      When running Granite privately through Ollama on NoCloudGPT infrastructure, you combine IBM's enterprise backing with complete data sovereignty. Your documents never leave your environment. Your client data stays behind your firewall. You get the trust guarantees of IBM without the cloud data-sharing agreements of WatsonX SaaS.
+    </p>
+  </section>
+
+  <!-- Model Family -->
+  <section class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-800">
+    <h2 class="text-2xl font-bold mb-6">The Granite Model Family</h2>
+    <p class="text-gray-300 mb-8">
+      IBM has released multiple Granite generations targeting different hardware tiers and use cases. The core family covers general enterprise tasks — document summarization, classification, question answering, and workflow automation. Granite Code (covered separately) extends this into software development.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+
+      <div class="bg-gray-900 rounded-xl p-6 border border-gray-700">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold">Granite 3.0 2B</h3>
+          <span class="bg-green-900 text-green-300 text-xs px-2 py-1 rounded">Edge Ready</span>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Ultra-compact for embedded enterprise applications, document triage, and classification workflows. Runs on CPU-only hardware.</p>
+        <div class="text-xs text-gray-500 space-y-1">
+          <div>Parameters: 2B</div>
+          <div>VRAM: 2GB (GPU) / CPU capable</div>
+          <div>Context: 4K tokens</div>
+          <div>License: Apache 2.0</div>
+        </div>
+      </div>
+
+      <div class="bg-gray-900 rounded-xl p-6 border border-gray-700">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold">Granite 3.0 8B</h3>
+          <span class="bg-blue-900 text-blue-300 text-xs px-2 py-1 rounded">Sweet Spot</span>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">The primary enterprise workhorse. Handles document analysis, structured data extraction, policy review, and multi-step reasoning on modest hardware.</p>
+        <div class="text-xs text-gray-500 space-y-1">
+          <div>Parameters: 8B</div>
+          <div>VRAM: 8GB (RTX 3070/4060 Ti)</div>
+          <div>Context: 4K tokens</div>
+          <div>License: Apache 2.0</div>
+        </div>
+      </div>
+
+      <div class="bg-gray-900 rounded-xl p-6 border border-gray-700">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold">Granite 3.1 8B</h3>
+          <span class="bg-purple-900 text-purple-300 text-xs px-2 py-1 rounded">Long Context</span>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Updated generation with extended 128K context window. Processes full contracts, annual reports, and multi-document research in a single pass.</p>
+        <div class="text-xs text-gray-500 space-y-1">
+          <div>Parameters: 8B</div>
+          <div>VRAM: 8–12GB</div>
+          <div>Context: 128K tokens</div>
+          <div>License: Apache 2.0</div>
+        </div>
+      </div>
+
+      <div class="bg-gray-900 rounded-xl p-6 border border-gray-700">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold">Granite 3.1 2B</h3>
+          <span class="bg-yellow-900 text-yellow-300 text-xs px-2 py-1 rounded">Instruction Tuned</span>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Compact instruction-following variant for agentic workflows and automated document processing pipelines where latency matters.</p>
+        <div class="text-xs text-gray-500 space-y-1">
+          <div>Parameters: 2B</div>
+          <div>VRAM: 2–4GB</div>
+          <div>Context: 128K tokens</div>
+          <div>License: Apache 2.0</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bg-blue-950 border border-blue-800 rounded-xl p-6">
+      <h3 class="font-bold text-blue-300 mb-2">Granite Code Family</h3>
+      <p class="text-gray-300 text-sm">
+        IBM also releases Granite Code variants (3B, 8B, 20B, 34B) optimized for software development. These are covered in detail on the <a href="/models/granite-code/" class="text-blue-400 hover:underline">Granite Code page</a>, including support for 116 programming languages and fill-in-the-middle completion.
+      </p>
+    </div>
+  </section>
+
+  <!-- Enterprise Use Cases -->
+  <!-- WHO THIS IS FOR -->
+  <section class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-800">
+    <p class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Who this model family is for</p>
+    <h2 class="text-2xl font-bold mb-6">Four Perspectives on Deploying Granite</h2>
+    <div class="grid gap-5 md:grid-cols-2">
+      <div class="bg-gray-900 rounded-xl border border-gray-700 p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="text-lg">👤</span><span class="text-xs font-bold uppercase tracking-widest text-gray-500">Personal use</span></div>
+        <h3 class="font-bold text-white mb-2">Not a primary target — Llama or Gemma serve better here</h3>
+        <p class="text-sm text-gray-400">Granite is designed for organizational deployments with compliance requirements. Individuals would typically get better daily-use quality from Llama 3.1 8B or Gemma 9B at similar hardware. The exception is individuals explicitly needing documented training data provenance for personal research on AI governance.</p>
+      </div>
+      <div class="bg-gray-900 rounded-xl border border-gray-700 p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="text-lg">🏢</span><span class="text-xs font-bold uppercase tracking-widest text-gray-500">Business &amp; team use</span></div>
+        <h3 class="font-bold text-white mb-2">Regulated industries where AI accountability is a procurement requirement</h3>
+        <p class="text-sm text-gray-400">IBM's unique differentiator: published training data documentation per model, IBM indemnification for enterprise WatsonX customers, and a vendor with existing government security clearances and enterprise contracts. For legal, financial services, healthcare, and government teams evaluating AI risk, Granite's accountability story is not matched by any other open-weight option.</p>
+      </div>
+      <div class="bg-gray-900 rounded-xl border border-gray-700 p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="text-lg">⚙️</span><span class="text-xs font-bold uppercase tracking-widest text-gray-500">Developer &amp; technical use</span></div>
+        <h3 class="font-bold text-white mb-2">Enterprise software teams, especially in the IBM ecosystem</h3>
+        <p class="text-sm text-gray-400">IBM's WatsonX platform tooling integrates natively with Granite, which matters for organizations already using IBM infrastructure. Granite Code covers 116 programming languages with enterprise-specific fine-tuning emphasis. Apache 2.0 across the family simplifies commercial integration. IBM's structured AI Factsheet model cards are useful compliance documentation artifacts.</p>
+      </div>
+      <div class="bg-gray-900 rounded-xl border border-gray-700 p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="text-lg">🔬</span><span class="text-xs font-bold uppercase tracking-widest text-gray-500">Data science &amp; research use</span></div>
+        <h3 class="font-bold text-white mb-2">AI governance research and responsible AI case studies</h3>
+        <p class="text-sm text-gray-400">IBM's AI Factsheets and structured transparency documentation make Granite a primary reference for researchers studying governance frameworks, training data accountability, and enterprise AI risk management in practice. Granite is useful as a documented 'best-case' example of what enterprise AI transparency looks like when a vendor treats it seriously.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LICENSING INFORMATION -->
+  <section class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-800">
+    <p class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Licensing information</p>
+    <h2 class="text-2xl font-bold mb-4">License Summary for Granite</h2>
+    <p class="text-gray-400 mb-5">IBM Granite models are released under Apache 2.0 — one of the most permissive licenses available. IBM additionally provides indemnification coverage for enterprise WatsonX customers, which is unusual in open-weight AI. The self-hosted Ollama deployment covered by NoCloudGPT operates under Apache 2.0; WatsonX indemnification applies only to IBM's own platform.</p>
+    <div class="overflow-hidden rounded-xl border border-gray-700">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-gray-900 text-blue-300">
+          <tr><th class="px-4 py-3">Model</th><th class="px-4 py-3">License</th><th class="px-4 py-3">Commercial use</th><th class="px-4 py-3">Verify</th></tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800 bg-gray-950 text-gray-300">
+          <tr><td class="px-4 py-3 font-semibold text-white">Granite 3.0 2B / 8B</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3 text-green-400">✓ Permitted</td><td class="px-4 py-3"><a href="https://huggingface.co/ibm-granite/granite-3.0-8b-instruct" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300">HF model card →</a></td></tr>
+          <tr><td class="px-4 py-3 font-semibold text-white">Granite 3.1 2B / 8B</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3 text-green-400">✓ Permitted</td><td class="px-4 py-3"><a href="https://huggingface.co/ibm-granite/granite-3.1-8b-instruct" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300">HF model card →</a></td></tr>
+          <tr><td class="px-4 py-3 font-semibold text-white">Granite 3.1 MoE 3B</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3 text-green-400">✓ Permitted</td><td class="px-4 py-3"><a href="https://huggingface.co/ibm-granite/granite-3.1-3b-a800m-instruct" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300">HF model card →</a></td></tr>
+          <tr><td class="px-4 py-3 font-semibold text-white">Granite Code (3B–34B)</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3 text-green-400">✓ Permitted</td><td class="px-4 py-3"><a href="https://huggingface.co/ibm-granite?search_models=granite-code" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300">HF search →</a></td></tr>
+          <tr><td class="px-4 py-3 font-semibold text-white">Granite Guardian</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3 text-green-400">✓ Permitted</td><td class="px-4 py-3"><a href="https://huggingface.co/ibm-granite/granite-guardian-3.1-8b" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300">HF model card →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-xs text-gray-600">Apache 2.0 permits unrestricted commercial use. IBM's indemnification program is separate and applies only to WatsonX deployments. License information sourced from Hugging Face model cards. NoCloudGPT is not a legal advisor.</p>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-800">
+    <h2 class="text-2xl font-bold mb-6">Enterprise Use Cases for Private Granite Deployment</h2>
+
+    <div class="space-y-8">
+      <div>
+        <h3 class="text-lg font-semibold text-blue-400 mb-3">Legal: Contract Review and Due Diligence</h3>
+        <p class="text-gray-300">
+          Legal teams process thousands of pages of contracts, filings, and discovery documents under strict confidentiality obligations. Running Granite 3.1 8B on private infrastructure means those documents never leave the firm's network. Granite's instruction-following accuracy on structured extraction tasks — identifying parties, dates, obligations, and risk clauses — makes it well-suited for M&A due diligence workflows. With 128K context, the model can process a full 200-page contract in a single API call rather than requiring chunking that loses document-level context.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold text-green-400 mb-3">Financial Services: Regulatory Document Analysis</h3>
+        <p class="text-gray-300">
+          Banks, asset managers, and insurance firms operate under data residency regulations that prohibit sending client data to third-party cloud AI services. Granite's Apache 2.0 license combined with IBM's transparency documentation satisfies vendor risk management requirements that procurement teams encounter with open-source AI. Teams can use Granite to analyze earnings transcripts, SEC filings, regulatory updates, and internal audit reports without creating data governance exceptions.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold text-purple-400 mb-3">Healthcare: Clinical Documentation Support</h3>
+        <p class="text-gray-300">
+          HIPAA-covered entities cannot route patient data through commercial AI APIs without Business Associate Agreements and careful vendor assessment. A privately deployed Granite instance on secure on-premise or dedicated cloud infrastructure sidesteps this problem entirely — there is no third-party processor in the data flow. Healthcare organizations have used Granite for clinical note summarization, ICD code suggestion assistance, and prior authorization document analysis.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold text-yellow-400 mb-3">Government: Sensitive Document Processing</h3>
+        <p class="text-gray-300">
+          Government agencies and contractors handling controlled unclassified information (CUI) or working toward FedRAMP authorization need AI tools with clear data handling boundaries. Granite deployed on air-gapped or network-isolated infrastructure satisfies these requirements in a way that commercial AI APIs cannot. IBM's existing government relationships and WatsonX's FedRAMP roadmap provide an institutional accountability layer that procurement officers recognize.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware Requirements -->
+  <section class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-800">
+    <h2 class="text-2xl font-bold mb-6">Hardware Requirements for Private Granite Deployment</h2>
+    <p class="text-gray-300 mb-6">
+      Granite's efficiency focus means enterprise teams can run production-quality AI on existing server hardware without specialized GPU clusters.
+    </p>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left border-b border-gray-700">
+            <th class="pb-3 text-gray-400">Model</th>
+            <th class="pb-3 text-gray-400">Min VRAM</th>
+            <th class="pb-3 text-gray-400">Recommended GPU</th>
+            <th class="pb-3 text-gray-400">CPU Option</th>
+            <th class="pb-3 text-gray-400">Context</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+          <tr class="py-3">
+            <td class="py-3 font-medium">Granite 3.0 2B</td>
+            <td class="py-3 text-gray-400">2GB</td>
+            <td class="py-3 text-gray-400">GTX 1660 / Any modern GPU</td>
+            <td class="py-3 text-green-400">Yes</td>
+            <td class="py-3 text-gray-400">4K</td>
+          </tr>
+          <tr>
+            <td class="py-3 font-medium">Granite 3.1 2B</td>
+            <td class="py-3 text-gray-400">3GB</td>
+            <td class="py-3 text-gray-400">RTX 3060 / RTX 4060</td>
+            <td class="py-3 text-green-400">Yes (slow)</td>
+            <td class="py-3 text-gray-400">128K</td>
+          </tr>
+          <tr>
+            <td class="py-3 font-medium">Granite 3.0 8B</td>
+            <td class="py-3 text-gray-400">8GB</td>
+            <td class="py-3 text-gray-400">RTX 3070 / RTX 4060 Ti</td>
+            <td class="py-3 text-yellow-400">Slow</td>
+            <td class="py-3 text-gray-400">4K</td>
+          </tr>
+          <tr>
+            <td class="py-3 font-medium">Granite 3.1 8B</td>
+            <td class="py-3 text-gray-400">10GB</td>
+            <td class="py-3 text-gray-400">RTX 3080 / RTX 4070</td>
+            <td class="py-3 text-red-400">Not recommended</td>
+            <td class="py-3 text-gray-400">128K</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-6 bg-gray-900 rounded-xl p-5 border border-gray-700">
+      <h3 class="font-semibold mb-2">Quantization Options</h3>
+      <p class="text-gray-400 text-sm">
+        Ollama serves Granite in Q4_K_M quantization by default, reducing VRAM requirements by approximately 40% versus full precision with minimal quality loss on enterprise document tasks. For compliance-sensitive deployments requiring maximum accuracy, Q8_0 quantization is available with approximately 15% higher VRAM usage.
+      </p>
+    </div>
+  </section>
+
+  <!-- IBM Transparency -->
+  <section class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-800">
+    <h2 class="text-2xl font-bold mb-6">IBM's Transparency Commitment: What It Means for Your Risk Team</h2>
+    <p class="text-gray-300 mb-6">
+      Most open-weight models publish a model card describing benchmark performance. IBM goes further with Granite by publishing structured documentation covering training data sources, filtering methodology, evaluation datasets, and known limitations. This documentation is designed to satisfy enterprise risk assessments and vendor due diligence questionnaires.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-gray-900 rounded-lg p-5 border border-gray-700 text-center">
+        <div class="text-3xl mb-2">📋</div>
+        <h3 class="font-semibold mb-2">Training Data Disclosure</h3>
+        <p class="text-gray-400 text-xs">IBM discloses which datasets were used and what content filtering was applied — critical for IP risk assessment.</p>
+      </div>
+      <div class="bg-gray-900 rounded-lg p-5 border border-gray-700 text-center">
+        <div class="text-3xl mb-2">🛡️</div>
+        <h3 class="font-semibold mb-2">Indemnification (WatsonX)</h3>
+        <p class="text-gray-400 text-xs">Enterprise WatsonX customers receive IP indemnification — IBM accepts liability for copyright claims arising from Granite output.</p>
+      </div>
+      <div class="bg-gray-900 rounded-lg p-5 border border-gray-700 text-center">
+        <div class="text-3xl mb-2">✅</div>
+        <h3 class="font-semibold mb-2">Apache 2.0 License</h3>
+        <p class="text-gray-400 text-xs">Commercial use permitted without royalties. Legal can approve without custom licensing negotiations.</p>
+      </div>
+    </div>
+
+    <p class="text-gray-300">
+      When deploying Granite privately through NoCloudGPT, you retain the Apache 2.0 licensing benefits while adding an additional layer of data protection: your documents are processed entirely within your infrastructure, eliminating the cloud data processing agreements that IBM's SaaS offerings require.
+    </p>
+  </section>
+
+  <!-- Quick Start -->
+  <section class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-800">
+    <h2 class="text-2xl font-bold mb-6">Quick Start: Running Granite with Ollama</h2>
+    <p class="text-gray-300 mb-6">
+      Granite is available directly through the Ollama model library. Deployment takes minutes on properly provisioned hardware.
+    </p>
+
+    <div class="space-y-4">
+      <div class="bg-gray-900 rounded-lg p-4 border border-gray-700">
+        <p class="text-xs text-gray-500 mb-2">Pull the Granite 3.1 8B model</p>
+        <code class="text-green-400 text-sm">ollama pull granite3.1-dense:8b</code>
+      </div>
+      <div class="bg-gray-900 rounded-lg p-4 border border-gray-700">
+        <p class="text-xs text-gray-500 mb-2">Run an interactive session</p>
+        <code class="text-green-400 text-sm">ollama run granite3.1-dense:8b</code>
+      </div>
+      <div class="bg-gray-900 rounded-lg p-4 border border-gray-700">
+        <p class="text-xs text-gray-500 mb-2">API call for document analysis</p>
+        <code class="text-green-400 text-sm">curl http://localhost:11434/api/generate -d '&#123;"model": "granite3.1-dense:8b", "prompt": "Summarize the key obligations in this contract: [CONTRACT_TEXT]"&#125;'</code>
+      </div>
+      <div class="bg-gray-900 rounded-lg p-4 border border-gray-700">
+        <p class="text-xs text-gray-500 mb-2">Pull the compact 2B variant</p>
+        <code class="text-green-400 text-sm">ollama pull granite3.1-dense:2b</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Models -->
+  <section class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-800">
+    <h2 class="text-2xl font-bold mb-6">Related Models and Next Steps</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <a href="/models/granite-code/" class="bg-gray-900 rounded-xl p-5 border border-gray-700 hover:border-blue-500 transition-colors">
+        <h3 class="font-bold mb-2">Granite Code</h3>
+        <p class="text-gray-400 text-sm">116-language code generation with fill-in-the-middle. 3B to 34B variants for engineering teams.</p>
+        <span class="text-blue-400 text-sm mt-3 block">Explore →</span>
+      </a>
+      <a href="/models/granite4/" class="bg-gray-900 rounded-xl p-5 border border-gray-700 hover:border-blue-500 transition-colors">
+        <h3 class="font-bold mb-2">Granite 4 (Upcoming)</h3>
+        <p class="text-gray-400 text-sm">Next-generation IBM Granite with projected multimodal capabilities and extended context.</p>
+        <span class="text-blue-400 text-sm mt-3 block">Preview →</span>
+      </a>
+      <a href="/models/llama/" class="bg-gray-900 rounded-xl p-5 border border-gray-700 hover:border-blue-500 transition-colors">
+        <h3 class="font-bold mb-2">Compare: Llama 3.3</h3>
+        <p class="text-gray-400 text-sm">Meta's flagship open model. Broader benchmark performance but without IBM's enterprise accountability layer.</p>
+        <span class="text-blue-400 text-sm mt-3 block">Compare →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-4xl mx-auto px-6 py-16 text-center border-t border-gray-800">
+    <h2 class="text-3xl font-bold mb-4">Deploy IBM Granite on Private Infrastructure</h2>
+    <p class="text-gray-400 mb-8 max-w-2xl mx-auto">
+      Enterprise AI with IBM's accountability backing, Apache 2.0 licensing, and complete data sovereignty. Your documents stay on your infrastructure — always.
+    </p>
+    <div class="flex gap-4 justify-center flex-wrap">
+      <a href="/models/deploy/" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg">Start Private Deployment</a>
+      <a href="/contact.html" class="border border-gray-600 hover:border-gray-400 text-gray-300 px-8 py-4 rounded-lg font-semibold text-lg">Talk to Enterprise Sales</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800 px-6 py-8 text-center text-gray-500 text-sm">
+    <p>© 2025 NoCloudGPT. Private AI infrastructure for enterprise teams.</p>
+    <div class="flex justify-center gap-6 mt-3">
+      <a href="/contact.html" class="hover:text-gray-300">Privacy Policy</a>
+      <a href="/contact.html" class="hover:text-gray-300">Terms</a>
+      <a href="/models/" class="hover:text-gray-300">All Models</a>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section class="border-t border-slate-800 bg-slate-900 px-6 py-8">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Artwork and source references</p>
+      <div class="mt-4 grid gap-4 text-xs text-slate-500 md:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <p class="font-semibold text-slate-400">Hero image</p>
+          <p class="mt-1">AI-generated abstract artwork created for NoCloudGPT. Original work, no third-party license required.</p>
+          <!-- INTERNAL: Verify Replace with licensed photo from Unsplash when available before publishing. -->
+          <!-- Unsplash search reference: https://unsplash.com/s/photos/enterprise-technology -->
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Developer reference</p>
+          <p class="mt-1">Granite is developed by <a href="https://www.ibm.com/granite" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">IBM Research</a>. NoCloudGPT is an independent deployment service and is not affiliated with or endorsed by IBM Research.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Model catalog reference</p>
+          <p class="mt-1">See the <a href="https://ollama.com/library/granite" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">Ollama library page for Granite</a> for current model tags, sizes, and release notes.</p>
+          <!-- card.webp, sidebar.webp, og.webp: TODO — see models/artwork-sources.md -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

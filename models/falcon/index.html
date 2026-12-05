@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Falcon Models — TII's Open AI for Sovereign and Private Deployments | NoCloudGPT</title>
+  <meta name="description" content="Deploy Falcon and Falcon 3 privately with NoCloudGPT. Built by the UAE's Technology Innovation Institute with a permissive license and genuine multilingual depth — on your infrastructure, under your control.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/falcon/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<header class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-12">
+      <a href="../index.html" class="text-sm font-semibold text-cyan-300">← Back to model menu</a>
+      <p class="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">Falcon Family</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">Falcon — Sovereign Open AI With the License to Use It However You Need</h1>
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/falcon -->
+      <a href="https://ollama.com/library/falcon" target="_blank" rel="noopener noreferrer" class="inline-block">
+        <img
+          src="/models/falcon/hero.webp"
+          alt="falcon model family hero"
+          width="1200"
+          height="600"
+          class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+        />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/falcon" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+  <p class="mt-6 max-w-3xl text-lg text-slate-300">Built by the UAE's Technology Innovation Institute and released under one of the most permissive licenses in open AI, Falcon and Falcon 3 give organizations genuine ownership over their AI deployment — no vendor dependency, no usage restrictions, no data leaving your environment.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="../quote.html" class="rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+        <a href="../deploy/lightsail-guide.html" class="rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:bg-slate-900">Start the 90-day Lightsail pilot</a>
+        <a href="../deploy/on-premise.html" class="rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:bg-slate-900">Request on-premise installation</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <section class="grid gap-8 lg:grid-cols-[1.55fr_0.95fr]">
+      <article class="rounded-3xl border border-slate-800 bg-slate-900 p-8 md:p-10">
+
+        <p class="text-slate-300">When the Technology Innovation Institute in Abu Dhabi released Falcon in 2023, it briefly held the top position on the Hugging Face Open LLM Leaderboard and made every AI vendor paying attention to the open-weight space reassess their assumptions. Falcon was the first serious signal that state-backed research institutions outside the United States could produce models that competed with the frontier.</p>
+        <p class="mt-4 text-slate-300">What makes Falcon strategically interesting for private deployment is not its benchmark position — which has evolved since its initial release — but two structural advantages that most open models do not share. First, Falcon carries one of the most permissive commercial licenses available in open AI: TII's Falcon License allows use, modification, and deployment without the restrictions that Llama's and others' community licenses impose. Second, Falcon was trained with genuine multilingual depth, not a post-hoc add-on, making it a materially stronger choice for organizations operating across Arabic, French, Spanish, German, and a range of other languages.</p>
+        <p class="mt-4 text-slate-300">Falcon 3, released in late 2024, takes the family significantly further. It competes directly with Llama 3 and Gemma 2 at equivalent sizes while maintaining the licensing clarity that makes the Falcon family a safe long-term infrastructure choice for commercial deployments.</p>
+
+        <h2 class="mt-10 text-3xl font-black">What Makes Falcon Structurally Different From Most Open Models</h2>
+        <p class="mt-5 text-slate-300">Most model families involve a trade-off: stronger licensing restrictions in exchange for stronger model capability. Meta's Llama models carry restrictions on how they can be used commercially at scale. Mistral's terms have evolved. Many open models require attribution or restrict derivative use in ways that complicate commercial integration.</p>
+        <p class="mt-4 text-slate-300">Falcon's TII license does not impose these restrictions in the same way. For companies that need to integrate a model into a commercial product, build internal tooling they intend to white-label, or operate at scale without negotiating with a model provider, this distinction has real legal and procurement significance. Your legal team will have a cleaner path with Falcon than with most alternatives.</p>
+        <p class="mt-4 text-slate-300">The second structural difference is training data composition. Falcon was built on RefinedWeb, a large, carefully curated multilingual dataset developed specifically for the project. This is not a dataset assembled from existing academic sources — it is purpose-built at scale, which shows up in the model's multilingual capabilities and its comparative performance on tasks requiring broad world knowledge rather than narrow benchmark optimization.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Where Falcon Consistently Delivers</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Genuine multilingual capability — not just English plus tokens</h3>
+            <p class="mt-3 text-slate-400">Falcon's training data was built with multilingual depth by design. Arabic, French, Spanish, and German perform at a level that reflects actual training investment, not the sparse representation common in English-first models. Organizations with Middle Eastern, North African, or European operations will notice the difference in output quality immediately.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Broad knowledge and general reasoning</h3>
+            <p class="mt-3 text-slate-400">The RefinedWeb training approach produces a model with genuinely broad world knowledge that holds up across general business tasks: market research, competitive summarization, policy drafting, correspondence writing, and analytical tasks that require drawing on broad context rather than narrow domain expertise.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Falcon 3 — improved instruction following and reasoning</h3>
+            <p class="mt-3 text-slate-400">Falcon 3 delivers substantially improved instruction adherence, reasoning quality, and structured output formatting compared to the original Falcon models. Teams that evaluated the original Falcon family and found it below their requirements should re-evaluate with Falcon 3, which competes directly in the current generation of open models.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Permissive commercial licensing</h3>
+            <p class="mt-3 text-slate-400">For legal, procurement, and compliance teams reviewing AI deployment, Falcon's license is among the cleanest available in the open-weight space. This matters both for current deployment approval and for long-term risk management in commercial integrations.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Available across a practical size range</h3>
+            <p class="mt-3 text-slate-400">Falcon is available at 1B, 3B, 7B, 11B, and 180B parameter sizes, with Falcon 3 covering 1B through 10B efficiently. This gives organizations a clear path from edge deployments requiring minimal hardware to full-capability server deployments, all within a consistent model family.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Math and STEM improvement in Falcon 3</h3>
+            <p class="mt-3 text-slate-400">Falcon 3 shows significant improvement on mathematical and scientific reasoning benchmarks compared to Falcon 2. For organizations in engineering, scientific research, education, or technical fields, Falcon 3 is a materially more capable choice than the original Falcon models for quantitative work.</p>
+          </div>
+        </div>
+
+        <h2 class="mt-10 text-3xl font-black">Who This Model Family Is For</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-2"><span class="text-lg">👤</span><span class="text-xs font-bold uppercase tracking-widest text-slate-500">Personal use</span></div>
+            <h3 class="text-lg font-bold text-cyan-200">A permissively licensed assistant that runs anywhere</h3>
+            <p class="mt-2 text-sm text-slate-400">Falcon 3's 1B and 3B models run on minimal hardware — even a sub-$100 device — making Falcon one of the easiest ways to own a private assistant outright. For Arabic, French, Spanish, or German speakers, the multilingual depth shows immediately. The Falcon licensing is permissive enough that anything you build on it personally is unencumbered.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-2"><span class="text-lg">🏢</span><span class="text-xs font-bold uppercase tracking-widest text-slate-500">Business &amp; team use</span></div>
+            <h3 class="text-lg font-bold text-cyan-200">Commercial products and MENA / multilingual operations</h3>
+            <p class="mt-2 text-sm text-slate-400">Falcon's biggest draw for business is the cleanest licensing path in open AI: legal and procurement can approve it without the user-threshold conditions Llama imposes. Combined with genuine Arabic and European-language depth and a state-backed, non-commercial research origin, it is a low-risk infrastructure choice for commercial AI products and MENA-region deployments.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-2"><span class="text-lg">⚙️</span><span class="text-xs font-bold uppercase tracking-widest text-slate-500">Developer &amp; technical use</span></div>
+            <h3 class="text-lg font-bold text-cyan-200">A consistent family from edge to server</h3>
+            <p class="mt-2 text-sm text-slate-400">With sizes from 1B to 180B under one family and tooling, developers can prototype on a 3B at the edge and scale to 7B/10B on a server without changing prompts or integration. The original Falcon 7B/40B are Apache 2.0 for the cleanest embedding; Falcon 3 adds materially better instruction following and STEM reasoning for tool and agent backends.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-2"><span class="text-lg">🔬</span><span class="text-xs font-bold uppercase tracking-widest text-slate-500">Data science &amp; research</span></div>
+            <h3 class="text-lg font-bold text-cyan-200">RefinedWeb provenance and multilingual study</h3>
+            <p class="mt-2 text-sm text-slate-400">Falcon was trained on the purpose-built, documented RefinedWeb dataset, which makes it a useful reference for researchers studying data curation effects and multilingual capability. Permissive licensing allows modification and derivative research, and the broad size range supports controlled scaling experiments within a single architecture lineage.</p>
+          </div>
+        </div>
+
+        <h2 class="mt-10 text-3xl font-black">Who Should Be Running Falcon</h2>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Organizations operating in the Middle East and North Africa</h3>
+        <p class="mt-3 text-slate-300">Arabic language AI assistance has historically required either cloud APIs or large, expensive models. Falcon's training investment in Arabic means that organizations in the MENA region can run a private Arabic-capable AI assistant on modest infrastructure without routing sensitive communications through an external service. For government bodies, financial institutions, and private companies in the region, this is a significant capability shift.</p>
+        <p class="mt-4 text-slate-300">The TII's involvement means there is also a degree of regional alignment in the model's training that matters for cultural and contextual accuracy in ways that are genuinely difficult to measure on benchmarks but visible in production use.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Companies building commercial AI products</h3>
+        <p class="mt-3 text-slate-300">For startups and software companies integrating a language model into a commercial product — whether a vertical SaaS tool, an internal enterprise application, or a consumer product — Falcon's licensing creates the cleanest path to production without ongoing negotiation with a model provider or the risk of license term changes affecting your business.</p>
+        <p class="mt-4 text-slate-300">The practical reality for commercial AI products is that the model is infrastructure. Choosing a model with clear, stable licensing from a state-backed research institution reduces one class of business risk that model providers under commercial pressure can introduce without warning.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">European businesses with multilingual requirements</h3>
+        <p class="mt-3 text-slate-300">French and Spanish performance in Falcon is notably stronger than in many equivalently sized English-primary models. For European organizations that need to produce, summarize, or respond to content across multiple EU languages, a single Falcon deployment can replace multiple language-specific tools or the need to route multilingual content through cloud translation and AI APIs.</p>
+        <p class="mt-4 text-slate-300">Combined with the GDPR compliance benefit of keeping data on your own EU-region infrastructure, Falcon is a particularly practical choice for European companies that need both privacy and language coverage simultaneously.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Government and public sector organizations</h3>
+        <p class="mt-3 text-slate-300">State and local government bodies, public universities, and national research institutions face procurement requirements that private companies do not. Vendor lock-in, data sovereignty regulations, accessibility requirements, and procurement approval timelines all create barriers to cloud AI adoption. Falcon, running on infrastructure the agency controls, resolves most of these barriers at once.</p>
+        <p class="mt-4 text-slate-300">The TII origin is also a consideration in some procurement contexts where country-of-origin requirements apply differently to different model families. Your procurement team should evaluate this in the context of your specific regulatory environment.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Research institutions and universities</h3>
+        <p class="mt-3 text-slate-300">Academic teams that need a capable AI assistant for research synthesis, literature review, and writing support benefit from Falcon's broad knowledge base and permissive licensing that allows modification and derivative research. Running Falcon on institutional infrastructure also keeps student and faculty data within the institution's own environment — which increasingly matters for institutional data governance policies.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Edge and embedded deployment teams</h3>
+        <p class="mt-3 text-slate-300">Falcon 3's 1B and 3B models are specifically designed for efficiency at small scale. Teams building AI capability into devices, field equipment, or disconnected environments — where a cloud API is unavailable and a full Llama 3 deployment is impractical — will find Falcon 3 small models deliver meaningful capability in very constrained footprints. The Falcon 3 1B model can run inference on hardware that costs under $100.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Hardware and Deployment Reality for Falcon</h2>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200">
+              <tr>
+                <th class="px-4 py-3">Model</th>
+                <th class="px-4 py-3">Recommended instance</th>
+                <th class="px-4 py-3">Best use</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Falcon 3 1B / 3B</td>
+                <td class="px-4 py-3">2 GB Lightsail or edge hardware</td>
+                <td class="px-4 py-3">Disconnected deployments, constrained environments, edge AI</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Falcon 3 7B / 10B Q4</td>
+                <td class="px-4 py-3">4–8 GB Lightsail</td>
+                <td class="px-4 py-3">General business use, multilingual assistants, daily work</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Falcon 40B Q4</td>
+                <td class="px-4 py-3">8 GB Lightsail or entry GPU</td>
+                <td class="px-4 py-3">More demanding reasoning, professional research and analysis</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Falcon 180B Q4</td>
+                <td class="px-4 py-3">Large GPU instance or on-premise</td>
+                <td class="px-4 py-3">Frontier-competitive quality for the highest-demand workflows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-5 text-slate-300">For most NoCloudGPT customers evaluating Falcon for general business use, the Falcon 3 7B on a 4 GB Lightsail instance is the recommended starting configuration. It delivers strong multilingual instruction following and broad knowledge at a monthly cost that is easy to justify. Teams with Arabic language requirements, complex professional tasks, or larger teams sharing a single deployment should consider the Falcon 3 10B on an 8 GB instance.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Falcon vs. the Alternatives — Where It Wins</h2>
+        <p class="mt-5 text-slate-300">Falcon does not claim to be the top-performing open model on every benchmark. That position changes with each new model release and is often benchmark-specific in ways that do not map cleanly to real work performance. What Falcon offers that most alternatives do not is a combination of licensing clarity, genuine multilingual depth, and a stable research institution backing that does not face commercial pressure to restrict open access.</p>
+        <p class="mt-4 text-slate-300">Teams choosing between Falcon and Llama for a commercial integration should have their legal team compare the license terms carefully. Teams choosing between Falcon and Mistral for a multilingual European deployment should test both on their actual language pair and task type. Teams in the MENA region evaluating Arabic-capable models will find Falcon's Arabic performance is a meaningful differentiator relative to most alternatives at equivalent compute cost.</p>
+        <p class="mt-4 text-slate-300">The choice to deploy Falcon is rarely purely about raw benchmark performance. It is about choosing a model that fits the legal, operational, and linguistic requirements of a real deployment — and Falcon occupies a distinctive position on all three dimensions.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Licensing Information</h2>
+        <p class="mt-5 text-slate-300">Falcon's licensing is a genuine strength, but it is not uniform across the family. The original Falcon 7B and 40B are Apache 2.0. Falcon 2 and Falcon 3 are released under the TII Falcon License 2.0 — a permissive, Apache-2.0-based license with an acceptable use policy, broadly commercial-friendly. The exception is the giant Falcon 180B, which carries a more restrictive bespoke license with hosting restrictions. Verify the specific model before commercial deployment.</p>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200">
+              <tr>
+                <th class="px-4 py-3">Model</th>
+                <th class="px-4 py-3">License</th>
+                <th class="px-4 py-3">Commercial use</th>
+                <th class="px-4 py-3">Model card</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+              <tr><td class="px-4 py-3 font-semibold text-white">Falcon 3 (1B–10B)</td><td class="px-4 py-3">TII Falcon License 2.0</td><td class="px-4 py-3"><span class="text-green-400">✓ Permitted</span></td><td class="px-4 py-3"><a href="https://huggingface.co/tiiuae/Falcon3-10B-Instruct" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">tiiuae/Falcon3-10B-Instruct →</a></td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-white">Falcon 2 11B</td><td class="px-4 py-3">TII Falcon License 2.0</td><td class="px-4 py-3"><span class="text-green-400">✓ Permitted</span></td><td class="px-4 py-3"><a href="https://huggingface.co/tiiuae/falcon-11B" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">tiiuae/falcon-11B →</a></td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-white">Falcon 7B / 40B (original)</td><td class="px-4 py-3">Apache 2.0</td><td class="px-4 py-3"><span class="text-green-400">✓ Permitted</span></td><td class="px-4 py-3"><a href="https://huggingface.co/tiiuae/falcon-40b-instruct" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">tiiuae/falcon-40b-instruct →</a></td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-white">Falcon 180B</td><td class="px-4 py-3">Falcon 180B TII License</td><td class="px-4 py-3"><span class="text-amber-400">Restricted — verify hosting</span></td><td class="px-4 py-3"><a href="https://huggingface.co/tiiuae/falcon-180B" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">tiiuae/falcon-180B →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs text-slate-500">Falcon 3 / Falcon 2 use the permissive TII Falcon License 2.0; the original 7B/40B are Apache 2.0; Falcon 180B has a more restrictive bespoke license. License information sourced from Hugging Face model cards and may change between releases. Always verify the current terms before commercial deployment. NoCloudGPT is not a legal advisor.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Available Model Sizes</h2>
+        <p class="mt-5 text-slate-300">Falcon spans edge to flagship sizes. NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins. NoCloudGPT will confirm hardware requirements and select the right quantization before your pilot begins.</p>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200">
+              <tr>
+                <th class="px-4 py-3">Model</th>
+                <th class="px-4 py-3">Deployment tier</th>
+                <th class="px-4 py-3">Best for</th>
+                <th class="px-4 py-3"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+              <tr><td class="px-4 py-3 font-semibold text-white">Falcon 3 1B / 3B</td><td class="px-4 py-3">Starter AI — 2 GB / edge</td><td class="px-4 py-3">Edge and disconnected deployments</td><td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs">Get quote →</a></td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-white">Falcon 3 7B / 10B Q4</td><td class="px-4 py-3">Standard AI — 4–8 GB</td><td class="px-4 py-3">General multilingual business use — recommended</td><td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs">Get quote →</a></td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-white">Falcon 40B Q4</td><td class="px-4 py-3">Professional AI — entry GPU</td><td class="px-4 py-3">Demanding reasoning and analysis</td><td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs">Get quote →</a></td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-white">Falcon 180B Q4</td><td class="px-4 py-3">Enterprise AI — large GPU / on-prem</td><td class="px-4 py-3">Frontier-competitive quality (license caveat)</td><td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs">Get quote →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs text-slate-500">
+          Detailed model-size planning, pull commands, quantization guidance, and deployment pricing can be reviewed during NoCloudGPT scoping.
+          <!-- INTERNAL: Verify Link each row to individual model-size pages when created before publishing. -->
+        </p>
+
+        <h2 class="mt-10 text-3xl font-black">Deploy Falcon on Your Infrastructure</h2>
+        <p class="mt-5 text-slate-300">NoCloudGPT configures Falcon or Falcon 3 on your Lightsail instance, on-premise server, or edge hardware. Setup includes Ollama, OpenWebUI, and model-specific configuration tailored to your primary language and use case. Multilingual system prompt configuration for Arabic, French, Spanish, or German workflows is available on request.</p>
+        <div class="mt-6 grid gap-3 md:grid-cols-3">
+          <a href="../quote.html" class="rounded-2xl bg-cyan-300 p-5 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+          <a href="../deploy/lightsail-guide.html" class="rounded-2xl border border-slate-700 p-5 font-bold text-white hover:bg-slate-950">Start the 90-day Lightsail pilot</a>
+          <a href="../deploy/on-premise.html" class="rounded-2xl border border-slate-700 p-5 font-bold text-white hover:bg-slate-950">Request on-premise installation</a>
+        </div>
+      </article>
+
+      <aside class="space-y-6">
+        <div class="rounded-3xl border border-cyan-500/30 bg-cyan-950/60 p-8">
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-200">Falcon deployment</p>
+          <h2 class="mt-3 text-3xl font-black">Permissive licensing. Genuine multilingual depth. Your infrastructure.</h2>
+          <p class="mt-4 text-cyan-50">Falcon and Falcon 3 cover the full range from edge deployments on minimal hardware to frontier-competitive quality on GPU instances — all under a commercial license your legal team can actually approve.</p>
+          <a href="../quote.html" class="mt-6 inline-block rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build a Falcon quote</a>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Best-fit workloads</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li>Arabic and multilingual business communication</li>
+            <li>Commercial AI product integration</li>
+            <li>Government and public sector deployments</li>
+            <li>European multilingual knowledge assistants</li>
+            <li>Edge and disconnected environment AI</li>
+            <li>University and research institution deployment</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Key differentiators</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>TII permissive commercial license</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Purpose-built Arabic capability</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>RefinedWeb multilingual training data</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>1B through 180B size range</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>State-backed, non-commercial research origin</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Related pages</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li><a class="text-cyan-300" href="../yi/index.html">Yi — Chinese-English bilingual AI</a></li>
+            <li><a class="text-cyan-300" href="../mistral-family/index.html">Mistral — tiered European AI</a></li>
+            <li><a class="text-cyan-300" href="../deploy/lightsail-guide.html">Lightsail setup guide</a></li>
+            <li><a class="text-cyan-300" href="../deploy/on-premise.html">On-premise Linux guide</a></li>
+            <li><a class="text-cyan-300" href="../quote.html">Get a deployment quote</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="mt-16 border-t border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-10 text-sm text-slate-500">
+      <p>© 2025 NoCloudGPT. Private AI deployment on Amazon Lightsail and on-premise Linux servers.</p>
+      <p class="mt-2">
+        <a href="../../index.html" class="text-cyan-400 hover:text-cyan-300">Home</a> ·
+        <a href="../index.html" class="text-cyan-400 hover:text-cyan-300">Model menu</a> ·
+        <a href="../quote.html" class="text-cyan-400 hover:text-cyan-300">Get a quote</a>
+      </p>
+    </div>
+  </footer>
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section style="border-top:1px solid #1e293b; background:#0f172a; padding:2rem 1.5rem; margin-top:3rem;">
+    <div style="max-width:56rem; margin:0 auto; font-size:0.75rem; color:#64748b;">
+      <p style="font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Artwork and source references</p>
+      <div style="display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Hero image</p>
+          
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Developer reference</p>
+          <p style="margin-top:0.25rem;">Falcon is developed by <a href="https://falconllm.tii.ae/" target="_blank" rel="noopener" style="color:#67e8f9;">Technology Innovation Institute</a>. NoCloudGPT is an independent deployment service not affiliated with Technology Innovation Institute.</p>
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Model catalog</p>
+          <p style="margin-top:0.25rem;">See <a href="https://ollama.com/library/falcon" target="_blank" rel="noopener" style="color:#67e8f9;">Ollama library: falcon</a> for current tags and sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

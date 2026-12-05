@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>TranslateGemma – Private Neural Machine Translation | NoCloudGPT</title>
+  <meta name="description" content="Deploy TranslateGemma privately on AWS Lightsail or on-premise hardware for secure neural machine translation. Keep confidential documents, legal contracts, and sensitive communications off third-party translation APIs." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- Hero -->
+  
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/translategemma -->
+      <a href="https://ollama.com/library/translategemma" target="_blank" rel="noopener noreferrer" class="inline-block">
+        <img
+          src="/models/translategemma/hero.webp"
+          alt="translategemma model family hero"
+          width="1200"
+          height="600"
+          class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+        />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/translategemma" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+<section class="max-w-4xl mx-auto px-6 py-16">
+    <p class="text-sm uppercase tracking-widest text-emerald-400 mb-3">Vision / Multimodal Models</p>
+    <h1 class="text-4xl font-bold leading-tight mb-6">
+      TranslateGemma: Neural Machine Translation That Never Leaves Your Server
+    </h1>
+    <p class="text-lg text-gray-300 mb-8">
+      TranslateGemma is Google's open-weight translation model, purpose-optimized for high-quality neural machine translation across dozens of language pairs. Unlike routing documents through Google Translate, DeepL, or Azure Translator APIs, a self-hosted TranslateGemma instance processes every sentence on hardware you control — with no usage logging, no data retention, and no per-character billing.
+    </p>
+    <a href="/models/quote.html" class="inline-block bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold px-6 py-3 rounded-lg transition">
+      Start Your 90-Day Private Pilot →
+    </a>
+  </section>
+
+  <!-- What It Does -->
+  <section class="bg-gray-900 py-14">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-2xl font-semibold mb-8 text-white">What TranslateGemma Does</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-emerald-400 font-semibold text-lg mb-3">High-Fidelity Document Translation</h3>
+          <p class="text-gray-300 text-sm">
+            Translate legal contracts, regulatory filings, financial reports, and technical manuals with the fluency of a neural model trained specifically for translation quality — not a general-purpose LLM that happens to speak multiple languages. TranslateGemma is optimized to preserve meaning, register, and document structure across language boundaries.
+          </p>
+        </div>
+
+        <div class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-emerald-400 font-semibold text-lg mb-3">Real-Time Communication Translation</h3>
+          <p class="text-gray-300 text-sm">
+            Power internal multilingual chat, customer support interfaces, or email triage with low-latency sentence-level translation. On a Lightsail 4 GB instance, TranslateGemma handles conversational throughput fast enough for human-in-the-loop workflows — giving your team translated drafts in seconds, not minutes.
+          </p>
+        </div>
+
+        <div class="bg-gray-800 rounded-xl p-6">
+          <h3 class="text-emerald-400 font-semibold text-lg mb-3">Batch and Pipeline Translation</h3>
+          <p class="text-gray-300 text-sm">
+            Integrate TranslateGemma into document processing pipelines via Ollama's REST API. Feed it PDFs, JSON records, or plain text files and collect structured translated outputs — without per-call API costs or rate limits. Translate an entire contract archive overnight on a single $20/month server.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section class="max-w-4xl mx-auto px-6 py-14">
+    <h2 class="text-2xl font-semibold mb-8 text-white">Who Needs Private Translation — and Why</h2>
+
+    <div class="space-y-6">
+
+      <div class="border border-gray-700 rounded-xl p-6">
+        <h3 class="text-white font-semibold mb-2">⚖️ Law Firms and Legal Departments</h3>
+        <p class="text-gray-300 text-sm">
+          International arbitration, cross-border M&amp;A, and multi-jurisdictional litigation all require translating documents that are subject to legal privilege. Running those documents through a third-party translation API creates an uncontrolled disclosure risk. TranslateGemma on a private server keeps privileged communications in-house, with no third-party data processor in the chain.
+        </p>
+      </div>
+
+      <div class="border border-gray-700 rounded-xl p-6">
+        <h3 class="text-white font-semibold mb-2">🏦 Financial Services and Banking</h3>
+        <p class="text-gray-300 text-sm">
+          Translating term sheets, credit agreements, regulatory correspondence, and customer KYC documents involves non-public financial information. Most retail translation APIs are not designed to meet SEC, FINRA, or FCA data handling requirements. A self-hosted TranslateGemma instance runs under your existing data governance framework — the same controls you apply to any other internal system.
+        </p>
+      </div>
+
+      <div class="border border-gray-700 rounded-xl p-6">
+        <h3 class="text-white font-semibold mb-2">🏭 Manufacturing and Engineering</h3>
+        <p class="text-gray-300 text-sm">
+          Technical manuals, CAD specifications, supplier contracts, and IP-sensitive product documentation need accurate translation without exposing trade secrets to cloud providers. TranslateGemma handles technical terminology consistently — and running it on-premise means your engineering IP doesn't transit a third-party API endpoint.
+        </p>
+      </div>
+
+      <div class="border border-gray-700 rounded-xl p-6">
+        <h3 class="text-white font-semibold mb-2">🌍 NGOs, Journalism, and Human Rights Organizations</h3>
+        <p class="text-gray-300 text-sm">
+          Organizations translating testimony, leaked documents, or source communications face real risks from commercial API providers who may be subject to legal orders in multiple jurisdictions. Self-hosted translation eliminates that exposure: your translation infrastructure is under your physical and legal control.
+        </p>
+      </div>
+
+      <div class="border border-gray-700 rounded-xl p-6">
+        <h3 class="text-white font-semibold mb-2">🛒 E-commerce and Localization Teams</h3>
+        <p class="text-gray-300 text-sm">
+          Product catalogs, marketing copy, and customer communications need continuous translation at scale. Rather than accumulating per-character API costs that grow with your catalog, a flat-rate private TranslateGemma instance translates unlimited volume at a fixed infrastructure cost — typically $20–$40/month on Lightsail.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Hardware -->
+  <section class="bg-gray-900 py-14">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-2xl font-semibold mb-8 text-white">Deployment Tiers</h2>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border border-gray-700 rounded-xl overflow-hidden">
+          <thead class="bg-gray-800 text-gray-400 uppercase text-xs tracking-wider">
+            <tr>
+              <th class="px-4 py-3">Instance</th>
+              <th class="px-4 py-3">RAM</th>
+              <th class="px-4 py-3">Monthly Cost</th>
+              <th class="px-4 py-3">Throughput</th>
+              <th class="px-4 py-3">Ideal Workload</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-700">
+            <tr class="bg-gray-900">
+              <td class="px-4 py-3 text-white font-medium">Lightsail 4 GB</td>
+              <td class="px-4 py-3">4 GB</td>
+              <td class="px-4 py-3 text-emerald-400">~$20/mo</td>
+              <td class="px-4 py-3">~5–15 tokens/sec</td>
+              <td class="px-4 py-3">Internal tools, low-volume document translation, pilot</td>
+            </tr>
+            <tr class="bg-gray-950">
+              <td class="px-4 py-3 text-white font-medium">Lightsail 8 GB</td>
+              <td class="px-4 py-3">8 GB</td>
+              <td class="px-4 py-3 text-emerald-400">~$40/mo</td>
+              <td class="px-4 py-3">~15–30 tokens/sec</td>
+              <td class="px-4 py-3">Multi-user teams, customer support, batch pipelines</td>
+            </tr>
+            <tr class="bg-gray-900">
+              <td class="px-4 py-3 text-white font-medium">On-Premise / GPU</td>
+              <td class="px-4 py-3">16 GB+</td>
+              <td class="px-4 py-3 text-emerald-400">Varies</td>
+              <td class="px-4 py-3">50+ tokens/sec</td>
+              <td class="px-4 py-3">High-volume pipelines, enterprise-scale localization</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-gray-400 text-sm mt-6">
+        TranslateGemma's efficient architecture means the <strong class="text-white">4 GB Lightsail tier</strong> is sufficient for most small-team and pilot deployments — handling single-document translation in real time and light batch workloads overnight. Upgrade to 8 GB when multiple users or automated pipelines are hitting the model concurrently.
+      </p>
+    </div>
+  </section>
+
+  <!-- Why Not Just Use an API -->
+  <section class="max-w-4xl mx-auto px-6 py-14">
+    <h2 class="text-2xl font-semibold mb-6 text-white">Why Not Just Use Google Translate or DeepL?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <div class="bg-gray-800 rounded-xl p-6">
+        <h3 class="text-red-400 font-semibold mb-3">Commercial API Risks</h3>
+        <ul class="text-gray-300 text-sm space-y-2 list-disc list-inside">
+          <li>Your document content transits and is processed on the provider's servers</li>
+          <li>Usage data may be retained for model improvement</li>
+          <li>Subject to provider's terms of service changes</li>
+          <li>Per-character billing scales unpredictably with volume</li>
+          <li>No offline or air-gapped operation</li>
+          <li>Provider data residency may conflict with your compliance obligations</li>
+        </ul>
+      </div>
+
+      <div class="bg-gray-800 rounded-xl p-6">
+        <h3 class="text-emerald-400 font-semibold mb-3">Private TranslateGemma</h3>
+        <ul class="text-gray-300 text-sm space-y-2 list-disc list-inside">
+          <li>All inference runs on your hardware — zero data egress</li>
+          <li>No usage logging by any third party</li>
+          <li>Fixed infrastructure cost regardless of volume</li>
+          <li>Works in air-gapped and VPN-isolated environments</li>
+          <li>Your compliance team owns the full data flow</li>
+          <li>Open weights — inspect, audit, or fine-tune as needed</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Setup -->
+  <section class="bg-gray-900 py-14">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-2xl font-semibold mb-6 text-white">Deploy in Under an Hour</h2>
+      <ol class="space-y-4 text-gray-300 text-sm list-none">
+        <li class="flex gap-4">
+          <span class="text-emerald-400 font-bold text-lg leading-tight">1.</span>
+          <span>Create an <strong class="text-white">AWS Lightsail 4 GB</strong> instance running Ubuntu 22.04 LTS. For higher throughput, choose 8 GB.</span>
+        </li>
+        <li class="flex gap-4">
+          <span class="text-emerald-400 font-bold text-lg leading-tight">2.</span>
+          <span>Install Ollama: <code class="bg-gray-800 px-2 py-0.5 rounded text-emerald-300">curl -fsSL https://ollama.com/install.sh | sh</code></span>
+        </li>
+        <li class="flex gap-4">
+          <span class="text-emerald-400 font-bold text-lg leading-tight">3.</span>
+          <span>Pull the model: <code class="bg-gray-800 px-2 py-0.5 rounded text-emerald-300">ollama pull translategemma</code></span>
+        </li>
+        <li class="flex gap-4">
+          <span class="text-emerald-400 font-bold text-lg leading-tight">4.</span>
+          <span>Lock down your Lightsail firewall to your office IP or VPN CIDR — translation requests stay on your private network.</span>
+        </li>
+        <li class="flex gap-4">
+          <span class="text-emerald-400 font-bold text-lg leading-tight">5.</span>
+          <span>Call the API from your internal tool or document pipeline: <code class="bg-gray-800 px-2 py-0.5 rounded text-emerald-300">POST http://localhost:11434/api/generate</code> with your source text and target language in the prompt.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-4xl mx-auto px-6 py-16 text-center">
+    <h2 class="text-3xl font-bold mb-4">Your Documents Deserve a Private Translator</h2>
+    <p class="text-gray-300 mb-8 max-w-xl mx-auto">
+      NoCloudGPT sets up TranslateGemma on your infrastructure with secure network configuration, Ollama deployment, and a 90-day pilot plan. Stop sending confidential documents to third-party APIs. Start translating privately, at a fixed cost, on hardware you control.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="/models/quote.html" class="bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold px-8 py-3 rounded-lg transition">
+        Start 90-Day Pilot
+      </a>
+      <a href="/models/" class="border border-gray-600 hover:border-emerald-500 text-gray-300 hover:text-emerald-400 font-semibold px-8 py-3 rounded-lg transition">
+        ← Back to Model Menu
+      </a>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

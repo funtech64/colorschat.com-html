@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Run WizardLM Privately | Complex Instruction LLM via Ollama | NoCloudGPT</title>
+    <meta name="description" content="Deploy WizardLM locally — Microsoft's Evol-Instruct fine-tuned model excels at complex, multi-step instructions. Run via Ollama and Open WebUI with no data leaving your network.">
+    <meta name="keywords" content="WizardLM local deployment, WizardLM2 Ollama, complex instruction LLM self-hosted, Evol-Instruct model private, Microsoft WizardLM local AI">
+    <link rel="canonical" href="https://nocloudgpt.com/models/wizardlm/">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0a0a0a; color: #e8e8e8; line-height: 1.7; }
+        header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 60px 20px; text-align: center; border-bottom: 2px solid #76b900; }
+        .badge { display: inline-block; background: #76b900; color: #000; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; text-transform: uppercase; }
+        h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 16px; color: #ffffff; }
+        h1 span { color: #76b900; }
+        .subtitle { font-size: 1.15rem; color: #a0b4c8; max-width: 680px; margin: 0 auto 30px; }
+        .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: #76b900; color: #000; padding: 14px 32px; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 1rem; }
+        .btn-secondary { background: transparent; color: #76b900; padding: 14px 32px; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 1rem; border: 2px solid #76b900; }
+        nav { background: #111; padding: 12px 20px; text-align: center; border-bottom: 1px solid #222; }
+        nav a { color: #76b900; text-decoration: none; margin: 0 16px; font-size: 0.9rem; }
+        .container { max-width: 960px; margin: 0 auto; padding: 60px 20px; }
+        h2 { font-size: 1.9rem; font-weight: 700; margin-bottom: 20px; color: #ffffff; }
+        h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; color: #76b900; }
+        p { margin-bottom: 18px; color: #c8d4e0; }
+        .highlight-box { background: #111827; border-left: 4px solid #76b900; padding: 24px 28px; border-radius: 0 8px 8px 0; margin: 32px 0; }
+        .highlight-box p { margin-bottom: 0; }
+        .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin: 32px 0; }
+        .model-card { background: #111; border: 1px solid #222; border-radius: 10px; padding: 24px; transition: border-color 0.2s; }
+        .model-card:hover { border-color: #76b900; }
+        .model-card h3 { margin-bottom: 8px; }
+        .model-card .size-badge { background: #1a2a0a; color: #76b900; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; display: inline-block; margin-bottom: 12px; }
+        .model-card p { font-size: 0.9rem; margin-bottom: 0; }
+        .use-case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 32px 0; }
+        .use-case-card { background: #0d1117; border: 1px solid #1e2d1e; border-radius: 10px; padding: 22px; }
+        .use-case-card h3 { color: #a8d878; margin-bottom: 10px; }
+        .use-case-card p { font-size: 0.88rem; margin-bottom: 0; }
+        .hardware-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+        .hardware-table th { background: #111; color: #76b900; padding: 12px 16px; text-align: left; border-bottom: 2px solid #76b900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .hardware-table td { padding: 12px 16px; border-bottom: 1px solid #1a1a1a; font-size: 0.9rem; color: #c8d4e0; }
+        .hardware-table tr:hover td { background: #111; }
+        .code-block { background: #0d1117; border: 1px solid #1e2d3e; border-radius: 8px; padding: 20px 24px; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 0.88rem; color: #79c0ff; overflow-x: auto; }
+        .code-block .comment { color: #6e7681; }
+        .compare-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+        .compare-table th { background: #111; color: #76b900; padding: 12px 16px; text-align: left; border-bottom: 2px solid #76b900; font-size: 0.85rem; }
+        .compare-table td { padding: 12px 16px; border-bottom: 1px solid #1a1a1a; font-size: 0.9rem; color: #c8d4e0; }
+        .section-divider { border: none; border-top: 1px solid #1a1a1a; margin: 48px 0; }
+        footer { background: #050505; border-top: 1px solid #1a1a1a; padding: 40px 20px; text-align: center; color: #555; font-size: 0.85rem; }
+        footer a { color: #76b900; text-decoration: none; margin: 0 12px; }
+    </style>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body>
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<header>
+    <div class="badge">Microsoft Research — Evol-Instruct</div>
+    <h1>Run <span>WizardLM</span> Without Sending Queries to the Cloud</h1>
+  <!-- INTERNAL: Verify Add hero.webp — see models/artwork-sources.md, row: wizardlm before publishing. -->
+
+    <p class="subtitle">WizardLM uses Evol-Instruct — a training methodology that progressively generates harder, more complex instructions — to fine-tune models that handle demanding, multi-step tasks better than standard instruction-tuned alternatives. Deploy privately via Ollama.</p>
+    <div class="cta-group">
+        <a href="/models/quote.html" class="btn-primary">Get Deployment Quote</a>
+        <a href="/models/deploy/" class="btn-secondary">Deployment Guide</a>
+    </div>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/models/">Models</a>
+    <a href="/models/zephyr/">Zephyr</a>
+    <a href="/models/mistral/">Mistral</a>
+    <a href="/models/llama/">Llama</a>
+    <a href="/models/alpaca/">Alpaca</a>
+</nav>
+
+
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/wizardlm -->
+    <div style="margin:24px auto 8px;max-width:320px;text-align:center;">
+      <a href="https://ollama.com/library/wizardlm" target="_blank" rel="noopener noreferrer">
+        <img src="/models/wizardlm/hero.webp" alt="wizardlm model family hero" width="320" style="width:100%;max-width:320px;border-radius:12px;display:block;" />
+      </a>
+      <p style="margin-top:8px;font-size:0.75rem;color:#888;">Source: <a href="https://ollama.com/library/wizardlm" target="_blank" rel="noopener noreferrer" style="color:#76b900;">Ollama</a></p>
+    </div>
+<div class="container">
+
+    <h2>What Is WizardLM?</h2>
+
+    <p>WizardLM is a series of instruction-tuned language models from Microsoft Research, built using a training technique called <strong>Evol-Instruct</strong>. Instead of training on a static dataset of human-written instructions, Evol-Instruct uses a language model to iteratively rewrite simple instructions into progressively more complex, constrained, and nuanced versions — generating training data that covers a far wider range of instruction difficulty than human annotation alone can produce.</p>
+
+    <p>The result is a model unusually capable of handling demanding, multi-step instructions: tasks with many constraints, detailed specifications, complex conditional logic, or multiple interdependent requirements. Where standard instruction-tuned models tend to simplify or partially ignore complex inputs, WizardLM was specifically trained to follow them faithfully.</p>
+
+    <p>WizardLM 2 is the current generation, available in 7B, 13B, and 8x22B (Mixtral-based MoE) variants — all deployable via Ollama for private, on-premise use.</p>
+
+    <div class="highlight-box">
+        <p><strong>What Evol-Instruct means for you:</strong> Most instruction-tuned models are good at simple commands and struggle as instructions get more specific and complex. WizardLM was trained specifically on progressively harder instructions — so tasks that would cause a standard Mistral Instruct to drop constraints or go off-spec are more reliably handled by WizardLM. This matters most for automated pipelines, structured output generation, and multi-step document workflows.</p>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2>Model Variants</h2>
+
+    <div class="model-grid">
+        <div class="model-card">
+            <h3>WizardLM 2 7B</h3>
+            <span class="size-badge">7B Parameters</span>
+            <p>Built on Mistral 7B. The efficient entry point — fits on a consumer GPU, fast enough for interactive use, and handles complex instructions well relative to its size. The right starting point for most local deployments.</p>
+        </div>
+        <div class="model-card">
+            <h3>WizardLM 2 8x22B</h3>
+            <span class="size-badge">141B MoE</span>
+            <p>Built on Mixtral 8x22B. The full-power variant for complex reasoning, long-form generation, and demanding instruction-following tasks. Requires substantial GPU infrastructure but delivers output quality competitive with frontier models on structured tasks.</p>
+        </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2>Where WizardLM Outperforms Standard Instruction Models</h2>
+
+    <h3>Complex Multi-Step Instructions</h3>
+    <p>Give WizardLM a prompt with ten specific requirements and it follows all ten. Standard instruction-tuned models increasingly drop constraints as prompts grow more complex. WizardLM's Evol-Instruct training specifically targets this failure mode — making it reliably useful for workflows where precision matters.</p>
+
+    <h3>Structured Output Generation</h3>
+    <p>When you need output in a specific format — structured JSON, formatted reports, tables, code with particular specifications — WizardLM adheres to format requirements more consistently than models without this specialized training. For document automation and data extraction pipelines, reliable formatting reduces the need for post-processing.</p>
+
+    <h3>Multi-Turn Task Execution</h3>
+    <p>WizardLM maintains context and constraint adherence across multi-turn conversations better than many alternatives — relevant for interactive workflows where users refine and extend instructions across multiple exchanges rather than issuing everything in a single prompt.</p>
+
+    <h3>Reasoning Through Constrained Problems</h3>
+    <p>Tasks that require working through multiple constraints simultaneously — planning, analysis with specific scope limitations, content generation with numerous style and content rules — benefit from WizardLM's training distribution. The model has seen this kind of problem more than models trained on simpler data.</p>
+
+    <hr class="section-divider">
+
+    <h2>WizardLM vs. Other Instruction Models</h2>
+
+    <table class="compare-table">
+        <thead>
+            <tr>
+                <th>Model</th>
+                <th>Training Approach</th>
+                <th>Complex Instruction Handling</th>
+                <th>Best At</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>WizardLM 2 7B</td>
+                <td>Evol-Instruct (progressive complexity)</td>
+                <td>Strong</td>
+                <td>Multi-constraint tasks, structured output</td>
+            </tr>
+            <tr>
+                <td>Zephyr 7B</td>
+                <td>DPO on preference data</td>
+                <td>Good</td>
+                <td>Direct chat, honest responses</td>
+            </tr>
+            <tr>
+                <td>Alpaca 7B</td>
+                <td>SFT on simple instructions</td>
+                <td>Basic</td>
+                <td>Simple instruction following, historical reference</td>
+            </tr>
+            <tr>
+                <td>Llama 3.1 8B Instruct</td>
+                <td>RLHF + SFT</td>
+                <td>Good</td>
+                <td>General capability, broad task coverage</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr class="section-divider">
+
+    <h2>Hardware Requirements</h2>
+
+    <table class="hardware-table">
+        <thead>
+            <tr>
+                <th>Model</th>
+                <th>VRAM Required</th>
+                <th>RAM (CPU)</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>WizardLM 2 7B</td>
+                <td>~5–6 GB</td>
+                <td>~12 GB</td>
+                <td>Consumer GPU — fast and responsive</td>
+            </tr>
+            <tr>
+                <td>WizardLM 2 8x22B</td>
+                <td>~90 GB</td>
+                <td>~180 GB</td>
+                <td>Multi-GPU server or high-memory workstation</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr class="section-divider">
+
+    <h2>Deploying WizardLM via Ollama</h2>
+
+    <div class="code-block">
+        <span class="comment"># WizardLM 2 7B</span><br>
+        ollama pull wizardlm2<br><br>
+        <span class="comment"># WizardLM 2 8x22B (requires substantial hardware)</span><br>
+        ollama pull wizardlm2:8x22b<br><br>
+        <span class="comment"># Start Open WebUI</span><br>
+        docker run -d -p 3000:8080 \<br>
+        &nbsp;&nbsp;-e OLLAMA_BASE_URL=http://localhost:11434 \<br>
+        &nbsp;&nbsp;ghcr.io/open-webui/open-webui:main
+    </div>
+
+    <hr class="section-divider">
+
+    <h2>Use Cases</h2>
+
+    <div class="use-case-grid">
+        <div class="use-case-card">
+            <h3>Document Automation Pipelines</h3>
+            <p>Generate structured reports, contracts, proposals, and formatted documents from complex specifications. WizardLM's reliable constraint following reduces the manual cleanup that simpler models require.</p>
+        </div>
+        <div class="use-case-card">
+            <h3>Data Extraction and Transformation</h3>
+            <p>Extract structured information from unstructured text according to detailed schemas. More reliable format adherence means cleaner output for downstream data processing.</p>
+        </div>
+        <div class="use-case-card">
+            <h3>Legal and Policy Drafting Support</h3>
+            <p>Legal teams drafting documents with many specific requirements — jurisdiction constraints
+
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section style="border-top:1px solid #1e293b; background:#0f172a; padding:2rem 1.5rem; margin-top:3rem;">
+    <div style="max-width:56rem; margin:0 auto; font-size:0.75rem; color:#64748b;">
+      <p style="font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Artwork and source references</p>
+      <div style="display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Hero image</p>
+          
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Developer reference</p>
+          <p style="margin-top:0.25rem;">WizardLM is developed by <a href="https://huggingface.co/WizardLM" target="_blank" rel="noopener" style="color:#67e8f9;">Microsoft Research</a>. NoCloudGPT is an independent deployment service not affiliated with Microsoft Research.</p>
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Model catalog</p>
+          <p style="margin-top:0.25rem;">See <a href="https://ollama.com/library/wizardlm" target="_blank" rel="noopener" style="color:#67e8f9;">Ollama library: wizardlm</a> for current tags and sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>

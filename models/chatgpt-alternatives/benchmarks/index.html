@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Honest LLM Benchmark Comparison: Local Models vs ChatGPT (2025)</title>
+  <meta name="description" content="No-hype benchmark comparison of Alpaca, Mistral, Llama 3.1, Zephyr vs ChatGPT GPT-4o. MMLU, MT-Bench, HumanEval scores with honest analysis." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://localprivateai.com/chatgpt-alternatives/benchmarks/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Honest LLM Benchmark Comparison: Local Models vs ChatGPT (2025)" />
+  <meta property="og:description" content="Real benchmark scores. Local models win on privacy and cost. ChatGPT still wins on raw performance. Here's the honest breakdown." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://localprivateai.com/chatgpt-alternatives/benchmarks/" />
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --surface2: #1a1a26;
+      --border: #2a2a3d;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --warn: #ff6b6b;
+      --text: #e8e8f0;
+      --muted: #8888aa;
+      --win: #00d4aa;
+      --lose: #ff6b6b;
+      --mid: #f0a500;
+    }
+
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,15,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb {
+      padding: 1rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { margin: 0 0.4rem; }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem 2rem;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.3);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Honest Notice ── */
+    .honest-notice {
+      background: rgba(255,107,107,0.08);
+      border: 1px solid rgba(255,107,107,0.25);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto 2.5rem;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    .honest-notice strong {
+      color: var(--warn);
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .honest-notice p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    /* ── Section ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 2rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    /* ── Main Benchmark Table ── */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      min-width: 760px;
+    }
+
+    thead {
+      background: var(--surface2);
+    }
+
+    thead th {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th:first-child {
+      color: var(--text);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(108,99,255,0.04);
+    }
+
+    tbody td {
+      padding: 0.9rem 1rem;
+      vertical-align: middle;
+    }
+
+    .model-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .model-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .model-tag {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Score cells */
+    .score-win {
+      color: var(--win);
+      font-weight: 700;
+    }
+
+    .score-mid {
+      color: var(--mid);
+      font-weight: 600;
+    }
+
+    .score-lose {
+      color: var(--lose);
+      font-weight: 500;
+    }
+
+    .score-na {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.8rem;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-green {
+      background: rgba(0,212,170,0.15);
+      color: var(--win);
+      border: 1px solid rgba(0,212,170,0.3);
+    }
+
+    .badge-red {
+      background: rgba(255,107,107,0.15);
+      color: var(--warn);
+      border: 1px solid rgba(255,107,107,0.3);
+    }
+
+    .badge-yellow {
+      background: rgba(240,165,0,0.15);
+      color: var(--mid);
+      border: 1px solid rgba(240,165,0,0.3);
+    }
+
+    .badge-purple {
+      background: rgba(108,99,255,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(108,99,255,0.3);
+    }
+
+    /* ── Winner Row Highlight ── */
+    .row-highlight {
+      background: rgba(108,99,255,0.06);
+    }
+
+    /* ── Score Bar Visual ── */
+    .score-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .score-bar {
+      height: 6px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .bar-win { background: var(--win); }
+    .bar-mid { background: var(--mid); }
+    .bar-lose { background: var(--lose); }
+
+    /* ── Verdict Cards ── */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .verdict-card .verdict-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .verdict-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .verdict-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .verdict-card.win-card {
+      border-color: rgba(0,212,170,0.3);
+      background: rgba(0,212,170,0.04);
+    }
+
+    .verdict-card.lose-card {
+      border-color: rgba(255,107,107,0.3);
+      background: rgba(255,107,107,0.04);
+    }
+
+    .verdict-card.mid-card {
+      border-color: rgba(240,165,0,0.3);
+      background: rgba(240,165,0,0.04);
+    }
+
+    /* ── Methodology ── */
+    .methodology {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .methodology h3 {
+      margin-bottom: 1rem;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .method-item {
+      padding: 1rem;
+      background: var(--surface2);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .method-item strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .method-item p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── What Benchmarks Miss ── */
+    .miss-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .miss-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .miss-item .miss-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--warn);
+      margin-bottom: 0.4rem;
+    }
+
+    .miss-item p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── Use Case Recommendations ── */
+    .usecase-table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .usecase-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      min-width: 600px;
+    }
+
+    .usecase-table thead th {
+      background: var(--surface2);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .usecase-table tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .usecase-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .usecase-table tbody tr:hover {
+      background: rgba(108,99,255,0.04);
+    }
+
+    .rec-model {
+      font-weight: 600;
+      color: var(--accent2);
+    }
+
+    /* ── CTA ── */
+    .cta-block {
+      background: linear-gradient(135deg, rgba(108,99,255,0.12), rgba(0,212,170,0.08));
+      border: 1px solid rgba(108,99,255,0.25);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .cta-block h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-block p {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .hero, .section { padding-left: 1rem; padding-right: 1rem; }
+      .honest-notice { margin-left: 1rem; margin-right: 1rem; }
+    }
+  </style>
+
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Honest LLM Benchmark Comparison: Local Models vs ChatGPT (2025)",
+    "description": "No-hype benchmark comparison of Alpaca, Mistral 7B, Llama 3.1 8B, Zephyr 7B vs ChatGPT GPT-4o across MMLU, MT-Bench, and HumanEval.",
+    "author": { "@type": "Organization", "name": "LocalPrivateAI" },
+    "publisher": { "@type": "Organization", "name": "LocalPrivateAI" },
+    "mainEntityOfPage": "https://localprivateai.com/chatgpt-alternatives/benchmarks/"
+  }
+  </script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+
+<body>
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- Nav -->
+  <nav>
+    <a href="/" class="nav-brand">LocalPrivateAI</a>
+    <ul class="nav-links">
+      <li><a href="/models/chatgpt-alternatives/">Alternatives</a></li>
+      <li><a href="/models/compare/">Compare</a></li>
+      <li><a href="/models/deploy/">Deploy</a></li>
+    </ul>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <a href="/models/chatgpt-alternatives/">ChatGPT Alternatives</a>
+    <span>›</span>
+    Benchmark Comparison
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-label">Honest Analysis · 2025</div>
+    <h1>Local Models vs ChatGPT:<br /><em>The Honest Benchmarks</em></h1>
+    <p class="hero-sub">
+      No cheerleading. No cherry-picked metrics. Here's how Alpaca, Mistral, Llama 3.1, 
+      and Zephyr actually score against GPT-4o — and where local models genuinely win.
+    </p>
+  </header>
+
+  <!-- Honest Notice -->
+  <div class="honest-notice">
+    <strong>⚠️ Upfront Disclaimer</strong>
+    <p>
+      GPT-4o outperforms every local model in this table on raw benchmark scores. If benchmark 
+      performance is your only criterion, use ChatGPT. This page exists to help you understand 
+      <em>what you're trading</em> when you choose privacy and local control — and to identify 
+      the specific use cases where that trade is worth making.
+    </p>
+  </div>
+
+  <!-- Main Benchmark Table -->
+  <section class="section">
+    <h2>Head-to-Head Benchmark Scores</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>MMLU ↑</th>
+            <th>MT-Bench ↑</th>
+            <th>HumanEval ↑</th>
+            <th>Context</th>
+            <th>Privacy</th>
+            <th>Cost</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- GPT-4o -->
+          <tr class="row-highlight">
+            <td>
+              <div class="model-cell">
+                <span class="model-name">GPT-4o</span>
+                <span class="model-tag">OpenAI · Cloud · 2024</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-win" style="width:88px"></div>
+                <span class="score-win">88.7%</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-win" style="width:90px"></div>
+                <span class="score-win">9.0 / 10</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-win" style="width:90px"></div>
+                <span class="score-win">90.2%</span>
+              </div>
+            </td>
+            <td>128K tokens</td>
+            <td><span class="badge badge-red">Cloud only</span></td>
+            <td>~$0.005/1K tok</td>
+            <td><span class="badge badge-yellow">Raw SOTA</span></td>
+          </tr>
+
+          <!-- Mistral 7B -->
+          <tr>
+            <td>
+              <div class="model-cell">
+                <span class="model-name">Mistral 7B Instruct v0.3</span>
+                <span class="model-tag">Mistral AI · Local · 2024</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-mid" style="width:63px"></div>
+                <span class="score-mid">63.0%</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-mid" style="width:65px"></div>
+                <span class="score-mid">6.84 / 10</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-mid" style="width:30px"></div>
+                <span class="score-mid">30.5%</span>
+              </div>
+            </td>
+            <td>32K tokens</td>
+            <td><span class="badge badge-green">100% Local</span></td>
+            <td>Free</td>
+            <td><span class="badge badge-green">Best 7B</span></td>
+          </tr>
+
+          <!-- Llama 3.1 8B -->
+          <tr>
+            <td>
+              <div class="model-cell">
+                <span class="model-name">Llama 3.1 8B Instruct</span>
+                <span class="model-tag">Meta · Local · 2024</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-mid" style="width:73px"></div>
+                <span class="score-mid">73.0%</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-mid" style="width:72px"></div>
+                <span class="score-mid">7.2 / 10</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-mid" style="width:57px"></div>
+                <span class="score-mid">57.3%</span>
+              </div>
+            </td>
+            <td>128K tokens</td>
+            <td><span class="badge badge-green">100% Local</span></td>
+            <td>Free</td>
+            <td><span class="badge badge-green">Best 8B</span></td>
+          </tr>
+
+          <!-- Zephyr 7B -->
+          <tr>
+            <td>
+              <div class="model-cell">
+                <span class="model-name">Zephyr 7B Beta</span>
+                <span class="model-tag">HuggingFace · Local · 2023</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-mid" style="width:61px"></div>
+                <span class="score-mid">61.4%</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-mid" style="width:70px"></div>
+                <span class="score-mid">7.0 / 10</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-mid" style="width:22px"></div>
+                <span class="score-mid">22.0%</span>
+              </div>
+            </td>
+            <td>32K tokens</td>
+            <td><span class="badge badge-green">100% Local</span></td>
+            <td>Free</td>
+            <td><span class="badge badge-purple">Chat tuned</span></td>
+          </tr>
+
+          <!-- Alpaca 7B -->
+          <tr>
+            <td>
+              <div class="model-cell">
+                <span class="model-name">Alpaca 7B</span>
+                <span class="model-tag">Stanford · Local · 2023 Legacy</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-lose" style="width:42px"></div>
+                <span class="score-lose">~42%</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-lose" style="width:32px"></div>
+                <span class="score-lose">~3.2 / 10</span>
+              </div>
+            </td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar bar-lose" style="width:12px"></div>
+                <span class="score-lose">&lt;5%</span>
+              </div>
+            </td>
+            <td>2K tokens</td>
+            <td><span class="badge badge-green">100% Local</span></td>
+            <td>Free</td>
+            <td><span class="badge badge-red">Legacy only</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:0.78rem; color:var(--muted); margin-top:-1rem; margin-bottom:2rem;">
+      * MMLU scores from published papers and open leaderboards. MT-Bench from LMSYS. 
+      HumanEval from EleutherAI/BigCode. GPT-4o scores per OpenAI technical report. 
+      Alpaca scores estimated — no official benchmark exists. All local scores use 
+      standard 4-bit quantization on consumer hardware.
+    </p>
+  </section>
+
+  <!-- Verdict Cards -->
+  <section class="section">
+    <h2>What the Numbers Actually Mean</h2>
+    <div class="verdict-grid">
+
+      <div class="verdict-card lose-card">
+        <div class="verdict-icon">📉</div>
+        <h3>Local models are 15–30% behind on raw scores</h3>
+        <p>
+          The gap between GPT-4o and the best local 7–8B models is real and significant.
+          On complex reasoning, multi-step tasks, and creative writing, you will notice 
+          the difference. Don't let anyone tell you otherwise.
+        </p>
+      </div>
+
+      <div class="verdict-card mid-card">
+        <div class="verdict-icon">📈</div>
+        <h3>The gap has halved in 18 months</h3>
+        <p>
+          Llama 3.1 8B scores 73% on MMLU — higher than GPT-3.5 did in 2022. 
+          The local model trajectory is steep. Today's "behind" is yesterday's 
+          "state of the art."
+        </p>
+      </div>
+
+      <div class="verdict-card win-card">
+        <div class="verdict-icon">🔒</div>
+        <h3>Local wins on privacy, cost, and control</h3>
+        <p>
+          Zero data leaves your machine. Zero per-token cost after hardware.
+          No API rate limits, no service outages, no terms-of-service changes 
+          that affect your workflow overnight.
+        </p>
+      </div>
+
+      <div class="verdict-card win-card">
+        <div class="verdict-icon">🎯</div>
+        <h3>For many real tasks, 7B is good enough</h3>
+        <p>
+          Summarization, classification, light coding, Q&amp;A over documents, 
+          chat interfaces — Mistral 7B and Llama 3.1 8B handle these well.
+          You don't need GPT-4o for everything.
+        </p>
+      </div>
+
+      <div class="verdict-card lose-card">
+        <div class="verdict-icon">⚠️</div>
+        <h3>Coding is the biggest local weakness</h3>
+        <p>
+          HumanEval tells the story: GPT-4o at 90% vs Mistral 7B at 30.5%.
+          For production code generation, complex debugging, or full-stack 
+          scaffolding, local 7B models aren't there yet. Use Codestral or 
+          Llama 3.3 70B for serious coding work.
+        </p>
+      </div>
+
+      <div class="verdict-card mid-card">
+        <div class="verdict-icon">🏃</div>
+        <h3>Alpaca is a historical artifact, not a tool</h3>
+        <p>
+          2K context, ~42% MMLU, no safety tuning. Alpaca proved the 
+          distillation concept in 2023. In 2025 it belongs in a museum, 
+          not a production pipeline.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- What Benchmarks Miss -->
+  <section class="section">
+    <h2>What These Benchmarks Don't Measure</h2>
+    <div class="miss-grid">
+
+      <div class="miss-item">
+        <div class="miss-title">🕵️ Data Privacy</div>
+        <p>MMLU doesn't score whether your prompts get logged, trained on, or subpoenaed. For regulated industries, this is the only metric that matters.</p>
+      </div>
+
+      <div class="miss-item">
+        <div class="miss-title">🔌 Offline Operation</div>
+        <p>Benchmarks assume connectivity. Air-gapped environments, field deployments, and low-bandwidth situations require local models regardless of benchmark rank.</p>
+      </div>
+
+      <div class="miss-item">
+        <div class="miss-title">💰 Total Cost at Scale</div>
+        <p>GPT-4o at $0.005/1K tokens looks cheap per query. At 10M queries/month for an internal tool, that's $50K+/month. Local amortizes to near zero.</p>
+      </div>
+
+      <div class="miss-item">
+        <div class="miss-title">🛠️ Fine-Tuning Control</div>
+        <p>You can fine-tune Mistral or Llama on your domain data. You cannot fine-tune GPT-4o. Domain-specific fine-tuning can close the benchmark gap substantially.</p>
+      </div>
+
+      <div class="miss-item">
+        <div class="miss-title">⚡ Latency</div>
+        <p>Cloud API roundtrips add 200–800ms. A local model on decent hardware returns tokens in milliseconds. For real-time applications, local wins on latency.</p>
+      </div>
+
+      <div class="miss-item">
+        <div class="miss-title">📜 Compliance</div>
+        <p>HIPAA, GDPR, SOC 2, EU AI Act. Benchmarks ignore compliance. Your legal team doesn't. Local deployment can be the difference between shipping and not shipping.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Use Case Recommendations -->
+  <section class="section">
+    <h2>Which Model for Which Task</h2>
+
+    <div class="usecase-table-wrap">
+      <table class="usecase-table">
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Best Local Option</th>
+            <th>Use ChatGPT if…</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Document summarization</td>
+            <td><span class="rec-model">Llama 3.1 8B</span></td>
+            <td>Docs exceed 128K tokens</td>
+            <td>Local handles most real-world docs well</td>
+          </tr>
+          <tr>
+            <td>Simple chat assistant</td>
+            <td><span class="rec-model">Zephyr 7B or Mistral 7B</span></td>
+            <td>Nuanced emotional support needed</td>
+            <td>DPO tuning makes Zephyr pleasant to use</td>
+          </tr>
+          <tr>
+            <td>Code generation (simple)</td>
+            <td><span class="rec-model">Llama 3.1 8B</span></td>
+            <td>Complex multi-file refactoring</td>
+            <td>Single-function tasks are fine locally</td>
+          </tr>
+          <tr>
+            <td>Code generation (complex)</td>
+            <td><span class="rec-model">Llama 3.3 70B</span></td>
+            <td>You need 90%+ HumanEval reliability</td>
+            <td>70B closes the gap significantly</td>
+          </tr>
+          <tr>
+            <td>Medical / legal Q&amp;A</td>
+            <td><span class="rec-model">Local (any) + fine-tune</span></td>
+            <td>Never send patient/client data to cloud</td>
+            <td>Compliance requirement overrides benchmark</td>
+          </tr>
+          <tr>
+            <td>Internal knowledge base</td>
+            <td><span class="rec-model">Mistral 7B + RAG</span></td>
+            <td>Knowledge base is public anyway</td>
+            <td>RAG narrows the knowledge gap to near zero</td>
+          </tr>
+          <tr>
+            <td>Research baseline (2023)</td>
+            <td><span class="rec-model">Alpaca 7B</span></td>
+            <td>Any production use case</td>
+            <td>Historical reference only</td>
+          </tr>
+          <tr>
+            <td>Creative writing</td>
+            <td><span class="rec-model">Nous Hermes 2</span></td>
+            <td>Long-form fiction over 50K words</td>
+            <td>Nous Hermes handles tone and style well</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Methodology -->
+  <section class="section">
+    <div class="methodology">
+      <h3>Benchmark Methodology Notes</h3>
+      <div class="method-grid">
+
+        <div class="method-item">
+          <strong>MMLU</strong>
+          <p>Massive Multitask Language Understanding. 57 subjects, 4-choice questions. Tests breadth of knowledge. Higher = better general knowledge coverage.</p>
+        </div>
+
+        <div class="method-item">
+          <strong>MT-Bench</strong>
+          <p>Multi-turn instruction following benchmark by LMSYS. GPT-4 judges responses on a 1–10 scale. Tests conversational ability and instruction adherence.</p>
+        </div>
+
+        <div class="method-item">
+          <strong>HumanEval</strong>
+          <p>OpenAI's Python coding benchmark. 164 problems judged by passing test cases. Direct measure of functional code generation quality.</p>
+        </div>
+
+        <div class="method-item">
+          <strong>Quantization Note</strong>
+          <p>Local scores use Q4_K_M quantization (standard for consumer hardware). Full-precision scores are ~2–4% higher but require significantly more VRAM.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="cta-block">
+      <h2>Ready to Run a Local Model?</h2>
+      <p>
+        Llama 3.1 8B runs on 16GB RAM in under 5 minutes with Ollama. 
+        No API key, no cloud, no cost.
+      </p>
+      <div class="cta-buttons">
+        <a href="/models/deploy/" class="btn-primary">Deploy in 5 Minutes →</a>
+        <a href="/models/chatgpt-alternatives/" class="btn-secondary">Browse All Alternatives</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

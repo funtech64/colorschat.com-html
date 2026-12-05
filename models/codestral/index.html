@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Codestral — Private 22B Code AI for Engineering Teams | NoCloudGPT</title>
+  <meta name="description" content="Deploy Codestral privately on your own server. Mistral's 22B code model delivers production-grade code generation, FIM completion, and 32K context — without your source code leaving your infrastructure.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/codestral/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<header class="border-b border-slate-800 bg-slate-950">
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/codestral -->
+      <a href="https://ollama.com/library/codestral" target="_blank" rel="noopener noreferrer" class="inline-block">
+        <img
+          src="/models/codestral/hero.webp"
+          alt="codestral model family hero"
+          width="1200"
+          height="600"
+          class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+        />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/codestral" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+
+    <div class="mx-auto max-w-6xl px-6 py-12">
+      <a href="../index.html" class="text-sm font-semibold text-cyan-300">← Back to model menu</a>
+      <p class="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">Codestral Family</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">Codestral — The 22B Code Model Engineering Teams Deploy When Output Quality Actually Matters</h1>
+      <p class="mt-6 max-w-3xl text-lg text-slate-300">Mistral's dedicated code model delivers 32K context, fill-in-the-middle completion, and 80-language support. Runs privately on a single GPU instance or a beefy on-premise server — no API subscription, no code leaving your network, no per-token cost at scale.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="../quote.html" class="rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+        <a href="../deploy/gpu-guide.html" class="rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:bg-slate-900">GPU instance setup guide</a>
+        <a href="../deploy/on-premise.html" class="rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:bg-slate-900">Request on-premise installation</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <section class="grid gap-8 lg:grid-cols-[1.55fr_0.95fr]">
+      <article class="rounded-3xl border border-slate-800 bg-slate-900 p-8 md:p-10">
+
+        <p class="text-slate-300">There is a meaningful quality gap between a 7B code model and a 22B one. The smaller model handles autocomplete well. It struggles when the task is complex: when the function spans 200 lines, when the codebase uses non-standard patterns, when the request requires understanding how five components interact rather than completing a single block.</p>
+        <p class="mt-4 text-slate-300">Codestral is Mistral's answer to that gap. It is a 22B model trained specifically on code — not a general-purpose model with coding ability bolted on. It ships with a 32K context window, native fill-in-the-middle support, and training coverage across 80 programming languages. It is the first model in the Mistral family built from the ground up for development work, and the benchmark results show it.</p>
+        <p class="mt-4 text-slate-300">The deployment question is real: 22B requires hardware that 7B does not. But for engineering teams where developer time is expensive and code quality directly affects product outcomes, the hardware cost is a rounding error against the value delivered.</p>
+
+        <h2 class="mt-10 text-3xl font-black">What Codestral Does That Smaller Code Models Cannot</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">32K context for whole-file and multi-file reasoning</h3>
+            <p class="mt-3 text-slate-400">A 7B model with an 8K context window sees a fragment of your codebase. Codestral's 32K window holds entire modules, complete test suites, and lengthy specification documents alongside the code it is generating. This is the difference between a model that completes lines and one that understands architecture.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Native fill-in-the-middle built for IDE integration</h3>
+            <p class="mt-3 text-slate-400">Codestral's FIM implementation is designed for real IDE workflows — it reads what is above the cursor and what is below it, then generates exactly what belongs between them. This is not a chat interface that generates code blocks. It integrates directly with Continue, Cursor, and other local-first IDE extensions via the Ollama API.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">80-language training coverage</h3>
+            <p class="mt-3 text-slate-400">Most code models are weighted toward Python, JavaScript, and Java. Codestral was trained on a curated dataset covering 80 languages — including Rust, Swift, Kotlin, Bash, SQL, and less common systems languages. Teams with polyglot codebases or non-mainstream stacks get useful output rather than pattern-matched guesses.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Test generation and debugging as primary tasks</h3>
+            <p class="mt-3 text-slate-400">Codestral handles test scaffolding, edge case generation, and debugging from stack traces as primary capabilities — not afterthoughts. Teams building CI/CD pipelines around AI-assisted testing find it significantly more reliable than smaller models for these structured, high-stakes generation tasks.</p>
+          </div>
+        </div>
+
+        <!-- SECTION: Who this model family is for -->
+        <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who this model family is for</p>
+        <h2 class="mt-3 text-3xl font-black">Who This Model Family is For</h2>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">👤</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Personal use</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">Codestral is a strong choice for developers who want a polished, well-mannered coding assistant running entirely on their own hardware. It excels at writing clean, readable code in mainstream languages like Python, JavaScript, Java, and C++, making it useful for side projects, learning new frameworks, and personal automation scripts. If you've found general-purpose models producing sloppy or inconsistent code, Codestral's dedicated coding focus delivers a noticeable improvement in quality and style.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">🏢</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Business / team use</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">For small engineering teams and consultancies that need a private coding assistant without sending proprietary code to external APIs, Codestral is one of the more trustworthy options. It handles common business workflows well: writing internal tools, generating boilerplate, drafting unit tests, and documenting legacy code. Teams working under NDAs or with regulated client codebases benefit from keeping everything on infrastructure they control.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">⚙️</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Developer &amp; technical use</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">Codestral's standout technical feature is its strong fill-in-the-middle (FIM) capability, which makes it genuinely useful for IDE autocomplete plugins and inline code completion tools. It supports over 80 programming languages, including less common ones like Bash, Swift, and Fortran. Developers building internal copilots, code review bots, or refactoring tools will find it integrates cleanly with standard tooling such as Continue.dev and Ollama.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">🔬</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Data science &amp; research</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">Codestral handles Python data workflows competently (pandas, NumPy, scikit-learn, and basic PyTorch). Researchers studying code LLM behavior may find it a useful comparison point against Qwen 2.5-Coder and DeepSeek-Coder, as it represents a different design philosophy focused on production-style code rather than pure benchmark optimization. It is less suited for cutting-edge research involving obscure libraries or novel architectures.</p>
+          </div>
+        </div>
+
+        <!-- SECTION: Licensing information -->
+        <p class="mt-10 text-sm font-bold uppercase tracking-widest text-cyan-400">Licensing information</p>
+        <h2 class="mt-3 text-3xl font-black">Licensing Information</h2>
+        <p class="mt-5 text-slate-300">Codestral is released under the <strong class="text-white">Mistral AI Non-Production License (MNPL)</strong>, which permits research, evaluation, and personal use but <strong class="text-white">restricts commercial and production deployment</strong>. Organizations wanting to use Codestral in revenue-generating products or services need to obtain a separate commercial license directly from Mistral AI.</p>
+        <p class="mt-4 text-slate-300">This is an important distinction from fully permissive models like Qwen 2.5-Coder (Apache 2.0). Review the terms carefully before deploying in a commercial context.</p>
+        <p class="mt-5 text-slate-300"><strong class="text-white">Official model card:</strong></p>
+        <ul class="mt-2 list-disc space-y-2 pl-5 text-slate-300">
+          <li><a href="https://huggingface.co/mistralai/Codestral-22B-v0.1" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">mistralai/Codestral-22B-v0.1 on Hugging Face</a></li>
+        </ul>
+        <div class="mt-5 rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5">
+          <p class="text-sm text-slate-300"><strong class="text-amber-300">Disclaimer:</strong> NoCloudGPT provides this licensing summary as a convenience reference only. It does not constitute legal advice. License terms can change. Always review the official model card and consult your legal counsel before deploying any model in a commercial or regulated context.</p>
+        </div>
+
+        <!-- SECTION: Available model sizes -->
+        <p class="mt-10 text-sm font-bold uppercase tracking-widest text-cyan-400">Available model sizes</p>
+        <h2 class="mt-3 text-3xl font-black">Available Model Sizes</h2>
+        <!-- INTERNAL: Verify Create individual size pages for codestral-22b and codestral-mamba-7b with hardware benchmarks and deployment guidance before publishing. -->
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200">
+              <tr>
+                <th class="px-4 py-3">Model Size</th>
+                <th class="px-4 py-3">Ollama Tag</th>
+                <th class="px-4 py-3">Recommended NoCloudGPT Tier</th>
+                <th class="px-4 py-3">Notes</th>
+                <th class="px-4 py-3"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Codestral 22B v0.1</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">codestral:22b</code></td>
+                <td class="px-4 py-3">Professional</td>
+                <td class="px-4 py-3">The flagship dense model. Best balance of code quality and speed. Requires a 24GB+ GPU (e.g. RTX 4090) for comfortable use at Q4–Q5 quantization.</td>
+                <td class="px-4 py-3"><a href="../quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Codestral Mamba 7B</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">codestral-mamba:7b</code></td>
+                <td class="px-4 py-3">Standard</td>
+                <td class="px-4 py-3">A lighter Mamba-architecture variant with efficient long-context inference. Good for autocomplete-style use cases but less capable than 22B on complex generation tasks.</td>
+                <td class="px-4 py-3"><a href="../quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-5 rounded-2xl border border-slate-800 bg-slate-950 p-5">
+          <p class="text-sm text-slate-300"><strong class="text-white">Note:</strong> As of 2026, Codestral 22B is no longer the top open-weight coding model. Qwen 2.5-Coder (especially the 32B variant) and DeepSeek-Coder V2 generally lead on HumanEval, MBPP, and most multi-language benchmarks. Codestral remains a credible choice when you value Mistral's clean, production-oriented output style, strong FIM support, or already have Mistral models in your stack.</p>
+        </div>
+
+        <h2 class="mt-10 text-3xl font-black">Hardware and Deployment Reality for Codestral</h2>
+        <p class="mt-4 text-slate-300">Codestral is a 22B model. It requires more RAM than CodeGemma or smaller 7B models. The recommended deployment path uses a GPU-accelerated instance for best response latency, though CPU-only operation is possible for lower-concurrency use cases.</p>
+
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200">
+              <tr>
+                <th class="px-4 py-3">Deployment tier</th>
+                <th class="px-4 py-3">Hardware fit</th>
+                <th class="px-4 py-3">Best use</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Lightsail 16 GB (CPU)<br><span class="font-normal text-slate-400">Codestral 22B Q4</span></td>
+                <td class="px-4 py-3">Fits in RAM with Q4 quantization (~13 GB). Slower token generation — 3–8 tokens/sec. Suitable for async or batch tasks where latency is not critical.</td>
+                <td class="px-4 py-3">Low-concurrency or overnight batch tasks. Not recommended for interactive IDE completion due to response delay.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">AWS g4dn.xlarge (T4 GPU)<br><span class="font-normal text-slate-400">Codestral 22B Q4</span></td>
+                <td class="px-4 py-3">16 GB VRAM handles Q4 quantized 22B. GPU acceleration pushes token generation to 20–35 tokens/sec. Good interactive latency for 2–4 concurrent users.</td>
+                <td class="px-4 py-3">Small to mid-size teams needing interactive IDE completion. Best cost-per-quality entry point for GPU deployment.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">AWS g4dn.2xlarge or g5.xlarge<br><span class="font-normal text-slate-400">Codestral 22B full or Q8</span></td>
+                <td class="px-4 py-3">24 GB VRAM runs Q8 or near-full precision. Higher output quality. Handles 6–10 concurrent developers without memory pressure.</td>
+                <td class="px-4 py-3">Larger engineering teams. Shared instance for 10–20 developers with consistent interactive response times.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">On-premise workstation or server<br><span class="font-normal text-slate-400">RTX 3090 / 4090 or A-series</span></td>
+                <td class="px-4 py-3">24 GB VRAM consumer GPU runs Codestral Q8 well. Enterprise A100 (40 GB) runs full precision. Maximum throughput for high-concurrency teams.</td>
+                <td class="px-4 py-3">Air-gapped deployments, regulated environments, teams needing full hardware ownership with no cloud dependency.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="mt-10 text-3xl font-black">The Real Cost of Sending Your Code to a Cloud API</h2>
+        <p class="mt-5 text-slate-300">Cloud coding AI APIs feel inexpensive at the token level. The actual cost surfaces elsewhere:</p>
+        <ul class="mt-4 space-y-3 text-slate-300">
+          <li class="rounded-2xl border border-slate-800 bg-slate-950 p-4"><span class="font-semibold text-white">Terms of service risk.</span> Most commercial AI services include language permitting them to use inputs for model improvement. Your proprietary code becomes training data for models that your competitors also use. This is not a hypothetical — it is the default setting on most platforms.</li>
+          <li class="rounded-2xl border border-slate-800 bg-slate-950 p-4"><span class="font-semibold text-white">Compliance exposure.</span> If you operate under SOC 2, HIPAA, PCI-DSS, or government frameworks, you are likely required to document and control every system that touches sensitive data. Cloud APIs create third-party data processor relationships that require vendor assessments, BAAs, and ongoing audit evidence.</li>
+          <li class="rounded-2xl border border-slate-800 bg-slate-950 p-4"><span class="font-semibold text-white">Unpredictable cost at scale.</span> Per-token pricing sounds manageable until you have 15 developers making hundreds of queries per day. Usage-based billing creates budget volatility that a fixed-cost GPU instance eliminates entirely.</li>
+          <li class="rounded-2xl border border-slate-800 bg-slate-950 p-4"><span class="font-semibold text-white">Vendor lock-in and availability risk.</span> A cloud API can change pricing, deprecate model versions, or experience outages at any time. A private Codestral deployment runs on your schedule, with your weights, with no dependency on a third party's uptime or business decisions.</li>
+        </ul>
+
+        <h2 class="mt-10 text-3xl font-black">Deploy Codestral on Your Infrastructure</h2>
+        <p class="mt-5 text-slate-300">NoCloudGPT handles the full setup: GPU instance provisioning or on-premise server configuration, Ollama installation, Codestral model pull, and OpenWebUI deployment for browser-based access. We also configure the Ollama API endpoint so your team can connect Continue, Cursor, or any OpenAI-compatible IDE extension directly to the private instance.</p>
+        <p class="mt-4 text-slate-300">Pull the model locally to evaluate it before committing to a server deployment: <code class="rounded bg-slate-800 px-2 py-0.5 text-cyan-300 text-sm">ollama pull codestral</code> — the Q4 quantized version will be running on your machine within a few minutes of the download completing.</p>
+        <div class="mt-6 grid gap-3 md:grid-cols-3">
+          <a href="../quote.html" class="rounded-2xl bg-cyan-300 p-5 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+          <a href="../deploy/gpu-guide.html" class="rounded-2xl border border-slate-700 p-5 font-bold text-white hover:bg-slate-950">GPU instance setup guide</a>
+          <a href="../deploy/on-premise.html" class="rounded-2xl border border-slate-700 p-5 font-bold text-white hover:bg-slate-950">Request on-premise installation</a>
+        </div>
+      </article>
+
+      <aside class="space-y-6">
+        <div class="rounded-3xl border border-cyan-500/30 bg-cyan-950/60 p-8">
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-200">Codestral deployment</p>
+          <h2 class="mt-3 text-3xl font-black">22B. 32K context. 80 languages. Runs on one GPU.</h2>
+          <p class="mt-4 text-cyan-50">The step up from 7B that engineering teams actually notice in daily output quality. One private instance serves 10–20 developers.</p>
+          <a href="../quote.html" class="mt-6 inline-block rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build a Codestral quote</a>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Best-fit workloads</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li>Interactive IDE FIM completion</li>
+            <li>Complex multi-file code generation</li>
+            <li>Test suite scaffolding and edge case generation</li>
+            <li>80-language polyglot codebases</li>
+            <li>Regulated industry deployments</li>
+            <li>High-IP codebase environments</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Hardware requirements</h3>
+          <ul class="mt-4 space-y-3 text-slate-400 text-sm">
+            <li><span class="font-semibold text-white">CPU minimum</span> — 16 GB RAM, Q4 quantized, slow interactive use</li>
+            <li><span class="font-semibold text-white">T4 GPU (16 GB VRAM)</span> — recommended entry point, good interactive latency</li>
+            <li><span class="font-semibold text-white">A10G / RTX 4090 (24 GB)</span> — Q8 quality, 10–20 concurrent users</li>
+            <li><span class="font-semibold text-white">A100 (40 GB)</span> — full precision, maximum throughput</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">IDE integrations supported</h3>
+          <ul class="mt-4 space-y-3 text-slate-300 text-sm">
+            <li>Continue (VS Code / JetBrains)</li>
+            <li>Cursor (local model mode)</li>
+            <li>Any OpenAI-compatible client</li>
+            <li>OpenWebUI (browser interface)</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Related pages</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li><a class="text-cyan-300" href="../codegemma/index.html">CodeGemma — lightweight alternative</a></li>
+            <li><a class="text-cyan-300" href="../codellama/">Code Llama deployments</a></li>
+            <li><a class="text-cyan-300" href="../deepseek-coder/index.html">DeepSeek Coder deployments</a></li>
+            <li><a class="text-cyan-300" href="../deploy/gpu-guide.html">GPU instance setup guide</a></li>
+            <li><a class="text-cyan-300" href="../deploy/on-premise.html">On-premise Linux guide</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

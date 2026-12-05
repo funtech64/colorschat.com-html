@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Starling 7B: RLAIF-Tuned Mistral for High-Quality Conversation | PrivateAI.guide</title>
+  <meta name="description" content="Starling 7B from UC Berkeley uses AI feedback instead of human labellers to achieve an 8.09 MT-Bench score from a 7B model. Learn how RLAIF works, hardware requirements, and whether Starling fits your use case." />
+  <link rel="canonical" href="https://privateai.guide/chatgpt-alternatives/starling/" />
+
+  <meta property="og:title" content="Starling 7B: RLAIF-Tuned Mistral for High-Quality Conversation" />
+  <meta property="og:description" content="UC Berkeley's Starling 7B uses AI-generated preference data — not human labellers — to reach 8.09 on MT-Bench. How RLAIF works and when to use it." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://privateai.guide/chatgpt-alternatives/starling/" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #0f1117;
+      --surface:      #1a1d27;
+      --surface-2:    #22263a;
+      --border:       #2e3350;
+      --accent:       #6c8cff;
+      --accent-2:     #a78bfa;
+      --accent-3:     #34d399;
+      --warn:         #f59e0b;
+      --danger:       #ef4444;
+      --starling:     #fb923c;
+      --starling-dk:  #ea580c;
+      --starling-lt:  #fed7aa;
+      --text:         #e2e8f0;
+      --muted:        #8892b0;
+      --heading:      #ffffff;
+      --radius:       12px;
+      --radius-sm:    6px;
+      --shadow:       0 4px 24px rgba(0,0,0,0.4);
+      --font:         'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono:    'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      --max-w:        860px;
+      --transition:   0.2s ease;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.7;
+      padding: 0 1rem 4rem;
+    }
+
+    .page-wrap { max-width: var(--max-w); margin: 0 auto; }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      align-items: center; padding: 1.25rem 0;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #1a0d00 0%, #0f1117 55%, #1a1d27 100%);
+      border: 1px solid rgba(251,146,60,0.35);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem 2rem;
+      margin-bottom: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(251,146,60,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(251,146,60,0.12);
+      border: 1px solid rgba(251,146,60,0.35);
+      color: var(--starling-lt);
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.3rem 0.75rem; border-radius: 99px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 800; color: var(--heading);
+      line-height: 1.2; margin-bottom: 0.75rem;
+    }
+    .hero h1 span { color: var(--starling-lt); }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 640px; margin-bottom: 1.5rem;
+    }
+    .hero-meta {
+      display: flex; flex-wrap: wrap;
+      gap: 1rem; font-size: 0.82rem; color: var(--muted);
+    }
+    .hero-meta-item { display: flex; align-items: center; gap: 0.35rem; }
+    .hero-meta-item strong { color: var(--text); }
+
+    /* ── Stat Grid ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1rem; text-align: center;
+    }
+    .stat-val {
+      font-size: 1.7rem; font-weight: 800;
+      color: var(--starling-lt); line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-lbl {
+      font-size: 0.76rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+
+    /* ── Headings ── */
+    h2 {
+      font-size: 1.45rem; font-weight: 700;
+      color: var(--heading); margin: 2.5rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.1rem; font-weight: 600; color: var(--heading); margin: 1.5rem 0 0.6rem; }
+
+    p { margin-bottom: 1rem; color: var(--text); }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+    li { margin-bottom: 0.4rem; color: var(--text); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.1em 0.4em; border-radius: var(--radius-sm);
+      color: var(--starling-lt);
+    }
+
+    /* ── Callouts ── */
+    .callout {
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      border-left: 4px solid;
+      display: flex; gap: 0.75rem;
+    }
+    .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .callout-body { flex: 1; }
+    .callout-body p { margin-bottom: 0.4rem; }
+    .callout-body strong { display: block; margin-bottom: 0.3rem; font-size: 0.95rem; }
+
+    .callout-info    { background: rgba(108,140,255,0.08); border-color: var(--accent); }
+    .callout-info    .callout-icon, .callout-info strong { color: var(--accent); }
+    .callout-warn    { background: rgba(245,158,11,0.08);  border-color: var(--warn); }
+    .callout-warn    .callout-icon, .callout-warn strong { color: var(--warn); }
+    .callout-danger  { background: rgba(239,68,68,0.08);   border-color: var(--danger); }
+    .callout-danger  .callout-icon, .callout-danger strong { color: var(--danger); }
+    .callout-success { background: rgba(52,211,153,0.08);  border-color: var(--accent-3); }
+    .callout-success .callout-icon, .callout-success strong { color: var(--accent-3); }
+    .callout-starling { background: rgba(251,146,60,0.08); border-color: var(--starling); }
+    .callout-starling .callout-icon, .callout-starling strong { color: var(--starling-lt); }
+
+    /* ── Pipeline Diagram ── */
+    .pipeline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem; margin: 1.5rem 0;
+      overflow: hidden;
+    }
+    .pipeline h3 { margin-top: 0; color: var(--starling-lt); font-size: 1rem; margin-bottom: 1.25rem; }
+    .pipeline-steps { display: flex; flex-direction: column; gap: 0; }
+    .pipeline-step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+    .pipeline-connector {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .pipeline-num {
+      width: 36px; height: 36px;
+      background: rgba(251,146,60,0.15);
+      border: 2px solid var(--starling);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700; color: var(--starling-lt);
+      flex-shrink: 0;
+    }
+    .pipeline-line {
+      flex: 1; width: 2px;
+      background: linear-gradient(to bottom, var(--starling), transparent);
+      margin: 4px auto 0;
+      min-height: 24px;
+    }
+    .pipeline-content {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .pipeline-content h4 {
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--heading); margin-bottom: 0.3rem;
+    }
+    .pipeline-content p { font-size: 0.83rem; color: var(--muted); margin: 0; }
+    .pipeline-content .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      padding: 0.1rem 0.5rem; border-radius: 99px; margin-bottom: 0.4rem;
+      background: rgba(251,146,60,0.1); color: var(--starling-lt);
+      border: 1px solid rgba(251,146,60,0.2);
+    }
+
+    /* ── RLHF vs RLAIF Split ── */
+    .compare-split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; margin: 1.5rem 0;
+      background: var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    @media (max-width: 560px) { .compare-split { grid-template-columns: 1fr; } }
+    .split-panel { background: var(--surface); padding: 1.5rem; }
+    .split-panel h4 {
+      font-size: 0.85rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+    .split-panel.rlhf h4 { color: var(--accent); }
+    .split-panel.rlaif h4 { color: var(--starling-lt); }
+    .split-row {
+      display: flex; gap: 0.5rem;
+      font-size: 0.83rem; color: var(--text);
+      margin-bottom: 0.6rem; align-items: flex-start;
+    }
+    .split-row-icon { flex-shrink: 0; margin-top: 0.05rem; }
+    .split-row-label { color: var(--muted); font-size: 0.78rem; }
+
+    /* ── Benchmark Table ── */
+    .bench-wrap { overflow-x: auto; margin: 1.5rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    thead th {
+      background: var(--surface-2); color: var(--muted);
+      font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.75rem 1rem; text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background var(--transition); }
+    tbody tr:hover { background: rgba(251,146,60,0.03); }
+    tbody td { padding: 0.75rem 1rem; color: var(--text); }
+    tbody td:first-child { font-weight: 600; }
+
+    .val-green   { color: var(--accent-3);    font-weight: 700; }
+    .val-yellow  { color: var(--warn);        font-weight: 700; }
+    .val-red     { color: var(--danger);      font-weight: 700; }
+    .val-blue    { color: var(--accent);      font-weight: 700; }
+    .val-starling { color: var(--starling-lt); font-weight: 700; }
+    .val-muted   { color: var(--muted);       font-style: italic; }
+    .row-hl td   { background: rgba(251,146,60,0.05); }
+
+    /* ── Perf Bars ── */
+    .perf-section { margin: 1.25rem 0; }
+    .perf-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.6rem; }
+    .perf-label { font-size: 0.82rem; color: var(--muted); width: 210px; flex-shrink: 0; }
+    .perf-bar-wrap { flex: 1; background: var(--surface-2); border-radius: 99px; height: 8px; overflow: hidden; }
+    .perf-bar { height: 100%; border-radius: 99px; }
+    .perf-val { font-size: 0.82rem; font-weight: 700; color: var(--text); width: 55px; text-align: right; flex-shrink: 0; }
+
+    /* ── Versus Box ── */
+    .versus-box { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+    @media (max-width: 540px) { .versus-box { grid-template-columns: 1fr; } }
+    .versus-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+    .versus-panel h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem; }
+    .versus-panel.pro h4 { color: var(--accent-3); }
+    .versus-panel.con h4 { color: var(--danger); }
+    .versus-panel ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+    .versus-panel li { font-size: 0.88rem; color: var(--text); display: flex; align-items: flex-start; gap: 0.5rem; }
+    .versus-panel.pro li::before { content: '✓'; color: var(--accent-3); flex-shrink: 0; }
+    .versus-panel.con li::before { content: '✗'; color: var(--danger); flex-shrink: 0; }
+
+    /* ── Code Blocks ── */
+    .code-block { background: #0d0f17; border: 1px solid var(--border); border-radius: var(--radius); margin: 1.25rem 0; overflow: hidden; }
+    .code-header { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+    .code-header .lang { font-weight: 600; color: var(--starling-lt); }
+    pre { padding: 1.25rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.6; color: #c9d1e0; }
+    .c-comment { color: #546e7a; }
+    .c-str     { color: #a3be8c; }
+    .c-kw      { color: #a78bfa; }
+    .c-num     { color: #f59e0b; }
+    .c-fn      { color: #4da3e8; }
+    .c-var     { color: var(--starling-lt); }
+
+    /* ── Decision Table ── */
+    .decision-table { overflow-x: auto; margin: 1.5rem 0; }
+    .decision-table table { font-size: 0.86rem; }
+
+    /* ── Page Nav ── */
+    .page-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .page-nav a { display: flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1.25rem; font-size: 0.88rem; font-weight: 600; color: var(--text); text-decoration: none; transition: border-color var(--transition), color var(--transition); flex: 1; min-width: 160px; }
+    .page-nav a:hover { border-color: var(--starling-lt); color: var(--starling-lt); }
+    .page-nav a.next { justify-content: flex-end; text-align: right; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 1.75rem 1.25rem 1.5rem; }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Starling 7B: RLAIF-Tuned Mistral for High-Quality Conversation",
+    "description": "Starling 7B uses reinforcement learning from AI feedback (RLAIF) to reach 8.09 on MT-Bench — the highest score for any 7B model at release. Learn how RLAIF differs from RLHF and when Starling is the right choice.",
+    "author": { "@type": "Organization", "name": "PrivateAI.guide" },
+    "datePublished": "2025-01-15",
+    "dateModified": "2025-07-14"
+  }
+  </script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+
+<body>
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<div class="page-wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <a href="/models/chatgpt-alternatives/">ChatGPT Alternatives</a>
+    <span>›</span>
+    <span>Starling 7B</span>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <header class="hero">
+    <div class="hero-badge">🐦 UC Berkeley · November 2023</div>
+    <h1>Starling 7B: <span>AI Feedback Replaces<br>Human Labellers</span></h1>
+    <p class="hero-sub">
+      Training a good chat model normally requires thousands of human 
+      preference labels — expensive, slow, and hard to scale. 
+      UC Berkeley's Starling 7B replaced human annotators with 
+      <strong>GPT-4-generated preference rankings</strong> across 183K 
+      chat prompts. The result: an 8.09 MT-Bench score from a 7B model 
+      — higher than Llama 2 Chat 70B at release. Fully open-source. 
+      Runs on 6GB RAM.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">🏫 <strong>Creator:</strong> UC Berkeley</div>
+      <div class="hero-meta-item">🧱 <strong>Base:</strong> OpenChat 3.5 (Mistral 7B)</div>
+      <div class="hero-meta-item">📅 <strong>Released:</strong> November 2023</div>
+      <div class="hero-meta-item">⚖️ <strong>License:</strong> Apache 2.0 (weights + data)</div>
+      <div class="hero-meta-item">🪟 <strong>Context:</strong> 8K tokens</div>
+      <div class="hero-meta-item">💾 <strong>Min RAM (INT4):</strong> 5–6GB</div>
+    </div>
+  </header>
+
+  <div class="callout callout-success">
+    <div class="callout-icon">✅</div>
+    <div class="callout-body">
+      <strong>Apache 2.0 — fully commercial</strong>
+      <p>
+        Both the Starling model weights and the Nectar preference 
+        dataset used to train it are released under Apache 2.0. 
+        You can use Starling in production applications, customer-facing 
+        services, and revenue-generating products without restriction. 
+        The reward model (PairRM) is also open-sourced separately.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── Stats ── -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-val">8.09</div>
+      <div class="stat-lbl">MT-Bench Score</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">183K</div>
+      <div class="stat-lbl">Preference Pairs (Nectar)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">7 vs 70</div>
+      <div class="stat-lbl">Beats Llama 2 70B Chat</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">Apache 2.0</div>
+      <div class="stat-lbl">License</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">8K</div>
+      <div class="stat-lbl">Context Window</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">GPT-4</div>
+      <div class="stat-lbl">Preference Annotator</div>
+    </div>
+  </div>
+
+  <!-- ── What Makes Starling Different ── -->
+  <h2>What Makes Starling Different: RLAIF</h2>
+
+  <p>
+    Most instruction-tuned models — including ChatGPT — use 
+    <strong>Reinforcement Learning from Human Feedback (RLHF)</strong>. 
+    Human annotators compare pairs of model responses and indicate 
+    which is better. This preference signal trains a reward model, 
+    which then guides further fine-tuning. The process works well 
+    but has a hard constraint: it scales with human labour.
+  </p>
+
+  <p>
+    Starling uses <strong>Reinforcement Learning from AI Feedback 
+    (RLAIF)</strong>: GPT-4 acts as the preference annotator instead 
+    of humans. The Berkeley team created the <strong>Nectar dataset</strong> 
+    — 183,000 chat prompts, each with seven different model responses 
+    ranked by GPT-4. This is roughly the same scale as the data 
+    used to train Llama 2 Chat 70B's RLHF stage, produced in days 
+    rather than months.
+  </p>
+
+  <div class="compare-split">
+    <div class="split-panel rlhf">
+      <h4>🧑‍💼 RLHF — Traditional Approach</h4>
+      <div class="split-row">
+        <span class="split-row-icon">👥</span>
+        <div>
+          <div>Human annotators compare response pairs</div>
+          <div class="split-row-label">Typically 10–50 annotators per project</div>
+        </div>
+      </div>
+      <div class="split-row">
+        <span class="split-row-icon">💰</span>
+        <div>
+          <div>High cost per preference label</div>
+          <div class="split-row-label">$0.10–$2.00 per comparison, depending on complexity</div>
+        </div>
+      </div>
+      <div class="split-row">
+        <span class="split-row-icon">🐢</span>
+        <div>
+          <div>Slow to scale</div>
+          <div class="split-row-label">Months to collect 100K+ labels at quality</div>
+        </div>
+      </div>
+      <div class="split-row">
+        <span class="split-row-icon">✅</span>
+        <div>
+          <div>Human values and common sense</div>
+          <div class="split-row-label">Humans catch subtleties AI annotators miss</div>
+        </div>
+      </div>
+      <div class="split-row">
+        <span class="split-row-icon">📊</span>
+        <div>
+          <div>Inconsistent inter-annotator agreement</div>
+          <div class="split-row-label">Typically 60–75% agreement on hard cases</div>
+        </div>
+      </div>
+    </div>
+    <div class="split-panel rlaif">
+      <h4>🤖 RLAIF — Starling's Approach</h4>
+      <div class="split-row">
+        <span class="split-row-icon">🤖</span>
+        <div>
+          <div>GPT-4 ranks seven responses per prompt</div>
+          <div class="split-row-label">Consistent annotator; no inter-rater disagreement</div>
+        </div>
+      </div>
+      <div class="split-row">
+        <span class="split-row-icon">💸</span>
+        <div>
+          <div>Low cost per preference label</div>
+          <div class="split-row-label">GPT-4 API at scale: cents per ranking</div>
+        </div>
+      </div>
+      <div class="split-row">
+        <span class="split-row-icon">⚡</span>
+        <div>
+          <div>Days to collect 183K labels</div>
+          <div class="split-row-label">Parallelisable API calls; no scheduling delay</div>
+        </div>
+      </div>
+      <div class="split-row">
+        <span class="split-row-icon">⚠️</span>
+        <div>
+          <div>GPT-4 biases propagate to student</div>
+          <div class="split-row-label">Verbose style preference, positional bias in lists</div>
+        </div>
+      </div>
+      <div class="split-row">
+        <span class="split-row-icon">📈</span>
+        <div>
+          <div>More consistent preference signal</div>
+          <div class="split-row-label">Same model produces same ranking every time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── The Nectar Dataset ── -->
+  <h2>The Nectar Dataset</h2>
+
+  <p>
+    Starling's RLAIF training depends entirely on Nectar — a 
+    preference dataset that Berkeley also open-sourced under Apache 2.0. 
+    Understanding Nectar explains both Starling's strengths and 
+    its characteristic quirks.
+  </p>
+
+  <h3>How Nectar was built</h3>
+
+  <div class="pipeline">
+    <h3>🍯 Nectar Dataset Construction Pipeline</h3>
+    <div class="pipeline-steps">
+
+      <div class="pipeline-step">
+        <div class="pipeline-connector">
+          <div class="pipeline-num">1</div>
+          <div class="pipeline-line"></div>
+        </div>
+        <div class="pipeline-content">
+          <span class="tag">Data sourcing</span>
+          <h4>Aggregate diverse chat prompts</h4>
+          <p>
+            Collected 183,000 chat prompts from multiple public datasets: 
+            ShareGPT, Anthropic HH, OpenAssistant, FLAN, and others. 
+            Diversity was intentional — topic range, prompt length, 
+            difficulty level, and task type were all sampled broadly 
+            to prevent the reward model from overfitting to a narrow domain.
+          </p>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="pipeline-connector">
+          <div class="pipeline-num">2</div>
+          <div class="pipeline-line"></div>
+        </div>
+        <div class="pipeline-content">
+          <span class="tag">Response generation</span>
+          <h4>Generate 7 responses per prompt from different models</h4>
+          <p>
+            Each prompt was sent to seven different language models to 
+            generate candidate responses: GPT-4, GPT-3.5-turbo, 
+            Claude, Llama 2 variants, Mistral, and others. This 
+            created response diversity across quality levels — essential 
+            for the reward model to learn a meaningful quality gradient 
+            rather than just "good vs bad."
+          </p>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="pipeline-connector">
+          <div class="pipeline-num">3</div>
+          <div class="pipeline-line"></div>
+        </div>
+        <div class="pipeline-content">
+          <span class="tag">AI annotation</span>
+          <h4>GPT-4 ranks all 7 responses per prompt</h4>
+          <p>
+            GPT-4 was prompted to rank the seven candidate responses 
+            from best to worst for each prompt. Rather than pairwise 
+            comparisons (which require O(n²) API calls), ranking all 
+            seven at once is more efficient and gives finer-grained 
+            signal. The ranking is converted into preference pairs 
+            for reward model training.
+          </p>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="pipeline-connector">
+          <div class="pipeline-num">4</div>
+          <div class="pipeline-line"></div>
+        </div>
+        <div class="pipeline-content">
+          <span class="tag">Reward model training</span>
+          <h4>Train PairRM on the preference rankings</h4>
+          <p>
+            The GPT-4 rankings are used to train PairRM — Berkeley's 
+            open-source reward model, also released under Apache 2.0. 
+            PairRM learns to score responses according to the 
+            GPT-4-annotated quality signal. PairRM is available 
+            separately and can be reused for other RLAIF projects.
+          </p>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="pipeline-connector">
+          <div class="pipeline-num">5</div>
+          <div class="pipeline-line"></div>
+        </div>
+        <div class="pipeline-content">
+          <span class="tag">Policy fine-tuning</span>
+          <h4>Fine-tune OpenChat 3.5 using PairRM reward signal</h4>
+          <p>
+            OpenChat 3.5 (itself a Mistral 7B fine-tune) is further 
+            trained using the PairRM reward model to guide PPO/DPO 
+            optimisation. Starling inherits OpenChat 3.5's C-RLFT 
+            instruction-following capability and adds preference 
+            alignment on top — a two-stage approach that compounds 
+            both improvements.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="callout callout-starling">
+    <div class="callout-icon">🍯</div>
+    <div class="callout-body">
+      <strong>The Nectar dataset is independently valuable</strong>
+      <p>
+        Because Berkeley released Nectar separately under Apache 2.0, 
+        it's become a reference dataset for RLAIF research. If you want 
+        to experiment with reward model training or preference alignment 
+        on your own base model, Nectar provides a freely usable 
+        preference signal without any data collection overhead. 
+        The PairRM reward model is also usable as a quality evaluator 
+        for other models' outputs.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── Benchmark Results ── -->
+  <h2>Benchmark Results</h2>
+
+  <p>
+    Starling's primary benchmark is MT-Bench — a set of 80 multi-turn 
+    conversation questions judged by GPT-4. This is the most relevant 
+    benchmark for conversational quality, which is exactly what 
+    RLAIF optimises for.
+  </p>
+
+  <div class="bench-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Params</th>
+          <th>MT-Bench</th>
+          <th>AlpacaEval</th>
+          <th>MMLU</th>
+          <th>License</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>GPT-4</td>
+          <td class="val-muted">Unknown</td>
+          <td class="val-green">9.1</td>
+          <td class="val-green">95.3%</td>
+          <td class="val-green">86.4%</td>
+          <td class="val-muted">Proprietary</td>
+        </tr>
+        <tr>
+          <td>GPT-3.5 Turbo</td>
+          <td class="val-muted">Unknown</td>
+          <td class="val-yellow">7.94</td>
+          <td class="val-yellow">89.4%</td>
+          <td class="val-yellow">70.0%</td>
+          <td class="val-muted">Proprietary</td>
+        </tr>
+        <tr class="row-hl">
+          <td><strong>Starling 7B Alpha</strong></td>
+          <td>7B</td>
+          <td class="val-starling">8.09</td>
+          <td class="val-starling">91.0%</td>
+          <td class="val-yellow">63.9%</td>
+          <td class="val-green">Apache 2.0</td>
+        </tr>
+        <tr>
+          <td><a href="/models/chatgpt-alternatives/openchat/">OpenChat 3.5</a></td>
+          <td>7B</td>
+          <td class="val-yellow">7.81</td>
+          <td class="val-yellow">88.5%</td>
+          <td class="val-yellow">64.3%</td>
+          <td class="val-green">Apache 2.0</td>
+        </tr>
+        <tr>
+          <td>Llama 2 Chat 70B</td>
+          <td>70B</td>
+          <td class="val-yellow">6.27</td>
+          <td class="val-yellow">92.7%</td>
+          <td class="val-yellow">63.0%</td>
+          <td class="val-muted">Llama 2</td>
+        </tr>
+        <tr>
+          <td>Llama 2 Chat 13B</td>
+          <td>13B</td>
+          <td class="val-yellow">6.27</td>
+          <td class="val-yellow">81.1%</td>
+          <td class="val-yellow">53.9%</td>
+          <td class="val-muted">Llama 2</td>
+        </tr>
+        <tr>
+          <td>Mistral 7B Instruct</td>
+          <td>7B</td>
+          <td class="val-yellow">6.84</td>
+          <td class="val-yellow">69.2%</td>
+          <td class="val-yellow">60.1%</td>
+          <td class="val-green">Apache 2.0</td>
+        </tr>
+        <tr>
+          <td>Zephyr 7B Beta</td>
+          <td>7B</td>
+          <td class="val-yellow">7.34</td>
+          <td class="val-yellow">90.6%</td>
+          <td class="val-yellow">61.4%</td>
+          <td class="val-green">MIT</td>
+        </tr>
+        <tr>
+          <td><a href="/models/chatgpt-alternatives/nous-hermes/">Nous Hermes 2 13B</a></td>
+          <td>13B</td>
+          <td class="val-yellow">7.0</td>
+          <td class="val-muted">N/A</td>
+          <td class="val-yellow">59.1%</td>
+          <td class="val-green">Apache 2.0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body">
+      <strong>MT-Bench is judged by GPT-4 — and Starling was trained on GPT-4 preferences</strong>
+      <p>
+        Starling's 8.09 MT-Bench score is legitimately impressive for 
+        a 7B model, but there's an important methodological note: 
+        MT-Bench is evaluated by GPT-4, and Starling was trained to 
+        produce responses that GPT-4 prefers. The model has, in effect, 
+        been optimised for the evaluation metric. This doesn't invalidate 
+        the result — GPT-4 preference does correlate with human preference 
+        in most domains — but it means the score should be read as 
+        "highly optimised for GPT-4-style quality" rather than 
+        "objectively best 7B model for all use cases."
+      </p>
+    </div>
+  </div>
+
+  <h3>Capability Profile</h3>
+  <div class="perf-section">
+    <div class="perf-row">
+      <div class="perf-label">Multi-turn conversation</div>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:92%; background:var(--accent-3);"></div></div>
+      <div class="perf-val">Excellent</div>
+    </div>
+    <div class="perf-row">
+      <div class="perf-label">Instruction following</div>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:88%; background:var(--accent-3);"></div></div>
+      <div class="perf-val">Excellent</div>
+    </div>
+    <div class="perf-row">
+      <div class="perf-label">Explanation quality</div>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:85%; background:var(--accent-3);"></div></div>
+      <div class="perf-val">Very good</div>
+    </div>
+    <div class="perf-row">
+      <div class="perf-label">Writing assistance</div>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:80%; background:var(--starling);"></div></div>
+      <div class="perf-val">Very good</div>
+    </div>
+    <div class="perf-row">
+      <div class="perf-label">Factual recall</div>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:70%; background:var(--warn);"></div></div>
+      <div class="perf-val">Good</div>
+    </div>
+    <div class="perf-row">
+      <div class="perf-label">Structured reasoning / math</div>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:60%; background:var(--warn);"></div></div>
+      <div class="perf-val">Average</div>
+    </div>
+    <div class="perf-row">
+      <div class="perf-label">Code generation</div>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:58%; background:var(--warn);"></div></div>
+      <div class="perf-val">Average</div>
+    </div>
+    <div class="perf-row">
+      <div class="perf-label">Long document (8K)</div>
+      <div class="perf-bar-wrap"><div class="perf-bar" style="width:55%; background:var(--warn);"></div></div>
+      <div class="perf-val">Moderate</div>
+    </div>
+  </div>
+
+  <!-- ── Deployment ── -->
+  <h2>Running Starling Locally</h2>
+
+  <h3>Ollama</h3>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="lang">bash — Ollama</span>
+    </div>
+    <pre><span class="c-comment"># Pull and run Starling 7B Alpha</span>
+ollama run starling-lm
+
+<span class="c-comment"># Starling 7B is the only size available</span>
+<span class="c-comment"># ~4.1GB download (Q4_K_M quantisation)</span></pre>
+  </div>
+
+  <div class="callout callout-info">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>Hardware requirements</strong>
+      <p>
+        Starling 7B requires <strong>5–6GB RAM</strong> with INT4/Q4 
+        quantisation — one of the most efficient footprints in this 
+        guide. It runs comfortably on any system with 8GB unified 
+        memory, including entry-level M1/M2 MacBooks and mid-range 
+        Windows laptops. See 
+        <a href="/models/deploy/">deployment quickstart</a> for 
+        Ollama setup on your platform.
+      </p>
+    </div>
+  </div>
+
+  <h3>Prompt Format</h3>
+  <p>
+    Starling inherits OpenChat 3.5's GPT4-corrected (ChatML-like) 
+    prompt format. Most inference frameworks detect and apply this 
+    automatically when running the GGUF versions.
+  </p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="lang">text — Starling prompt format</span>
+    </div>
+    <pre>GPT4 Correct User: {user_message}&lt;|end_of_turn|&gt;GPT4 Correct Assistant:</pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="lang">text — Multi-turn format</span>
+    </div>
+    <pre>GPT4 Correct User: {first_user_message}&lt;|end_of_turn|&gt;GPT4 Correct Assistant: {first_assistant_response}&lt;|end_of_turn|&gt;GPT4 Correct User: {second_user_message}&lt;|end_of_turn|&gt;GPT4 Correct Assistant:</pre>
+  </div>
+
+  <div class="callout callout-warn">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body">
+      <strong>Prompt format matters for Starling</strong>
+      <p>
+        Starling is sensitive to prompt formatting in a way that 
+        general-purpose models like Llama 3 Instruct are not. 
+        Using an incorrect template (e.g., ChatML <code>&lt;|im_start|&gt;</code> 
+        style instead of the GPT4-corrected format) noticeably 
+        degrades response quality. If you're using llama.cpp or 
+        a local inference server, verify the template is set correctly. 
+        Ollama handles this automatically.
+      </p>
+    </div>
+  </div>
+
+  <h3>Python API Example</h3>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="lang">python — ollama library</span>
+    </div>
+    <pre><span class="c-kw">import</span> ollama
+
+response = ollama.<span class="c-fn">chat</span>(
+    model=<span class="c-str">'starling-lm'</span>,
+    messages=[
+        {
+            <span class="c-str">'role'</span>: <span class="c-str">'user'</span>,
+            <span class="c-str">'content'</span>: <span class="c-str">'Explain the difference between supervised and unsupervised learning, using a concrete analogy for each.'</span>
+        }
+    ]
+)
+
+<span class="c-fn">print</span>(response[<span class="c-str">'message'</span>][<span class="c-str">'content'</span>])
+
+<span class="c-comment"># Starling excels at explanatory tasks like this —</span>
+<span class="c-comment"># clear structure, natural analogies, appropriate depth.</span></pre>
+  </div>
+
+  <!-- ── Pros / Cons ── -->
+  <h2>Honest Assessment</h2>
+
+  <div class="versus-box">
+    <div class="versus-panel pro">
+      <h4>✓ Real Strengths</h4>
+      <ul>
+        <li>Highest MT-Bench score for any 7B model at its release date</li>
+        <li>Apache 2.0 — fully commercial, weights and data</li>
+        <li>Nectar and PairRM released openly — whole pipeline is reproducible</li>
+        <li>Strong multi-turn conversation quality</li>
+        <li>5–6GB RAM — runs on budget hardware</li>
+        <li>8K context window — double Orca 2's limit</li>
+        <li>Naturally explanatory style; good for tutoring/documentation use cases</li>
+        <li>Well-supported in Ollama</li>
+      </ul>
+    </div>
+    <div class="versus-panel con">
+      <h4>✗ Real Limitations</h4>
+      <ul>
+        <li>GPT-4 scoring bias: optimised for GPT-4 evaluator preferences</li>
+        <li>Prone to verbose responses — GPT-4 tends to prefer longer answers</li>
+        <li>Average reasoning and math — not purpose-built for structured tasks</li>
+        <li>Average code generation; use a code-specific model for dev tasks</li>
+        <li>Only available in 7B — no larger variant</li>
+        <li>No updates since November 2023; newer 7B models have surpassed it overall</li>
+        <li>Slight sensitivity to prompt format degradation</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── Decision Table ── -->
+  <h2>Who Should Use Starling</h2>
+
+  <div class="decision-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Use case</th>
+          <th>Recommendation</th>
+          <th>Reason</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Best conversational 7B, Apache 2.0</td>
+          <td class="val-starling">Starling ✓</td>
+          <td>Highest MT-Bench at this size class with full commercial rights</td>
+        </tr>
+        <tr>
+          <td>Explanations, tutoring, documentation</td>
+          <td class="val-starling">Starling ✓</td>
+          <td>RLAIF training produces naturally structured, explanatory outputs</td>
+        </tr>
+        <tr>
+          <td>RLAIF research / preference alignment</td>
+          <td class="val-starling">Starling + Nectar ✓</td>
+          <td>Full pipeline open-sourced; best reference implementation of RLAIF</td>
+        </tr>
+        <tr>
+          <td>Structured reasoning and math</td>
+          <td><a href="/models/chatgpt-alternatives/orca-2/">Orca 2 13B</a></td>
+          <td>Purpose-built for reasoning; significantly better on structured tasks</td>
+        </tr>
+        <tr>
+          <td>Code generation</td>
+          <td><a href="/models/chatgpt-alternatives/wizardlm/">WizardLM 2</a></td>
+          <td>Code-specialised training; better HumanEval scores</td>
+        </tr>
+        <tr>
+          <td>Long document work (&gt;8K tokens)</td>
+          <td>Llama 3.1 8B Instruct</td>
+          <td>128K context window vs 8K</td>
+        </tr>
+        <tr>
+          <td>Current best open 7B overall</td>
+          <td><a href="/models/chatgpt-alternatives/zephyr/">Zephyr 7B</a> or Mistral 7B v0.3</td>
+          <td>More recent training; broader capability profile</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── Page Nav ── -->
+  <nav class="page-nav" aria-label="Page navigation">
+    <a href="/models/chatgpt-alternatives/orca-2/">← Orca 2</a>
+    <a href="/models/chatgpt-alternatives/vicuna/" class="next">Vicuna →</a>
+  </nav>
+
+</div>
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Magistral – Mistral's Reasoning Model | NoCloudGPT</title>
+  <meta name="description" content="Magistral is Mistral AI's reasoning-focused model with extended thinking capabilities. Deploy Magistral Small or Medium privately for complex analytical tasks." />
+  <link rel="canonical" href="https://nocloudgpt.com/models/magistral/" />
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; color: #1a1a1a; line-height: 1.7; }
+    h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.35rem; margin-top: 2.2rem; border-bottom: 2px solid #e2e2e2; padding-bottom: 0.3rem; }
+    h3 { font-size: 1.1rem; margin-top: 1.4rem; color: #333; }
+    .tag { display: inline-block; background: #f0f4ff; color: #2244aa; border-radius: 4px; padding: 2px 8px; font-size: 0.82rem; margin-right: 5px; }
+    .cta-box { background: #f8f9ff; border-left: 4px solid #3355dd; padding: 1rem 1.4rem; margin: 2rem 0; border-radius: 4px; }
+    .cta-box a { color: #2244aa; font-weight: 600; }
+    .notice { background: #fff8e1; border-left: 4px solid #f5a623; padding: 0.8rem 1.2rem; border-radius: 4px; margin: 1.5rem 0; font-size: 0.95rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #ddd; padding: 0.6rem 0.9rem; text-align: left; }
+    th { background: #f3f3f3; }
+    a { color: #2244aa; }
+    nav { margin-bottom: 1.5rem; font-size: 0.9rem; }
+  </style>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body>
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<nav><a href="/models/">← Model Menu</a> &nbsp;/&nbsp; Magistral</nav>
+
+<h1>Magistral: Mistral's Extended Reasoning Model</h1>
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/magistral -->
+  <a href="https://ollama.com/library/magistral" target="_blank" rel="noopener noreferrer" style="display:inline-block;">
+    <img src="/models/magistral/hero.webp" alt="magistral model family hero" width="320" style="max-width:320px;border-radius:12px;display:block;margin:16px 0;" />
+  </a>
+  <p style="font-size:0.75rem;color:#888;margin-bottom:16px;">Source: <a href="https://ollama.com/library/magistral" target="_blank" rel="noopener noreferrer">Ollama</a></p>
+<p>
+  <span class="tag">Reasoning</span>
+  <span class="tag">Chain-of-Thought</span>
+  <span class="tag">Math</span>
+  <span class="tag">Mistral AI</span>
+  <span class="tag">Open Weights</span>
+</p>
+
+<div class="notice">
+  <strong>Availability note:</strong> Magistral was announced by Mistral AI in mid-2025. Magistral Small (24B) has open weights available; Magistral Medium is currently API-only. This page covers the self-hostable Small variant and notes the Medium where relevant.
+</div>
+
+<p>
+  Magistral is Mistral AI's entry into the <strong>extended reasoning model</strong> category — the class of models that includes DeepSeek R1 and o1-style systems. Rather than answering immediately, Magistral generates an internal chain-of-thought ("thinking") before producing a final response. This produces significantly better performance on math, science, logic puzzles, coding problems, and any task that benefits from multi-step deliberation. Magistral Small (24B) is the open-weight variant and is one of the most capable reasoning models available for self-hosted deployment.
+</p>
+
+<h2>What Magistral Is Good At</h2>
+<ul>
+  <li><strong>Mathematical reasoning</strong> — excels at competition-level math problems where step-by-step thinking matters</li>
+  <li><strong>Logic and analytical tasks</strong> — structured problem decomposition produces noticeably better answers than standard instruct models</li>
+  <li><strong>Complex coding tasks</strong> — algorithm design, debugging multi-step problems, explaining code structure</li>
+  <li><strong>Scientific and research Q&A</strong> — better at handling nuance and uncertainty than faster instruct models</li>
+  <li><strong>Long-horizon planning tasks</strong> — produces more coherent plans for multi-step workflows</li>
+  <li><strong>Calibrated uncertainty</strong> — the thinking process helps the model recognize when it doesn't know something</li>
+</ul>
+
+<h2>Who Should Care</h2>
+
+<h3>Business and Professional Use</h3>
+<p>
+  Magistral is the right choice when <strong>answer quality on hard problems matters more than response speed</strong>. Financial analysts building quantitative models, legal researchers analyzing complex case law, engineers debugging architectural problems, and data scientists working through statistical edge cases all benefit from the extra deliberation. It's slower than a standard instruct model — but for high-stakes analytical work, that tradeoff is often worth it.
+</p>
+
+<h3>Personal and Homelab Use</h3>
+<p>
+  Magistral Small (24B) needs a high-VRAM GPU — an RTX 3090 or 4090 (24GB) running at 4-bit quantization, or an A10G. It's at the upper end of homelab feasibility. If you have that hardware and want the best reasoning capability available without a cloud subscription, Magistral Small delivers.
+</p>
+
+<h2>Model Variants</h2>
+<table>
+  <thead>
+    <tr><th>Model</th><th>Parameters</th><th>VRAM (4-bit)</th><th>Availability</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Magistral Small</td><td>24B</td><td>~16GB</td><td>Open weights (Apache 2.0)</td></tr>
+    <tr><td>Magistral Medium</td><td>~123B est.</td><td>N/A (API only)</td><td>Mistral API only</td></tr>
+  </tbody>
+</table>
+
+<h2>NoCloudGPT Deployment Guidance</h2>
+
+<h3>Cloud Server</h3>
+<p>
+  Magistral Small needs at least a <code>g5.2xlarge</code> (24GB A10G) for comfortable float16 operation, or a <code>g4dn.2xlarge</code> (16GB) with 4-bit quantization. Reasoning models generate more tokens per query (the thinking trace), so expect higher per-query latency and token costs than standard instruct models:
+</p>
+<pre style="background:#f4f4f4;padding:1rem;border-radius:4px;overflow-x:auto;"><code>ollama run magistral:24b-small-2506-q4_K_M</code></pre>
+
+<h3>On-Premise Server</h3>
+<p>
+  An A100 40GB handles Magistral Small in float16 comfortably. For multi-user production use, vLLM supports it:
+</p>
+<pre style="background:#f4f4f4;padding:1rem;border-radius:4px;overflow-x:auto;"><code>vllm serve mistralai/Magistral-Small-2506 \
+  --max-model-len 32768</code></pre>
+<p>
+  Note: reasoning models benefit from longer <code>max-model-len</code> settings to allow full thinking traces. Budget for 2–4× the context length of standard instruct deployments.
+</p>
+
+<div class="cta-box">
+  <strong>Need the strongest available private reasoning model?</strong><br />
+  Magistral Small is one of the most capable open-weight thinking models available.
+  <a href="/models/quote.html">Build a deployment quote</a> or see the
+  <a href="/models/deploy/">90-day pilot guide</a> for setup details.
+</div>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>How does Magistral compare to DeepSeek R1?</h3>
+<p>Both are reasoning models with chain-of-thought generation. DeepSeek R1 (671B MoE) is larger and generally stronger on math benchmarks. Magistral Small is more practically deployable on single-GPU hardware. For private deployment without a large server, Magistral Small is the easier starting point.</p>
+
+<h3>Does the thinking trace get sent to the user?</h3>
+<p>Depending on your serving setup, you can expose or suppress the thinking trace. For user-facing applications, you typically show only the final answer. The trace is available for debugging and transparency purposes.</p>
+
+<h3>Is Magistral good for RAG?</h3>
+<p>Yes — the reasoning capability helps it synthesize information across multiple retrieved documents more coherently than a standard instruct model. Expect slower responses but better analytical depth.</p>
+
+<h2>Related Pages</h2>
+<ul>
+  <li><a href="/models/mistral/">Mistral 7B</a></li>
+  <li><a href="/models/mixtral/">Mixtral</a></li>
+  <li><a href="/models/deepseek/">DeepSeek (including R1 reasoning model)</a></li>
+  <li><a href="/models/compare/">Compare open models</a></li>
+</ul>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

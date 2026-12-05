@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment Fit Planner | NoCloudGPT</title>
+<meta name="description" content="Plan a private NoCloudGPT deployment by use case, hardware target, and model family — then continue to colors.chat to buy or configure your deployment.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nocloudgpt.com/models/quote.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Deployment Fit Planner | NoCloudGPT">
+<meta property="og:description" content="Educational planner for private AI deployment fit across NoCloudGPT paths, with a direct path to the NoCloudGPT shop.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nocloudgpt.com/models/quote.html">
+<meta property="og:site_name" content="NoCloudGPT">
+<meta name="twitter:card" content="summary">
+<script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<div class="mx-auto max-w-5xl px-6 py-16">
+  <a href="/models/" class="text-sm font-semibold text-cyan-300 hover:text-cyan-200">← Back to model catalog</a>
+  <p class="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">Deployment fit planner</p>
+  <h1 class="mt-4 text-5xl font-black">Plan your private AI deployment fit.</h1>
+  <p class="mt-6 text-lg text-slate-300">Use this page to think through use case, infrastructure, and model family before you buy. NoCloudGPT helps you evaluate technical fit; when you are ready, continue to <a href="https://colors.chat" class="text-cyan-300 hover:text-cyan-200" target="_blank" rel="noopener">colors.chat</a> to buy or configure your deployment.</p>
+
+  <form class="mt-12 grid gap-6 rounded-3xl border border-slate-800 bg-slate-900 p-10">
+    <div>
+      <label class="block text-sm font-bold uppercase tracking-widest text-cyan-300" for="use-case">Primary use case</label>
+      <select id="use-case" class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white">
+        <option>General chatbot / office assistant</option>
+        <option>Private document search / RAG</option>
+        <option>Code generation and repository work</option>
+        <option>Reasoning and research</option>
+        <option>Vision, screenshots, and document images</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-bold uppercase tracking-widest text-cyan-300" for="deployment-target">Where should the AI run?</label>
+      <select id="deployment-target" class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white">
+        <option>On-premise / air-gapped Linux server (NoCloudGPT)</option>
+        <option>Customer-owned cloud instance (e.g. Lightsail)</option>
+        <option>Private cloud / GPU cluster</option>
+        <option>Not sure yet — need architecture guidance</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-bold uppercase tracking-widest text-cyan-300" for="model-family">Preferred model family</label>
+      <select id="model-family" class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white">
+        <option>DeepSeek</option>
+        <option>Llama</option>
+        <option>Qwen</option>
+        <option>Mistral</option>
+        <option>Gemma</option>
+        <option>Phi</option>
+        <option>Still comparing — browse the catalog</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-bold uppercase tracking-widest text-cyan-300" for="priority">What matters most?</label>
+      <select id="priority" class="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white">
+        <option>Keeping data on systems we control</option>
+        <option>Running without outbound internet when possible</option>
+        <option>Lower hardware cost / CPU-friendly models</option>
+        <option>Higher answer quality from larger models</option>
+        <option>Faster time to a working pilot</option>
+      </select>
+    </div>
+
+    <div class="rounded-2xl border border-cyan-500/30 bg-cyan-950/40 p-6">
+      <h2 class="text-xl font-black">Next step: NoCloudGPT Shop</h2>
+      <p class="mt-3 text-cyan-50">You do not need to buy a model itself. Choose the NoCloudGPT deployment or support package that fits your situation, and use the model catalog to decide what you want to run.</p>
+      <ul class="mt-4 space-y-2 text-sm text-cyan-100/90">
+        <li><strong>Small/private deployment</strong> — start with a simple package and a model that fits your hardware.</li>
+        <li><strong>Business deployment</strong> — choose a supported private AI setup for multiple users or workloads.</li>
+        <li><strong>Not sure</strong> — use the shop as the commercial starting point and ask for deployment guidance.</li>
+      </ul>
+      <p class="mt-4 text-sm text-cyan-100/80">Model weights remain separate from NoCloudGPT products; the shop sells NoCloudGPT deployment, licensing, and support.</p>
+    </div>
+
+    <div class="flex flex-wrap gap-4">
+      <a href="https://colors.chat" class="rounded-2xl bg-cyan-300 px-6 py-4 text-lg font-black text-slate-950 hover:bg-cyan-200" target="_blank" rel="noopener">Order COLORS.chat</a>
+      <a href="/models/deploy/" class="rounded-2xl border border-slate-700 px-6 py-4 text-lg font-bold text-white hover:border-cyan-400">Read deployment guides</a>
+      <a href="/contact.html" class="rounded-2xl border border-slate-700 px-6 py-4 text-lg font-bold text-white hover:border-cyan-400">Ask a technical question</a>
+    </div>
+  </form>
+</div>
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

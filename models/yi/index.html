@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Yi Models — Private Chinese-English Bilingual AI for Global Business | NoCloudGPT</title>
+  <meta name="description" content="Deploy 01.AI's Yi models privately with NoCloudGPT. Native Chinese-English bilingual capability with strong reasoning — no data routed through mainland servers, running entirely on your infrastructure.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/yi/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<header class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-12">
+      <a href="../index.html" class="text-sm font-semibold text-cyan-300">← Back to model menu</a>
+      <p class="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">Yi Family</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">Yi — Native Chinese-English Bilingual AI, Running on Infrastructure You Control</h1>
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/yi -->
+      <a href="https://ollama.com/library/yi" target="_blank" rel="noopener noreferrer" class="inline-block">
+        <img
+          src="/models/yi/hero.webp"
+          alt="yi model family hero"
+          width="1200"
+          height="600"
+          class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+        />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/yi" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+  <p class="mt-6 max-w-3xl text-lg text-slate-300">01.AI's Yi family delivers genuine bilingual Chinese-English capability trained at parity — not Chinese translated into English or vice versa. For organizations doing business across the Pacific, Yi running privately means your cross-cultural work stays off mainland-connected servers entirely.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="../quote.html" class="rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+        <a href="../deploy/lightsail-guide.html" class="rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:bg-slate-900">Start the 90-day Lightsail pilot</a>
+        <a href="../deploy/on-premise.html" class="rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:bg-slate-900">Request on-premise installation</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <section class="grid gap-8 lg:grid-cols-[1.55fr_0.95fr]">
+      <article class="rounded-3xl border border-slate-800 bg-slate-900 p-8 md:p-10">
+
+        <p class="text-slate-300">01.AI was founded by Kai-Fu Lee, one of the most experienced AI executives globally — former head of Google China, former Microsoft Research Asia president, and longtime investor in Chinese AI. The Yi models represent a serious technical effort to build a bilingual AI family where Chinese and English are genuinely co-equal, not one language poorly approximated from the perspective of another.</p>
+        <p class="mt-4 text-slate-300">Most English-primary models add Chinese capability as a secondary feature: trained predominantly in English, then fine-tuned on Chinese data. The output quality for Chinese-language tasks reflects this asymmetry. Yi inverts this: it is trained from the ground up with both languages receiving deep, co-primary investment. The result is AI assistance that handles both languages with the same structural fluency and cultural awareness, rather than one that feels native in English and approximate in Chinese.</p>
+        <p class="mt-4 text-slate-300">For organizations with genuine China-facing operations — manufacturing relationships, joint ventures, legal translation needs, investor relations across jurisdictions, or teams with Chinese-speaking staff — this difference in baseline capability matters in ways that are immediately visible in production.</p>
+        <p class="mt-4 text-slate-300">The privacy dimension adds urgency. Using a Chinese AI provider's cloud API for sensitive business communication between your organization and Chinese counterparties introduces data routing concerns that most legal, compliance, and government affairs teams prefer to avoid entirely. Yi deployed privately on NoCloudGPT infrastructure — in a region you choose — gives you the bilingual capability without any data touching mainland-connected infrastructure.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Where Yi Consistently Delivers</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">True bilingual output — not translation, but native generation</h3>
+            <p class="mt-3 text-slate-400">Yi generates Chinese-language content with the fluency of a native writer, not the structural artifacts of translation from English. For external communications, contract summaries, regulatory filings, and correspondence with Chinese counterparties, this distinction is material. The output does not read as machine-translated.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Cross-language document processing</h3>
+            <p class="mt-3 text-slate-400">Yi can receive a Chinese-language contract, regulatory document, or technical specification and produce an English-language summary that preserves the precise meaning of legally and technically specific language — without routing the document through a translation API and a separate AI service. Single-model processing for bilingual workflows reduces both integration complexity and data exposure surface.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Strong general reasoning and instruction following</h3>
+            <p class="mt-3 text-slate-400">Yi is not only a language model — it performs well on general reasoning, analytical tasks, and instruction-following in both languages. This means it handles the full range of business AI tasks, not just translation and language-specific content generation.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Long context window for document-intensive work</h3>
+            <p class="mt-3 text-slate-400">Yi models support extended context windows, which is particularly valuable for cross-language document work where full contracts, regulatory filings, or lengthy correspondence need to be processed in a single pass without chunking and re-assembly that can introduce errors or lose contextual meaning between sections.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Cultural and contextual accuracy in Chinese</h3>
+            <p class="mt-3 text-slate-400">Beyond language mechanics, Yi's training reflects the cultural context of Chinese business communication. Tone, formality levels, indirect communication patterns, and the specific conventions of Chinese business correspondence are handled with an accuracy that models trained primarily in English miss in ways that can be socially and commercially significant.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Available at practical deployment sizes</h3>
+            <p class="mt-3 text-slate-400">Yi is available at 6B, 9B, 34B, and larger sizes, with quantized versions running comfortably on Lightsail instances. The 6B and 9B models provide strong bilingual assistance on 4–8 GB instances, making this capability accessible without GPU infrastructure for most everyday use cases.</p>
+          </div>
+        </div>
+
+        <h2 class="mt-10 text-3xl font-black">Who This Model Family Is For</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="text-lg">👤</span><span class="text-xs font-bold uppercase tracking-widest text-slate-500">Personal use</span></div>
+            <p class="mt-2 text-sm text-slate-400">Yi is an excellent choice if your work or personal life regularly moves between English and Chinese. Whether you're drafting bilingual emails, translating documents, studying Mandarin, or chatting with family abroad, Yi handles the language switch naturally and efficiently. The 6B and 9B versions run comfortably on a single consumer GPU or modern laptop, making private bilingual assistance genuinely accessible. For purely English-language tasks, however, newer families like Llama 3.3 or Qwen 2.5 often feel slightly more polished.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="text-lg">🏢</span><span class="text-xs font-bold uppercase tracking-widest text-slate-500">Business / team use</span></div>
+            <p class="mt-2 text-sm text-slate-400">Teams operating across English- and Chinese-speaking markets — localization, bilingual customer support, cross-border documentation, or regional marketing — will find Yi particularly valuable. Running it privately through NoCloudGPT means sensitive business communications in either language never leave your infrastructure. If your operations are English-only, you will generally get better overall performance from Qwen 2.5 or Llama 3.3. Yi's real strength is balanced bilingual capability, not raw English-centric performance.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="text-lg">⚙️</span><span class="text-xs font-bold uppercase tracking-widest text-slate-500">Developer &amp; technical use</span></div>
+            <p class="mt-2 text-sm text-slate-400">Developers building bilingual applications, translation tools, or chat interfaces serving both English and Chinese users will find Yi a practical and efficient foundation. It offers solid reasoning at the 34B scale without the extreme hardware demands of frontier models. That said, it is not a specialized coding model. For code generation, agentic workflows, or complex technical tasks, DeepSeek V3 or Qwen 2.5-Coder will deliver stronger results.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="text-lg">🔬</span><span class="text-xs font-bold uppercase tracking-widest text-slate-500">Data science &amp; research</span></div>
+            <p class="mt-2 text-sm text-slate-400">Researchers studying multilingual behavior, Chinese NLP, or cross-lingual transfer will find Yi a valuable subject because its training corpus is heavily Chinese-weighted. The 34B variant punches above its weight on reasoning benchmarks for its generation. For English-centric or coding-heavy research, newer models have largely surpassed it. Yi remains genuinely useful for bilingual evaluation work and comparative multilingual studies.</p>
+          </div>
+        </div>
+
+        <h2 class="mt-10 text-3xl font-black">Who Should Be Running Yi</h2>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Companies with China-facing manufacturing, sourcing, or supply chain relationships</h3>
+        <p class="mt-3 text-slate-300">Procurement teams, supply chain managers, and sourcing organizations that regularly communicate with Chinese manufacturers, suppliers, or logistics partners spend significant time and money on translation services and bilingual staff coordination. A private Yi deployment can handle first-draft correspondence in Chinese, translate incoming communications accurately into English, and summarize Chinese-language contracts or specifications — while keeping sensitive commercial terms, pricing, and relationship details off any cloud service.</p>
+        <p class="mt-4 text-slate-300">The documents flowing through these relationships — pricing schedules, quality agreements, production specifications, audit reports — are often competitively sensitive. They should not be routed through a third-party AI service. Yi on your own infrastructure handles this class of work with no external data exposure.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Law firms and legal departments with PRC matters</h3>
+        <p class="mt-3 text-slate-300">Legal work involving Chinese law, Chinese-language contracts, or matters with parties in mainland China creates document review requirements that are difficult to serve with English-primary AI tools. Yi's ability to process Chinese-language legal documents and produce accurate English summaries and analyses is materially useful for attorneys reviewing contracts, regulatory filings, intellectual property documents, and litigation materials.</p>
+        <p class="mt-4 text-slate-300">Attorney-client privilege considerations make the private deployment requirement non-negotiable for most legal teams. Yi on NoCloudGPT infrastructure means Chinese-language legal materials never leave the firm's controlled environment for AI processing.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Investment firms, PE, and M&A teams with Asia exposure</h3>
+        <p class="mt-3 text-slate-300">Financial due diligence, company research, and deal analysis involving Chinese-market businesses requires processing Chinese-language financial statements, regulatory disclosures, news media, industry reports, and company communications. Teams that currently rely on manual translation or limited bilingual staff can use Yi to dramatically accelerate the research and document processing stage of deals — while keeping deal-sensitive materials on infrastructure they control.</p>
+        <p class="mt-4 text-slate-300">The competitive sensitivity of deal information makes cloud AI routing inappropriate for most investment teams regardless of the AI provider's terms of service. Private deployment is the only responsible path for M&A-sensitive document work.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Universities and research institutions with China partnerships</h3>
+        <p class="mt-3 text-slate-300">Joint research programs, international student support, research paper processing, and faculty collaboration across Chinese and English institutions all create bilingual AI use cases that most campus AI tools handle poorly. A private Yi deployment gives research computing teams a model that handles genuine bilingual academic work without requiring Chinese-language materials to leave institutional infrastructure.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Government, defense, and national security organizations</h3>
+        <p class="mt-3 text-slate-300">The requirement to process Chinese-language open source intelligence, technical documentation, regulatory materials, or official communications without routing data through any externally connected service is a clear and practical requirement for many government and defense adjacent organizations. Yi deployed in a fully air-gapped or private network environment provides this capability without the data exposure concerns that accompany any cloud AI service for this class of user.</p>
+        <p class="mt-4 text-slate-300">NoCloudGPT provides on-premise installation guidance specifically for air-gapped and network-isolated environments. Contact us if your security requirements need discussion before deployment planning.</p>
+
+        <h3 class="mt-8 text-2xl font-bold text-cyan-200">Chinese-speaking teams at global companies</h3>
+        <p class="mt-3 text-slate-300">Multinational companies with Chinese-speaking employees who need the same quality of AI assistance available to their English-speaking colleagues benefit from Yi's parity training. A Chinese-speaking team member using an English-primary AI model receives a measurably worse experience for work conducted in Chinese. Yi closes this gap and allows global teams to offer equitable AI tooling that performs consistently across both primary language communities.</p>
+
+        <h2 class="mt-10 text-3xl font-black">The Privacy Argument Is More Specific Here Than for Most Models</h2>
+        <p class="mt-5 text-slate-300">For most private AI deployments, the privacy case is about keeping business information off third-party servers and avoiding per-query billing. For Yi specifically, there is a second dimension that organizations with China-related work should consider carefully: the jurisdictional question of which country's infrastructure and legal framework processes your data.</p>
+        <p class="mt-4 text-slate-300">Chinese AI providers' cloud APIs — regardless of their quality — operate under PRC law, which includes data access provisions that differ significantly from those applicable to US and EU cloud providers. For organizations whose China-related work involves commercially sensitive, legally privileged, or government-adjacent information, using a mainland-connected cloud AI API for that work is a risk that most legal and compliance teams would not accept if it were framed clearly.</p>
+        <p class="mt-4 text-slate-300">Yi deployed on NoCloudGPT runs on AWS Lightsail in a region you specify — US, EU, or otherwise — under the data governance framework of that infrastructure provider. Your Chinese-language business documents never reach mainland infrastructure in any form. This distinction is the reason to run Yi privately rather than through a cloud Chinese AI API, even if the model weights are the same.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Hardware and Deployment Reality for Yi</h2>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200">
+              <tr>
+                <th class="px-4 py-3">Model</th>
+                <th class="px-4 py-3">Recommended instance</th>
+                <th class="px-4 py-3">Best use</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Yi 6B Q4</td>
+                <td class="px-4 py-3">4 GB Lightsail</td>
+                <td class="px-4 py-3">Individual bilingual assistant, correspondence drafting</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Yi 9B Q4</td>
+                <td class="px-4 py-3">8 GB Lightsail</td>
+                <td class="px-4 py-3">Stronger reasoning, small team bilingual workflows</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Yi 34B Q4</td>
+                <td class="px-4 py-3">Entry GPU instance</td>
+                <td class="px-4 py-3">Complex document analysis, legal and financial review</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Yi 34B Q5/Q6</td>
+                <td class="px-4 py-3">Mid-tier GPU instance</td>
+                <td class="px-4 py-3">Production multi-user bilingual knowledge assistant</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-5 text-slate-300">Most NoCloudGPT customers with China-facing work start with Yi 9B on an 8 GB Lightsail instance. This configuration handles the full range of everyday bilingual tasks — correspondence, document summarization, translation review, and research — at a monthly cost significantly below any bilingual SaaS alternative. Teams with high-volume document processing, legal work, or multiple concurrent users should consider the Yi 34B on a GPU instance.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Licensing Information</h2>
+        <p class="mt-5 text-slate-300">The current <strong class="text-white">Yi 1.5</strong> series is released under the <strong class="text-white">Apache 2.0 License</strong>, which permits commercial use, modification, and redistribution without royalty fees or special registration requirements.</p>
+        <p class="mt-4 text-slate-300">This is a meaningful improvement over the original Yi release, which used a more restrictive custom license. Make sure any deployment uses the Yi 1.5 series (current Ollama tags point to these versions).</p>
+        <p class="mt-5 text-slate-300"><strong class="text-white">Official source:</strong></p>
+        <ul class="mt-2 list-disc space-y-2 pl-5 text-slate-300">
+          <li><a href="https://huggingface.co/01-ai" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">01-ai on Hugging Face</a></li>
+        </ul>
+        <div class="mt-5 rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5">
+          <p class="text-sm text-slate-300"><strong class="text-amber-300">Disclaimer:</strong> NoCloudGPT provides this licensing summary as a convenience reference only. It does not constitute legal advice. License terms can change. Always review the official model card and consult your legal counsel before deploying any model in a commercial or regulated context.</p>
+        </div>
+
+        <h2 class="mt-10 text-3xl font-black">Available Model Sizes</h2>
+        <!-- INTERNAL: Verify Create individual size pages for yi-6b, yi-9b, and yi-34b with hardware benchmarks, quantization options, and deployment guidance before publishing. -->
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200">
+              <tr>
+                <th class="px-4 py-3">Model Size</th>
+                <th class="px-4 py-3">Ollama Tag</th>
+                <th class="px-4 py-3">Recommended NoCloudGPT Tier</th>
+                <th class="px-4 py-3">Notes</th>
+                <th class="px-4 py-3"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Yi 6B</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">yi:6b</code></td>
+                <td class="px-4 py-3">Starter</td>
+                <td class="px-4 py-3">Lightweight and efficient. Good for personal bilingual use and light translation tasks.</td>
+                <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Yi 9B</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">yi:9b</code></td>
+                <td class="px-4 py-3">Standard</td>
+                <td class="px-4 py-3">Best balance of quality and resource use for small teams. Noticeably stronger reasoning than 6B.</td>
+                <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">Yi 34B</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">yi:34b</code></td>
+                <td class="px-4 py-3">Professional</td>
+                <td class="px-4 py-3">The strongest Yi model. Capable bilingual reasoning for production workloads. Requires 24GB+ VRAM (quantized).</td>
+                <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="mt-10 text-3xl font-black">Deploy Yi on Your Infrastructure</h2>
+        <p class="mt-5 text-slate-300">NoCloudGPT configures Yi on your Lightsail instance, on-premise server, or air-gapped environment. Setup includes Ollama, OpenWebUI, and bilingual system prompt configuration for your specific use case. US-region, EU-region, and Asia-Pacific Lightsail deployments are all available — your data stays in the jurisdiction you specify.</p>
+        <div class="mt-6 grid gap-3 md:grid-cols-3">
+          <a href="../quote.html" class="rounded-2xl bg-cyan-300 p-5 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+          <a href="../deploy/lightsail-guide.html" class="rounded-2xl border border-slate-700 p-5 font-bold text-white hover:bg-slate-950">Start the 90-day Lightsail pilot</a>
+          <a href="../deploy/on-premise.html" class="rounded-2xl border border-slate-700 p-5 font-bold text-white hover:bg-slate-950">Request on-premise installation</a>
+        </div>
+      </article>
+
+      <aside class="space-y-6">
+        <div class="rounded-3xl border border-cyan-500/30 bg-cyan-950/60 p-8">
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-200">Yi deployment</p>
+          <h2 class="mt-3 text-3xl font-black">Chinese-English bilingual AI on your infrastructure, in your jurisdiction.</h2>
+          <p class="mt-4 text-cyan-50">Yi delivers native Chinese-English bilingual capability without routing sensitive China-facing business documents through mainland-connected infrastructure. Your data stays where you put it.</p>
+          <a href="../quote.html" class="mt-6 inline-block rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build a Yi quote</a>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Best-fit workloads</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li>China-facing supply chain and procurement</li>
+            <li>Chinese-language legal document review</li>
+            <li>Cross-border M&amp;A and financial due diligence</li>
+            <li>Government and defense OSINT processing</li>
+            <li>Multinational team bilingual AI equity</li>
+            <li>University China partnership support</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Key differentiators</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Co-primary Chinese-English training</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>No mainland data routing</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Cultural accuracy in Chinese business communication</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Long context for document-intensive work</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Region-selectable Lightsail deployment</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Related pages</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li><a class="text-cyan-300" href="../falcon/index.html">Falcon — Arabic and multilingual AI</a></li>
+            <li><a class="text-cyan-300" href="../deepseek/index.html">DeepSeek — technical and coding AI</a></li>
+            <li><a class="text-cyan-300" href="../deploy/lightsail-guide.html">Lightsail setup guide</a></li>
+            <li><a class="text-cyan-300" href="../deploy/on-premise.html">On-premise Linux guide</a></li>
+            <li><a class="text-cyan-300" href="../quote.html">Get a deployment quote</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="mt-16 border-t border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-10 text-sm text-slate-500">
+      <p>© 2025 NoCloudGPT. Private AI deployment on Amazon Lightsail and on-premise Linux servers.</p>
+      <p class="mt-2">
+        <a href="../../index.html" class="text-cyan-400 hover:text-cyan-300">Home</a> ·
+        <a href="../index.html" class="text-cyan-400 hover:text-cyan-300">Model menu</a> ·
+        <a href="../quote.html" class="text-cyan-400 hover:text-cyan-300">Get a quote</a>
+      </p>
+    </div>
+  </footer>
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section style="border-top:1px solid #1e293b; background:#0f172a; padding:2rem 1.5rem; margin-top:3rem;">
+    <div style="max-width:56rem; margin:0 auto; font-size:0.75rem; color:#64748b;">
+      <p style="font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Artwork and source references</p>
+      <div style="display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Hero image</p>
+          
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Developer reference</p>
+          <p style="margin-top:0.25rem;">Yi is developed by <a href="https://huggingface.co/01-ai/models" target="_blank" rel="noopener" style="color:#67e8f9;">01.AI</a>. NoCloudGPT is an independent deployment service not affiliated with 01.AI.</p>
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Model catalog</p>
+          <p style="margin-top:0.25rem;">See <a href="https://ollama.com/library/yi" target="_blank" rel="noopener" style="color:#67e8f9;">Ollama library: yi</a> for current tags and sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

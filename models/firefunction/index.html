@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>FireFunction on Ollama | Private Function Calling AI | NoCloudGPT.com</title>
+  <meta name="description" content="Run Fireworks AI's FireFunction locally with Ollama. A model purpose-built for structured function calling and tool use — ideal for agentic pipelines that cannot route data through external APIs." />
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body>
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/firefunction-v2 -->
+    <div style="margin:24px auto 8px;max-width:320px;text-align:center;">
+      <a href="https://ollama.com/library/firefunction-v2" target="_blank" rel="noopener noreferrer">
+        <img src="/models/firefunction/hero.webp" alt="firefunction model family hero" width="320" style="width:100%;max-width:320px;border-radius:12px;display:block;" />
+      </a>
+      <p style="margin-top:8px;font-size:0.75rem;color:#888;">Source: <a href="https://ollama.com/library/firefunction-v2" target="_blank" rel="noopener noreferrer" style="color:#76b900;">Ollama</a></p>
+    </div>
+
+
+<h1>FireFunction: Purpose-Built Function Calling AI That Runs On Your Infrastructure, Not Fireworks' Servers</h1>
+
+<p>Function calling is the backbone of modern agentic AI — it's how models interact with APIs, databases, and external tools in structured, predictable ways. Most teams rely on OpenAI's function calling API to do this, which means every tool invocation, every parameter payload, and every returned result passes through a third-party server.</p>
+
+<p><strong>FireFunction</strong>, developed by Fireworks AI, brings GPT-4-class function calling performance to an open-weight model you can run entirely on your own hardware. Deployed via <code>ollama run firefunction-v2</code>, it gives agentic pipelines the structured output reliability they need — without sending a single tool call off-premise.</p>
+
+---
+
+<h2>What FireFunction Actually Does</h2>
+
+<p>FireFunction is not a general-purpose chat model with function calling bolted on. It was fine-tuned specifically to produce reliable, schema-conformant structured outputs for tool use and agentic workflows.</p>
+
+<ul>
+  <li><strong>Structured function calling</strong> — generates well-formed JSON tool invocations that conform to defined schemas, reducing parsing failures in production pipelines</li>
+  <li><strong>Multi-tool selection</strong> — correctly identifies which tool to call from a provided set, including declining to call when no tool is appropriate</li>
+  <li><strong>Parallel function calls</strong> — can invoke multiple tools in a single pass where task decomposition requires it</li>
+  <li><strong>OpenAI-compatible API format</strong> — function schemas follow the same structure as OpenAI's tool calling spec, minimizing migration effort for existing pipelines</li>
+  <li><strong>Instruction-following backbone</strong> — built on a strong base model capable of reasoning through multi-step task execution before committing to a tool call</li>
+  <li><strong>Low hallucination rate on tool selection</strong> — fine-tuned to avoid fabricating tool names or parameters not present in the provided schema</li>
+</ul>
+
+---
+
+<h2>Who Should Run FireFunction On-Premise</h2>
+
+<ul>
+  <li><strong>Teams building agentic AI pipelines</strong> — any organization using LangChain, LlamaIndex, or custom orchestration frameworks that depend on reliable function calling</li>
+  <li><strong>API gateway and integration teams</strong> — engineers automating internal tool invocations where the parameter payloads contain sensitive business logic or credentials</li>
+  <li><strong>Financial services and insurance</strong> — firms running AI-assisted workflows against internal pricing engines, policy databases, or trading APIs that cannot touch external inference</li>
+  <li><strong>Healthcare and compliance environments</strong> — organizations where patient data or regulated records may appear in tool call parameters</li>
+  <li><strong>Enterprises replacing OpenAI function calling</strong> — teams looking to eliminate per-token API costs and vendor dependency for structured output generation at scale</li>
+</ul>
+
+---
+
+<h2>Deployment Tiers and Compute Requirements</h2>
+
+<h3>Tier 1 — Developer and Pipeline Testing: FireFunction 7B Q4</h3>
+<ul>
+  <li><strong>RAM required:</strong> 4–6GB</li>
+  <li><strong>Hardware:</strong> Developer laptop, AWS Lightsail 8GB, or any modern workstation</li>
+  <li><strong>AWS cost:</strong> Lightsail 8GB ~$40/month</li>
+  <li><strong>Speed:</strong> 10–20 tokens/sec on CPU</li>
+  <li><strong>Best for:</strong> Individual developers building and testing agentic pipelines, schema validation, and function call logic</li>
+</ul>
+<p><strong>Run it:</strong> <code>ollama run firefunction-v2</code></p>
+
+<h3>Tier 2 — Production Pipeline: FireFunction 7B Q4 on GPU</h3>
+<ul>
+  <li><strong>VRAM required:</strong> 8GB</li>
+  <li><strong>Hardware:</strong> AWS g4dn.xlarge (T4 16GB), RTX 3070/4060 Ti, or equivalent</li>
+  <li><strong>AWS cost:</strong> ~$0.526/hour on-demand; ~$0.16/hour spot</li>
+  <li><strong>Speed:</strong> 40–70 tokens/sec</li>
+  <li><strong>Best for:</strong> Production agentic pipelines with 5–15 concurrent requests, low-latency tool invocation requirements, automated workflow orchestration</li>
+</ul>
+<p><strong>Run it:</strong> <code>ollama run firefunction-v2</code></p>
+
+<h3>Tier 3 — High-Throughput Agentic Infrastructure: FireFunction on Multi-GPU</h3>
+<ul>
+  <li><strong>VRAM required:</strong> 16–24GB</li>
+  <li><strong>Hardware:</strong> AWS g5.xlarge (A10G 24GB) or RTX 4090 workstation</li>
+  <li><strong>AWS cost:</strong> g5.xlarge ~$1.006/hour on-demand</li>
+  <li><strong>Speed:</strong> 60–100 tokens/sec</li>
+  <li><strong>Best for:</strong> Enterprise agentic platforms with 15–40 concurrent pipeline executions, high-frequency tool call environments, internal automation hubs</li>
+</ul>
+<p><strong>Run it:</strong> <code>ollama run firefunction-v2</code></p>
+
+---
+
+<h2>The Real Cost of Function Calling Through External APIs</h2>
+
+<p>Every function call routed through OpenAI or a similar provider sends structured data — tool names, parameter schemas, returned values — to external infrastructure. In agentic pipelines, this happens dozens to hundreds of times per workflow execution.</p>
+
+<ul>
+  <li>Tool call parameters frequently contain internal system identifiers, user data, or business-sensitive values that were never intended to leave your network</li>
+  <li>OpenAI API costs for function-heavy agentic workflows scale rapidly — a pipeline making 50 tool calls per session at GPT-4 pricing can cost $0.50–$2.00 per workflow run</li>
+  <li>At 500 workflow executions per day: $250–$1,000/day in API costs, with no cap and no data control</li>
+  <li>FireFunction on a g4dn.xlarge spot instance handles the same volume for approximately $1.28–$3.84/day</li>
+</ul>
+
+<p>For agentic pipelines, the function call is the payload. Running FireFunction locally means that payload never leaves your environment.</p>
+
+---
+
+<h2>Getting Started with FireFunction on Ollama</h2>
+
+<pre><code># Pull and run FireFunction
+ollama run firefunction-v2
+
+# Expose via local API for pipeline integration
+ollama serve
+# Endpoint: http://localhost:11434/api/chat
+</code></pre>
+
+<p>FireFunction's OpenAI-compatible function calling format means existing LangChain or LlamaIndex integrations can point to your local Ollama endpoint with minimal code changes.</p>
+
+---
+
+<h2>Start Your 90-Day Agentic AI Pilot</h2>
+
+<p>NoCloudGPT.com provides deployment guides, pipeline integration support, and hardware sizing consultations for teams replacing cloud function calling APIs with on-premise FireFunction deployments.</p>
+
+<p><strong>Contact us to scope your pilot — before your next agentic workflow sends a tool call payload your security team didn't sign off on.</strong></p>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

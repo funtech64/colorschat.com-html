@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Gemma 3 — Google DeepMind's Multilingual Reasoning Model | NoCloudGPT</title>
+  <meta name="description" content="Deploy Gemma 3 privately with NoCloudGPT. Strong multilingual reasoning and structured output in 1B–27B sizes — no data leaves your infrastructure.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/gemma3/">
+  <meta property="og:title" content="Gemma 3 — Private Multilingual AI | NoCloudGPT">
+  <meta property="og:description" content="Run Gemma 3 on your own server. Multilingual reasoning, improved instruction following, 1B to 27B sizes.">
+  <meta property="og:image" content="/models/gemma3/og.webp">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<section class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <a href="/models/" class="text-sm font-semibold text-cyan-300 hover:text-cyan-200">← Back to model catalog</a>
+            <!-- INTERNAL: hero.webp sourced from https://ollama.com/library/gemma3 -->
+      <a href="https://ollama.com/library/gemma3" target="_blank" rel="noopener noreferrer" class="inline-block">
+<img
+        src="/models/gemma3/hero.webp"
+        alt="Gemma 3 — multilingual reasoning AI privately deployed with NoCloudGPT"
+        width="1200" height="600"
+        class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/gemma3" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+      <div class="mt-8 mb-6 flex h-28 w-full max-w-xs items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900 text-sm text-slate-500" style="display:none;">
+      </div>
+      <p class="text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">Gemma 3</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">
+        Google's Third-Generation Open AI — Stronger Multilingual Reasoning, Same Private Control
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg text-slate-300">
+        Gemma 3 improves on Gemma 2 with stronger multilingual performance, better instruction
+        following, and improved structured output — available at 1B, 4B, 12B, and 27B sizes.
+        Deploy any tier privately on your own server. No data leaves your infrastructure.
+      </p>
+      <p class="mt-4 max-w-3xl text-slate-400">
+        NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/models/quote.html" class="rounded-xl bg-cyan-300 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+        <a href="/models/deploy/lightsail-guide.html" class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">Start the 90-day pilot</a>
+        <a href="/models/deploy/on-premise.html" class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">Request on-premise installation</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <div class="grid gap-10 lg:grid-cols-[1.55fr_0.95fr]">
+      <div class="space-y-10">
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">What this model is</p>
+          <h2 class="mt-3 text-3xl font-black">Google's Recommended General-Purpose Gemma Generation</h2>
+          <p class="mt-5 text-slate-300">
+            Gemma 3 is Google DeepMind's third-generation open-weight model, refining the instruction
+            following, multilingual depth, and structured output that made Gemma 2 popular. Available
+            at 1B, 4B, 12B, and 27B parameter counts, it covers the full range from minimal pilot
+            hardware to GPU-assisted professional deployments.
+          </p>
+          <p class="mt-4 text-slate-300">
+            For most organizations evaluating a general-purpose private AI assistant, Gemma 3 at 9B–12B
+            on a Standard AI instance (4–8 GB) is the current recommended starting point in the Gemma family.
+          </p>
+        </section>
+        <!-- SECTION: Who this model family is for -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who this model family is for</p>
+          <h2 class="mt-3 text-3xl font-black">Who This Model Family is For</h2>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">👤</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Personal use</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">Gemma 3 is a strong choice if you want a capable private AI assistant that runs well on modest hardware. The smaller variants (1B–4B) run comfortably on consumer laptops and handle everyday tasks like drafting emails, summarizing documents, answering questions, and working through ideas. If you want a ChatGPT-style experience that stays fully on your own machine, Gemma 3 is one of the more practical options available. The larger variants (12B and 27B) offer noticeably better reasoning and instruction-following when your hardware can support them.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🏢</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Business / team use</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">For small to mid-sized teams that need reliable AI assistance for internal workflows — such as document drafting, customer communication templates, policy summarization, or internal Q&amp;A — Gemma 3 performs well without requiring heavy infrastructure. Google's training approach produces models that follow instructions cleanly and stay on-topic, which helps reduce unpredictable outputs in professional settings. The multilingual capability is a genuine advantage for teams serving non-English-speaking customers or operating across regions. Organizations that want a deployable, auditable AI stack without a dedicated ML engineer will find Gemma 3 relatively approachable.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">⚙️</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Developer &amp; technical use</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">Developers who want a well-behaved instruction-following model for prototyping, building internal tools, or integrating AI into existing workflows will find Gemma 3 a reliable option. It performs competitively on reasoning and coding tasks relative to its size, and the model family scales across a useful range — from lightweight 1B/4B variants for edge use up to the 27B model for more demanding tasks. It integrates cleanly with Ollama and standard API-compatible tooling.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🔬</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Data science &amp; research</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">Researchers and data scientists who need a capable open-weights model for experimentation, benchmarking, or building evaluation pipelines will appreciate Gemma 3's consistent quality across different sizes. The efficiency profile — particularly at the 4B and 12B scales — makes iterative experimentation practical without requiring large GPU resources. Google has published reasonable documentation on its training methodology, which helps when reasoning about model behavior in research contexts.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Best-fit workloads</p>
+          <h2 class="mt-3 text-3xl font-black">What to Use Gemma 3 For</h2>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><h3 class="text-base font-bold text-cyan-200">Business writing and communications</h3><p class="mt-3 text-sm text-slate-400">Document drafting, HR policy assistants, email generation, and summarization — private, on your server.</p></div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><h3 class="text-base font-bold text-cyan-200">Multilingual document work</h3><p class="mt-3 text-sm text-slate-400">30+ language coverage for international organizations handling correspondence across multiple languages.</p></div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><h3 class="text-base font-bold text-cyan-200">Internal Q&A and policy assistants</h3><p class="mt-3 text-sm text-slate-400">Staff knowledge base access, HR policy lookup, and compliance Q&A without routing queries externally.</p></div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><h3 class="text-base font-bold text-cyan-200">Analysis and research support</h3><p class="mt-3 text-sm text-slate-400">Analytical reasoning on documents, research synthesis, and structured output for professional work.</p></div>
+          </div>
+        </section>
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Hardware and deployment</p>
+          <h2 class="mt-3 text-3xl font-black">Deployment Tiers</h2>
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200"><tr><th class="px-4 py-3">Size</th><th class="px-4 py-3">Tier</th><th class="px-4 py-3">Best use</th></tr></thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr><td class="px-4 py-3 font-semibold text-white">1B – 4B</td><td class="px-4 py-3">Starter AI (2–4 GB)</td><td class="px-4 py-3">Pilots, edge, simple tasks</td></tr>
+                <tr><td class="px-4 py-3 font-semibold text-white">12B Q4</td><td class="px-4 py-3">Standard AI (8 GB)</td><td class="px-4 py-3">Everyday private AI — recommended</td></tr>
+                <tr><td class="px-4 py-3 font-semibold text-white">27B Q4</td><td class="px-4 py-3">Professional AI (GPU)</td><td class="px-4 py-3">Stronger reasoning and analysis</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-sm text-slate-400">NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.</p>
+        </section>
+
+        <!-- SECTION: Licensing information -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Licensing information</p>
+          <h2 class="mt-3 text-3xl font-black">Licensing Information</h2>
+          <p class="mt-5 text-slate-300">Gemma 3 is released under the <strong class="text-white">Gemma Terms of Use</strong>, Google's custom license for the Gemma model family. This is not a fully open-source license in the traditional sense.</p>
+          <p class="mt-4 text-slate-300">Commercial use is permitted, but with restrictions: you may not use Gemma models to train other AI models, and certain prohibited use cases apply (including weapons development and systems that violate applicable law). For most personal, business, and development use cases, the license is practical, but you should review the full terms if your work involves redistribution or fine-tuning for commercial resale.</p>
+          <p class="mt-5 text-slate-300"><strong class="text-white">Official model card:</strong></p>
+          <ul class="mt-2 list-disc space-y-2 pl-5 text-slate-300">
+            <li><a href="https://huggingface.co/google/gemma-3" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">google/gemma-3 on Hugging Face</a></li>
+          </ul>
+          <div class="mt-5 rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5">
+            <p class="text-sm text-slate-300"><strong class="text-amber-300">Disclaimer:</strong> NoCloudGPT provides this licensing summary as a convenience reference only. It does not constitute legal advice. License terms can change. Always review the official model card and consult your legal counsel before deploying any model in a commercial or regulated context.</p>
+          </div>
+        </section>
+
+        <!-- SECTION: Available model sizes -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Available model sizes</p>
+          <h2 class="mt-3 text-3xl font-black">Available Model Sizes</h2>
+          <!-- INTERNAL: Verify Create individual size pages for each Gemma 3 variant (1B, 4B, 12B, 27B) with hardware benchmarks and deployment guidance before publishing. -->
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200">
+                <tr>
+                  <th class="px-4 py-3">Model Size</th>
+                  <th class="px-4 py-3">Ollama Tag</th>
+                  <th class="px-4 py-3">Recommended NoCloudGPT Tier</th>
+                  <th class="px-4 py-3">Notes</th>
+                  <th class="px-4 py-3"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Gemma 3 1B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">gemma3:1b</code></td>
+                  <td class="px-4 py-3">Starter</td>
+                  <td class="px-4 py-3">Extremely lightweight. Ideal for edge devices, laptops, or high-volume simple tasks. Limited reasoning depth.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Gemma 3 4B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">gemma3:4b</code></td>
+                  <td class="px-4 py-3">Starter / Standard</td>
+                  <td class="px-4 py-3">Best all-around value in the family. Runs well on modest hardware (8GB+ RAM). Strong for everyday tasks and instruction-following.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Gemma 3 12B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">gemma3:12b</code></td>
+                  <td class="px-4 py-3">Standard</td>
+                  <td class="px-4 py-3">Noticeable step up in reasoning quality and multilingual performance. Recommended for team deployments (16GB+ RAM).</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Gemma 3 27B</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">gemma3:27b</code></td>
+                  <td class="px-4 py-3">Professional</td>
+                  <td class="px-4 py-3">Google's most capable Gemma 3 variant. Competes well with larger models from other families. Requires 32GB+ RAM for comfortable inference.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rounded-3xl border border-cyan-500/30 bg-cyan-950/40 p-8">
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Deploy with NoCloudGPT</p>
+          <h2 class="mt-3 text-3xl font-black">Start Your Private Gemma 3 Deployment</h2>
+          <p class="mt-5 text-slate-300">NoCloudGPT configures Gemma 3 on your Lightsail instance or on-premise server with Ollama and OpenWebUI. Most installations live within one business day.</p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-3">
+            <a href="/models/quote.html" class="rounded-2xl bg-cyan-300 p-5 text-center font-bold text-slate-950 hover:bg-cyan-200">Build your quote</a>
+            <a href="/models/deploy/lightsail-guide.html" class="rounded-2xl border border-slate-600 p-5 text-center font-bold text-white hover:bg-slate-900">90-day pilot</a>
+            <a href="/models/deploy/on-premise.html" class="rounded-2xl border border-slate-600 p-5 text-center font-bold text-white hover:bg-slate-900">On-premise install</a>
+          </div>
+        </section>
+      </div>
+      <aside class="space-y-6 lg:sticky lg:top-8 lg:self-start">
+        <div class="rounded-3xl border border-cyan-500/30 bg-cyan-950/60 p-7">
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Quick reference</p>
+          <h2 class="mt-3 text-2xl font-black">Gemma 3 deployment</h2>
+          <dl class="mt-5 space-y-3 text-sm">
+            <div class="flex justify-between border-b border-cyan-900 pb-2"><dt class="text-slate-400">Developer</dt><dd class="font-semibold text-white">Google DeepMind</dd></div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2"><dt class="text-slate-400">Sizes</dt><dd class="font-semibold text-white">1B, 4B, 12B, 27B</dd></div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2"><dt class="text-slate-400">Starter tier</dt><dd class="font-semibold text-white">Starter AI (2 GB)</dd></div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2"><dt class="text-slate-400">License</dt><dd class="font-semibold text-white">NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Vision</dt><dd class="font-semibold text-white">4B+; confirm current support</dd></div>
+          </dl>
+          <a href="/models/quote.html" class="mt-6 block rounded-xl bg-cyan-300 px-5 py-3 text-center font-bold text-slate-950 hover:bg-cyan-200">Build a Gemma 3 quote</a>
+        </div>
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Related pages</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/gemma/">Gemma family overview</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/gemma2/">Gemma 2 — proven baseline</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/gemma4/">Gemma 4 — vision generation</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/phi4/">Phi-4 — alternative small model</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section class="border-t border-slate-800 bg-slate-900 px-6 py-8">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Artwork and source references</p>
+      <div class="mt-4 grid gap-4 text-xs text-slate-500 md:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <p class="font-semibold text-slate-400">Hero image</p>
+          <p class="mt-1">AI-generated abstract artwork created for NoCloudGPT. Original work, no third-party license required.</p>
+          <!-- INTERNAL: Verify Replace with licensed photo when available before publishing. -->
+          <!-- Unsplash reference: https://unsplash.com/s/photos/multimodal-ai -->
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Developer reference</p>
+          <p class="mt-1">Gemma 3 is developed by <a href="https://deepmind.google/models/gemma/" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">Google DeepMind</a>. NoCloudGPT is an independent deployment service not affiliated with Google DeepMind.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Model catalog reference</p>
+          <p class="mt-1">See the <a href="https://ollama.com/library/gemma3" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">Ollama library page for Gemma 3</a> for current model tags.</p>
+          <!-- card.webp, sidebar.webp, og.webp: TODO — see models/artwork-sources.md -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

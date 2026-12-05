@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>MiniCPM-V on Ollama | Private Edge Vision AI | NoCloudGPT.com</title>
+  <meta name="description" content="Run MiniCPM-V locally with Ollama. A compact multimodal vision-language model optimized for edge deployment — image understanding, OCR, and visual QA running entirely on your hardware with no data egress." />
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body>
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/minicpm-v -->
+    <div style="margin:24px auto 8px;max-width:320px;text-align:center;">
+      <a href="https://ollama.com/library/minicpm-v" target="_blank" rel="noopener noreferrer">
+        <img src="/models/minicpm-v/hero.webp" alt="minicpm v model family hero" width="320" style="width:100%;max-width:320px;border-radius:12px;display:block;" />
+      </a>
+      <p style="margin-top:8px;font-size:0.75rem;color:#888;">Source: <a href="https://ollama.com/library/minicpm-v" target="_blank" rel="noopener noreferrer" style="color:#76b900;">Ollama</a></p>
+    </div>
+
+
+<h1>MiniCPM-V: High-Accuracy Vision AI Designed for Edge Hardware — Running Entirely On Your Infrastructure</h1>
+  <!-- INTERNAL: Verify Add hero.webp — see models/artwork-sources.md, row: minicpm-v before publishing. -->
+
+
+<p>Most vision-language models demand serious GPU hardware to deliver useful performance. MiniCPM-V was built with the opposite constraint in mind: maximum multimodal capability within the tightest possible compute budget. Developed by Tsinghua University and ModelBest, it delivers competitive image understanding, OCR, and visual reasoning on hardware that larger models simply cannot run on.</p>
+
+<p>If your deployment target is an edge server, a low-cost cloud instance, or an air-gapped workstation without a dedicated GPU — and you need real vision-language capability, not a toy — MiniCPM-V is the model to evaluate first.</p>
+
+<p>It runs via <code>ollama run minicpm-v</code> — no API key, no image logging, no per-query billing.</p>
+
+---
+
+<h2>What MiniCPM-V Actually Does</h2>
+
+<ul>
+  <li><strong>High-resolution image understanding</strong> — processes images at resolutions up to 1.8 megapixels, preserving detail that lower-resolution vision models lose during preprocessing</li>
+  <li><strong>OCR and document text extraction</strong> — accurately reads printed and handwritten text within images, including dense multi-column layouts and mixed-language documents</li>
+  <li><strong>Visual question answering</strong> — answers natural language questions about image content with accuracy competitive with models several times its size</li>
+  <li><strong>Multi-image reasoning</strong> — handles prompts referencing multiple images simultaneously, enabling comparison, sequencing, and cross-image analysis tasks</li>
+  <li><strong>Multilingual vision support</strong> — strong performance on Chinese and English visual content, with coverage of additional languages</li>
+  <li><strong>Trustworthy output behavior</strong> — designed with reduced hallucination tendency, producing responses that decline to speculate when image evidence is insufficient</li>
+  <li><strong>Edge-optimized footprint</strong> — the 2B variant runs on CPU-only hardware; the 8B variant delivers substantially stronger performance on modest GPU configurations</li>
+</ul>
+
+---
+
+<h2>Who This Model Family is For</h2>
+
+<h3>Personal Use</h3>
+<p>MiniCPM-V is an excellent choice if you want to understand and ask questions about your own photos, screenshots, and documents without uploading anything to the cloud. It can describe images, read text from pictures (OCR), and answer practical questions like "what's on this receipt?" or "what does this diagram show?" — all running locally on your machine. The models are small enough to run comfortably on a single consumer GPU or even a capable laptop.</p>
+
+<h3>Business / Team Use</h3>
+<p>For small teams, MiniCPM-V is useful for building lightweight internal tools that process visual content — such as extracting information from scanned forms, tagging product images, moderating user-uploaded content, or enabling private visual search. It delivers strong results on everyday image understanding tasks while keeping all data on your own infrastructure, which simplifies compliance for teams working with sensitive documents or customer visuals.</p>
+
+<h3>Developer &amp; Technical Use</h3>
+<p>Developers can use MiniCPM-V as a fast, self-hosted vision-language component for image captioning, OCR pipelines, visual Q&amp;A features, or accessibility tools. It integrates cleanly with Ollama and works well for interactive applications because of its low latency on single images. The small size makes it practical to run alongside other services without heavy resource overhead.</p>
+
+<h3>Data Science &amp; Research Use</h3>
+<p>Researchers working on multimodal systems, document understanding, or efficient vision-language models will find MiniCPM-V a strong small-scale baseline. It performs well on standard vision-language benchmarks relative to its size, making it useful for studying distillation, quantization, and fine-tuning approaches. For long-video understanding or highly complex multimodal reasoning, larger models are generally more capable.</p>
+
+---
+
+<h2>Licensing Information</h2>
+
+<p>MiniCPM-V is released by OpenBMB. The weights are generally available for academic and commercial use after completing their registration process. You should review the full terms and usage policy directly on the official model card before deploying in a commercial environment.</p>
+
+<p><strong>Official model card:</strong></p>
+<ul>
+  <li><a href="https://huggingface.co/openbmb/MiniCPM-V-2_6">openbmb/MiniCPM-V-2_6 on Hugging Face</a></li>
+</ul>
+
+<p><strong>Disclaimer:</strong> NoCloudGPT provides this licensing summary as a convenience reference only. It does not constitute legal advice. License terms can change. Always review the official model card and consult your legal counsel before deploying any model in a commercial or regulated context.</p>
+
+---
+
+<h2>Available Model Sizes</h2>
+
+<!-- INTERNAL: Verify Create individual model size detail pages for minicpm-v (2.6) and link from the table before publishing. -->
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Model Size</th>
+      <th>Ollama Tag</th>
+      <th>Recommended NoCloudGPT Tier</th>
+      <th>Notes</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>MiniCPM-V 2.6</strong> (~8B)</td>
+      <td><code>minicpm-v</code></td>
+      <td>Starter / Small Workstation</td>
+      <td>Current recommended version. Strong OCR and single-image understanding. Runs well on a single mid-range GPU (12–16GB VRAM).</td>
+      <td><a href="/models/quote.html">Get quote →</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Positioning note:</strong> MiniCPM-V is a specialized <strong>vision-language model</strong>. It excels at understanding and reasoning about images but should be paired with a text generation model (such as Llama, Qwen, or Mistral) if you need full conversational capabilities over images + text.</p>
+
+---
+
+<h2>Deployment Tiers and Compute Requirements</h2>
+
+<h3>Tier 1 — Edge / CPU Deployment: MiniCPM-V 2B Q4</h3>
+<ul>
+  <li><strong>RAM required:</strong> 4–6GB</li>
+  <li><strong>Hardware:</strong> Developer laptop, AWS Lightsail 4GB, Raspberry Pi 5 with sufficient RAM, edge servers</li>
+  <li><strong>AWS cost:</strong> Lightsail 4GB ~$20/month</li>
+  <li><strong>Speed:</strong> 4–10 tokens/sec on CPU</li>
+  <li><strong>Best for:</strong> Edge deployments, offline kiosks, air-gapped workstations, pilot evaluation on minimal hardware</li>
+</ul>
+<p><strong>Run it:</strong> <code>ollama run minicpm-v:2b</code></p>
+
+<h3>Tier 2 — Workstation / Light GPU: MiniCPM-V 8B Q4</h3>
+<ul>
+  <li><strong>VRAM required:</strong> 8GB</li>
+  <li><strong>Hardware:</strong> AWS g4dn.xlarge (T4 16GB), RTX 3070, RTX 4060, or equivalent</li>
+  <li><strong>AWS cost:</strong> ~$0.526/hour on-demand; ~$0.16/hour spot</li>
+  <li><strong>Speed:</strong> 30–55 tokens/sec</li>
+  <li><strong>Best for:</strong> Internal document processing tools, interactive visual QA applications, small team deployments</li>
+</ul>
+<p><strong>Run it:</strong> <code>ollama run minicpm-v:8b</code></p>
+
+<h3>Tier 3 — Production GPU: MiniCPM-V 8B Q8</h3>
+<ul>
+  <li><strong>VRAM required:</strong> 12–16GB</li>
+  <li><strong>Hardware:</strong> AWS g4dn.2xlarge, RTX 4080, RTX 3090, or equivalent</li>
+  <li><strong>AWS cost:</strong> ~$0.752/hour on-demand; ~$0.23/hour spot</li>
+  <li><strong>Speed:</strong> 40–65 tokens/sec</li>
+  <li><strong>Best for:</strong> High-volume document pipelines, production OCR workflows, concurrent multi-user visual analysis</li>
+</ul>
+<p><strong>Run it:</strong> <code>ollama run minicpm-v:8b-q8_0</code></p>
+
+---
+
+<h2>The Real Cost of Cloud Vision APIs</h2>
+
+<ul>
+  <li>Every image submitted to Google Vision, GPT-4V, or Claude Vision is transmitted to infrastructure you do not control — product photographs, patient intake forms, and proprietary diagrams included</li>
+  <li>Cloud vision APIs log requests by default; your operational imagery becomes training signal or audit data under terms most enterprise legal teams have not reviewed carefully</li>
+  <li>At 10,000 image queries per month, cloud vision API costs range from $150 to $500+ depending on provider and image complexity — a cost that compounds every month indefinitely</li>
+  <li>MiniCPM-V on a g4dn.xlarge spot instance (~$0.16/hour) serving an entire team costs less per month than a single seat of most cloud vision API tiers — with zero data egress</li>
+</ul>
+
+---
+
+<h2>Getting Started with MiniCPM-V on Ollama</h2>
+
+<pre><code># Pull and run MiniCPM-V 2B (edge / CPU)
+ollama run minicpm-v:2b
+
+# Pull and run MiniCPM-V 8B (GPU recommended)
+ollama run minicpm-v:8b
+
+# Serve via local API
+ollama serve
+# Endpoint: http://localhost:11434/api/chat
+</code></pre>
+
+---
+
+<h2>Start Your 90-Day Private Vision AI Pilot</h2>
+
+<p>NoCloudGPT.com provides deployment guides and hardware sizing recommendations for teams deploying MiniCPM-V on-premise — from edge devices to production GPU servers.</p>
+
+<p><strong>Contact us to scope your pilot — before your next image analysis job sends operational photography through infrastructure your security team never vetted.</strong></p>
+
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section style="border-top:1px solid #1e293b; background:#0f172a; padding:2rem 1.5rem; margin-top:3rem;">
+    <div style="max-width:56rem; margin:0 auto; font-size:0.75rem; color:#64748b;">
+      <p style="font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Artwork and source references</p>
+      <div style="display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Hero image</p>
+          
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Developer reference</p>
+          <p style="margin-top:0.25rem;">MiniCPM-V is developed by <a href="https://github.com/OpenBMB/MiniCPM-V" target="_blank" rel="noopener" style="color:#67e8f9;">OpenBMB</a>. NoCloudGPT is an independent deployment service not affiliated with OpenBMB.</p>
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Model catalog</p>
+          <p style="margin-top:0.25rem;">See <a href="https://ollama.com/library/minicpm-v" target="_blank" rel="noopener" style="color:#67e8f9;">Ollama library: minicpm-v</a> for current tags and sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
