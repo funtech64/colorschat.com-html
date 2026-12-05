@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Phind-CodeLlama: Private Self-Hosted Code Model for Developer Productivity | NoCloudGPT</title>
+  <meta name="description" content="Run Phind-CodeLlama on your own hardware. A Code Llama fine-tune optimized for real developer Q&A and multi-step problem solving. Deploy the 34B variant privately — no API costs, no data exposure." />
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body>
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<article>
+
+  <h1>Phind-CodeLlama: The Code Model Trained on How Developers Actually Ask Questions</h1>
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/phind-codellama -->
+  <a href="https://ollama.com/library/phind-codellama" target="_blank" rel="noopener noreferrer" style="display:inline-block;">
+    <img src="/models/phind-codellama/hero.webp" alt="phind-codellama model family hero" width="320" style="max-width:320px;border-radius:12px;display:block;margin:16px 0;" />
+  </a>
+  <p style="font-size:0.75rem;color:#888;margin-bottom:16px;">Source: <a href="https://ollama.com/library/phind-codellama" target="_blank" rel="noopener noreferrer">Ollama</a></p>
+<p>Most code models are trained to complete code. Phind-CodeLlama was fine-tuned to answer the way a senior engineer would — with context, reasoning, and explanation built into every response. Built on top of Code Llama 34B and fine-tuned by Phind on a proprietary dataset of real developer questions and high-quality answers, this model closes the gap between raw code generation and the kind of conversational technical assistance that actually accelerates engineering work.</p>
+
+  <p>Where a standard code model returns a function, Phind-CodeLlama returns the function, explains why it was structured that way, flags edge cases worth considering, and suggests follow-up steps. Deploy it with <code>ollama run phind-codellama</code> and your team gets a private, on-premise coding assistant that reasons through problems rather than pattern-matching to the nearest training example.</p>
+
+  <h2>What Phind-CodeLlama Does Well</h2>
+
+  <ul>
+    <li><strong>Conversational code problem solving:</strong> Handles multi-turn conversations about debugging, architecture decisions, and implementation tradeoffs — not just single-shot completions</li>
+    <li><strong>Detailed technical explanation:</strong> Produces thorough responses that explain the reasoning behind code, not just the code itself — useful for onboarding, documentation, and code review</li>
+    <li><strong>Debugging and root cause analysis:</strong> Given an error message and surrounding code, reasons through likely causes and proposes specific fixes with explanation</li>
+    <li><strong>Multi-language support:</strong> Inherits Code Llama's broad language coverage including Python, JavaScript, TypeScript, C++, Java, Go, Rust, and SQL</li>
+    <li><strong>Long-context reasoning:</strong> 16K context window supports loading full files, stack traces, test suites, or multi-module snippets into a single prompt</li>
+    <li><strong>Architecture and design guidance:</strong> Discusses system design choices, API structure, database schema decisions, and refactoring strategies at a level of depth that smaller models cannot sustain</li>
+  </ul>
+
+  <p>On HumanEval benchmarks at the time of its release, Phind-CodeLlama 34B outperformed GPT-4 on code generation tasks — a result driven by the quality of its fine-tuning dataset rather than raw parameter count. That fine-tuning emphasis on developer Q&A quality is what differentiates it from base Code Llama deployments of the same size.</p>
+
+  <h2>Who Should Deploy Phind-CodeLlama</h2>
+
+  <ul>
+    <li><strong>Engineering teams that ask their AI assistant questions</strong> rather than just triggering inline completions — Phind-CodeLlama is optimized for the chat-style interaction pattern</li>
+    <li><strong>Senior developers and architects</strong> who need a model capable of discussing tradeoffs, reviewing design decisions, and explaining complex code at depth</li>
+    <li><strong>Teams onboarding new engineers</strong> where a knowledgeable, always-available assistant that explains its reasoning accelerates ramp-up time</li>
+    <li><strong>Organizations running internal developer portals</strong> or knowledge bases who want a private AI layer that answers technical questions without routing queries to external services</li>
+    <li><strong>Security and compliance teams</strong> that need code review assistance but cannot send proprietary source code to a cloud API under their data handling policies</li>
+  </ul>
+
+  <h2>Deployment Tiers and Compute Requirements</h2>
+
+  <h3>High-Quality Single User — 34B Q4 (16–20GB RAM, CPU or GPU)</h3>
+  <p>Phind-CodeLlama is primarily offered as a 34B model, which reflects the minimum scale needed to sustain the reasoning depth its fine-tuning is designed to deliver. At Q4 quantization on CPU with 20GB available RAM, response speed is usable for non-interactive tasks and batch question answering. For interactive use, a GPU is strongly recommended. Pull with <code>ollama run phind-codellama:34b</code>.</p>
+
+  <h3>Interactive Single User — 34B Q4 (GPU, 16GB VRAM)</h3>
+  <p>On a workstation or cloud instance with a 16GB VRAM GPU — such as an NVIDIA RTX 4080, RTX 3090, or AWS <code>g4dn.xlarge</code> T4 — the 34B Q4 model runs at 15–25 tokens per second, which is fast enough for fluid conversational interaction. This is the recommended configuration for a senior developer or architect running Phind-CodeLlama as a personal private assistant. The T4 instance on AWS runs approximately $200–280 USD per month on a reserved basis.</p>
+
+  <h3>Shared Team Deployment — 34B Q4 (AWS g5.xlarge, A10G 24GB VRAM)</h3>
+  <p>For teams of 5–10 sharing a single endpoint, an AWS <code>g5.xlarge</code> with an A10G GPU and 24GB VRAM provides comfortable headroom for the 34B Q4 model with concurrent users. Expect 25–40 tokens per second throughput, sufficient for responsive chat-style interaction across a small team. Monthly reserved cost runs approximately $400–550 USD — a straightforward comparison against per-seat cloud AI subscriptions once team size exceeds four or five people. Pull with <code>ollama run phind-codellama:34b</code> on your shared Ollama server.</p>
+
+  <h2>The Real Cost of Routing Developer Questions Through a Cloud API</h2>
+
+  <p>When a developer asks a cloud-hosted AI assistant about a bug, they are transmitting source code, error messages, stack traces, and often surrounding context that reveals application architecture, data handling logic, and internal API structure. Under most cloud AI terms of service, this data passes through third-party infrastructure. Under some agreements it may be logged, reviewed, or used to improve models.</p>
+
+  <p>Phind-CodeLlama deployed on-premise means developer questions stay on your network. The debugging sessions, architecture discussions, and code review conversations that accumulate over months of team use never leave your environment. For organizations under SOC 2 audit, HIPAA obligations, or internal IP protection policies, this distinction is not optional — it is the condition under which an AI coding assistant can be approved for use at all.</p>
+
+  <h2>Integration and Workflow Compatibility</h2>
+
+  <ul>
+    <li><strong>OpenWebUI</strong> — deploy a browser-accessible chat interface so developers can have full conversational sessions with Phind-CodeLlama without leaving their browser</li>
+    <li><strong>Continue</strong> (VS Code / JetBrains) — configure as a chat model for in-editor technical Q&A and code explanation alongside your primary completion model</li>
+    <li><strong>Ollama API</strong> — OpenAI-compatible endpoint format means internal tooling, scripts, and automation that target the OpenAI API connect to your private instance with a single configuration change</li>
+    <li><strong>LangChain / LlamaIndex</strong> — use Phind-CodeLlama as the reasoning backbone for internal developer tools, automated code review pipelines, or technical documentation generators</li>
+  </ul>
+
+  <h2>Phind-CodeLlama vs. Base Code Llama</h2>
+
+  <p>Base Code Llama 34B is a strong code completion model. Phind-CodeLlama 34B is what Code Llama becomes when it has been specifically trained to respond to developer questions the way a knowledgeable colleague would. The fine-tuning dataset — drawn from real developer Q&A rather than synthetic examples — produces a model that matches the actual register and depth of technical conversation. If your team's primary use case is inline completion, base Code Llama is sufficient. If your team wants a conversational assistant that explains, debates, and reasons through code problems, Phind-CodeLlama is the more capable choice at the same parameter scale.</p>
+
+  <p><strong>Your engineering team's most sensitive technical conversations belong on your infrastructure, not in a cloud API log. Deploy Phind-CodeLlama privately and give your developers the reasoning-capable assistant they need without the data exposure they cannot afford.</strong></p>
+
+</article>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

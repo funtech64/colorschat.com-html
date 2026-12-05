@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Run Nemotron-4 340B Privately | NVIDIA's Flagship LLM | NoCloudGPT</title>
+    <meta name="description" content="Deploy NVIDIA's Nemotron-4 340B privately via Ollama. GPT-4 competitive performance on your own GPU infrastructure. No cloud telemetry, no NGC account, complete data sovereignty.">
+    <meta name="keywords" content="Nemotron-4 340B private deployment, NVIDIA Nemotron-4 Ollama, Nemotron 340B self-hosted, enterprise LLM on-premise, NVIDIA flagship model local">
+    <link rel="canonical" href="https://nocloudgpt.com/models/nemotron4/">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0a0a0a; color: #e8e8e8; line-height: 1.7; }
+        header { background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #0f3460 100%); padding: 60px 20px; text-align: center; border-bottom: 2px solid #76b900; }
+        .badge { display: inline-block; background: #76b900; color: #000; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; text-transform: uppercase; }
+        h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 16px; color: #ffffff; }
+        h1 span { color: #76b900; }
+        .subtitle { font-size: 1.15rem; color: #a0b4c8; max-width: 700px; margin: 0 auto 30px; }
+        .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: #76b900; color: #000; padding: 14px 32px; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 1rem; }
+        .btn-secondary { background: transparent; color: #76b900; padding: 14px 32px; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 1rem; border: 2px solid #76b900; }
+        nav { background: #111; padding: 12px 20px; text-align: center; border-bottom: 1px solid #222; }
+        nav a { color: #76b900; text-decoration: none; margin: 0 16px; font-size: 0.9rem; }
+        .container { max-width: 960px; margin: 0 auto; padding: 60px 20px; }
+        h2 { font-size: 1.9rem; font-weight: 700; margin-bottom: 20px; color: #ffffff; }
+        h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; color: #76b900; }
+        p { margin-bottom: 18px; color: #c8d4e0; }
+        .highlight-box { background: #111827; border-left: 4px solid #76b900; padding: 24px 28px; border-radius: 0 8px 8px 0; margin: 32px 0; }
+        .highlight-box p { margin-bottom: 0; }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 32px 0; }
+        .stat-card { background: #111; border: 1px solid #1a2a0a; border-radius: 10px; padding: 24px; text-align: center; }
+        .stat-card .number { font-size: 2.2rem; font-weight: 800; color: #76b900; display: block; }
+        .stat-card .label { font-size: 0.85rem; color: #8a9aaa; margin-top: 4px; }
+        .benchmark-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+        .benchmark-table th { background: #111; color: #76b900; padding: 12px 16px; text-align: left; border-bottom: 2px solid #76b900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .benchmark-table td { padding: 12px 16px; border-bottom: 1px solid #1a1a1a; font-size: 0.9rem; color: #c8d4e0; }
+        .benchmark-table tr:hover td { background: #111; }
+        .winner { color: #76b900; font-weight: 700; }
+        .hardware-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 32px 0; }
+        .hardware-card { background: #0d1117; border: 1px solid #1e2d3e; border-radius: 10px; padding: 24px; }
+        .hardware-card h3 { color: #79c0ff; margin-bottom: 10px; }
+        .hardware-card p { font-size: 0.88rem; margin-bottom: 8px; }
+        .hardware-card .spec { font-family: monospace; color: #79c0ff; font-size: 0.85rem; }
+        .use-case-list { list-style: none; margin: 16px 0 24px; }
+        .use-case-list li { padding: 10px 0; border-bottom: 1px solid #1a1a1a; color: #c8d4e0; padding-left: 20px; position: relative; font-size: 0.95rem; }
+        .use-case-list li::before { content: "→"; color: #76b900; position: absolute; left: 0; }
+        .code-block { background: #0d1117; border: 1px solid #1e2d3e; border-radius: 8px; padding: 20px 24px; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 0.88rem; color: #79c0ff; overflow-x: auto; }
+        .code-block .comment { color: #6e7681; }
+        .warning-box { background: #1a1200; border: 1px solid #5a4200; border-radius: 8px; padding: 20px 24px; margin: 24px 0; }
+        .warning-box h3 { color: #f0a500; margin-bottom: 8px; }
+        .warning-box p { font-size: 0.9rem; margin-bottom: 0; }
+        .info-box { background: #0a1628; border: 1px solid #1e3a5f; border-radius: 8px; padding: 20px 24px; margin: 24px 0; }
+        .info-box h3 { color: #79c0ff; margin-bottom: 8px; }
+        .info-box p { font-size: 0.9rem; margin-bottom: 0; }
+        .section-divider { border: none; border-top: 1px solid #1a1a1a; margin: 48px 0; }
+        .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 32px 0; }
+        .tier-card { background: #0d1117; border: 1px solid #222; border-radius: 10px; padding: 24px; }
+        .tier-card.recommended { border-color: #76b900; }
+        .tier-card h3 { margin-bottom: 8px; }
+        .tier-card .price-label { color: #8a9aaa; font-size: 0.85rem; margin-bottom: 12px; display: block; }
+        .tier-card p { font-size: 0.88rem; margin-bottom: 0; }
+        .rec-badge { background: #76b900; color: #000; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; margin-left: 8px; }
+        footer { background: #050505; border-top: 1px solid #1a1a1a; padding: 40px 20px; text-align: center; color: #555; font-size: 0.85rem; }
+        footer a { color: #76b900; text-decoration: none; margin: 0 12px; }
+    
+        .secondary-artwork { margin: 32px 0; overflow: hidden; }
+        .secondary-artwork img { width: 100%; border-radius: 12px; border: 1px solid #333; display: block; }
+        .secondary-artwork .secondary-caption { margin-top: 6px; text-align: center; font-size: 0.75rem; color: #8a9aaa; }
+        .secondary-artwork .secondary-caption a { color: inherit; text-decoration: underline; }
+        @media (min-width: 768px) {
+            .secondary-artwork { float: right; max-width: 42%; margin: 0 0 16px 24px; }
+        }
+    </style>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body>
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<header>
+    <div class="badge">340B Parameters · GPT-4 Class</div>
+    <h1>Deploy <span>Nemotron-4 340B</span> on Your Own Infrastructure</h1>
+  <!-- INTERNAL: Verify Add hero.webp — see models/artwork-sources.md, row: nemotron4 before publishing. -->
+  <!-- Unsplash reference: https://unsplash.com/s/photos/gpu-server -->
+
+    <p class="subtitle">NVIDIA's most capable open model. 9 trillion training tokens. GPT-4 competitive benchmarks. Running entirely within your network perimeter — no NVIDIA cloud, no NIM telemetry, no external API calls.</p>
+    <div class="cta-group">
+        <a href="/models/quote.html" class="btn-primary">Plan My Deployment</a>
+        <a href="/models/nemotron/" class="btn-secondary">← Nemotron Overview</a>
+    </div>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/models/nemotron/">Nemotron</a>
+    <a href="/models/nemotron4/">Nemotron-4 340B</a>
+    <a href="/models/llama/">Llama</a>
+    <a href="/models/deepseek/">DeepSeek</a>
+    <a href="/models/granite/">Granite</a>
+</nav>
+
+<div class="container">
+
+    <h2>The Case for Running Nemotron-4 340B In-House</h2>
+
+    <p>Nemotron-4 340B represents NVIDIA's most serious entry into the open-weights LLM space. Trained on 9 trillion tokens with a mixture of web data, code, scientific literature, and synthetic instruction data generated by NVIDIA's own alignment pipeline, the model achieves scores on MMLU, HumanEval, and GSM8K that place it directly alongside GPT-4 and Claude 3 Opus — models that are only available through closed APIs.</p>
+
+    <p>The distinction that matters for enterprise deployment is not primarily about benchmark numbers. It is about where inference happens. GPT-4 inference happens on Microsoft's infrastructure. Claude inference happens on Anthropic's infrastructure. Nemotron-4 340B inference can happen on a cluster of A100s in your own data center, on hardware you own, with no data leaving your network.</p>
+
+    <p>For organizations operating under strict data governance — financial services firms subject to SEC and FINRA regulations, healthcare organizations under HIPAA, defense contractors with CUI handling requirements, law firms with attorney-client privilege obligations — this distinction is not academic. It is the difference between a model they can use and one they cannot.</p>
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <span class="number">340B</span>
+            <div class="label">Parameters</div>
+        </div>
+        <div class="stat-card">
+            <span class="number">9T</span>
+            <div class="label">Training Tokens</div>
+        </div>
+        <div class="stat-card">
+            <span class="number">78.7</span>
+            <div class="label">MMLU (5-shot)</div>
+        </div>
+        <div class="stat-card">
+            <span class="number">73.2</span>
+            <div class="label">HumanEval Score</div>
+        </div>
+    
+<!-- Secondary artwork -->
+<div class="secondary-artwork">
+  <a href="https://commons.wikimedia.org/wiki/File%3AWikimedia_Servers-0001_42.jpg" target="_blank" rel="noopener">
+    <img src="/models/nemotron4/secondary.webp" alt="Nemotron4 secondary visual">
+  </a>
+  <p class="secondary-caption">
+    Source: <a href="https://commons.wikimedia.org/wiki/File%3AWikimedia_Servers-0001_42.jpg">Wikimedia Commons</a>
+  </p>
+</div>
+</div>
+
+    <hr class="section-divider">
+
+    <h2>Who This Model Family is For</h2>
+
+    <div class="tier-grid">
+        <div class="tier-card">
+            <h3>👤 Personal Use</h3>
+            <p>Nemotron 4 is a heavyweight model best suited for technically curious individuals who want a high-quality reasoning and coding assistant running entirely on their own hardware. If you regularly work on serious personal projects involving complex code, research summaries, or in-depth writing, and you have access to a modern workstation with a capable GPU, it delivers noticeably stronger performance than smaller consumer-grade models. It is overkill for casual Q&amp;A or light daily use.</p>
+        </div>
+        <div class="tier-card">
+            <h3>🏢 Business / Team Use</h3>
+            <p>Nemotron 4 was built with enterprise reliability in mind. It performs well on document analysis, internal knowledge base querying, code review assistance, and structured drafting tasks. Its strong instruction-following and consistent output quality make it a practical choice for private deployment in legal, finance, healthcare, and other regulated environments. Because it runs entirely within your infrastructure through NoCloudGPT, sensitive business data never leaves your network.</p>
+        </div>
+        <div class="tier-card">
+            <h3>⚙️ Developer &amp; Technical Use</h3>
+            <p>Nemotron 4 handles multi-step coding tasks, debugging, code explanation, and technical documentation effectively. It goes beyond simple autocomplete by supporting genuine back-and-forth reasoning about code structure and intent. Developers building internal tooling, private coding assistants, or AI-augmented development workflows will find it a capable option. It also produces reliable structured output (JSON, YAML, Markdown), which is useful when integrating AI into automated pipelines.</p>
+        </div>
+        <div class="tier-card">
+            <h3>🔬 Data Science &amp; Research Use</h3>
+            <p>Nemotron 4 performs well on literature synthesis, hypothesis exploration, statistical explanation, and structured analytical writing. Researchers working with sensitive or proprietary datasets will appreciate the ability to run a capable model fully on-premises. While it is not a replacement for highly specialized domain models, it serves as a strong general-purpose reasoning partner for technical and research-adjacent work where data control and auditability matter.</p>
+        </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2>Benchmark Performance: How Nemotron-4 340B Compares</h2>
+
+    <p>NVIDIA published detailed benchmark comparisons at the time of Nemotron-4's release. The numbers are relevant for organizations weighing whether the hardware investment required for a 340B deployment justifies the performance gain over smaller private alternatives.</p>
+
+    <table class="benchmark-table">
+        <thead>
+            <tr>
+                <th>Benchmark</th>
+                <th>Nemotron-4 340B</th>
+                <th>GPT-4</th>
+                <th>Llama 3.1 70B</th>
+                <th>Mixtral 8x22B</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>MMLU (5-shot)</td>
+                <td class="winner">78.7%</td>
+                <td>86.4%</td>
+                <td>79.3%</td>
+                <td>77.8%</td>
+            </tr>
+            <tr>
+                <td>HumanEval (code)</td>
+                <td class="winner">73.2%</td>
+                <td>67.0%</td>
+                <td>72.8%</td>
+                <td>45.1%</td>
+            </tr>
+            <tr>
+                <td>GSM8K (math)</td>
+                <td class="winner">92.3%</td>
+                <td>92.0%</td>
+                <td>95.1%</td>
+                <td>88.2%</td>
+            </tr>
+            <tr>
+                <td>MT-Bench</td>
+                <td class="winner">8.98</td>
+                <td>8.99</td>
+                <td>8.22</td>
+                <td>8.54</td>
+            </tr>
+            <tr>
+                <td>Arena Hard</td>
+                <td class="winner">54.2%</td>
+                <td>82.6%</td>
+                <td>41.1%</td>
+                <td>46.8%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>The benchmarks reveal a model that is genuinely GPT-4 class on code generation and mathematical reasoning — the two task categories most relevant for engineering and quantitative finance deployments — while trailing on the general knowledge benchmarks that favor models trained on broader internet data with larger context windows. For targeted enterprise use cases, the practical capability gap between Nemotron-4 340B and GPT-4 is negligible.</p>
+
+    <hr class="section-divider">
+
+    <h2>What NVIDIA's Synthetic Data Pipeline Adds</h2>
+
+    <p>Nemotron-4's training included a significant component of synthetically generated instruction data, produced by larger NVIDIA models acting as teacher models. This pipeline — described in NVIDIA's technical report — specifically targeted the improvement of helpfulness, harmlessness, and instruction-following precision.</p>
+
+    <p>The practical result for enterprise users is a model that follows complex, multi-step instructions more reliably than raw base models fine-tuned on standard RLHF datasets. Legal document analysis prompts with multiple conditional clauses, engineering specifications requiring structured output in specific formats, financial analysis tasks that combine calculation with narrative explanation — Nemotron-4 handles these with noticeably higher reliability than comparably sized models trained without synthetic data augmentation.</p>
+
+    <div class="highlight-box">
+        <p><strong>Key differentiator:</strong> NVIDIA trained a specialized reward model — Nemotron-4 340B Reward — on the same synthetic data pipeline. This reward model is available separately and can be used to evaluate and filter outputs from any model in your deployment stack, effectively giving you NVIDIA's alignment scoring without sending data to any external service.</p>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2>Hardware Configurations for Private Deployment</h2>
+
+    <p>Nemotron-4 340B requires serious hardware. At full precision (BF16), the model requires approximately 680GB of GPU memory. With 4-bit quantization (Q4_K_M via Ollama), this drops to approximately 170-190GB, making multi-GPU deployment feasible with equipment already present in many enterprise data centers.</p>
+
+    <div class="hardware-grid">
+        <div class="hardware-card">
+            <h3>Minimum Viable Setup</h3>
+            <p class="spec">4× A100 40GB (160GB total)</p>
+            <p>Runs Q4_K_M quantized. Approximately 3-4 tokens per second. Suitable for low-concurrency use cases where latency is acceptable — document processing, batch analysis, overnight research tasks.</p>
+        </div>
+        <div class="hardware-card">
+            <h3>Recommended Production</h3>
+            <p class="spec">4× A100 80GB (320GB total)</p>
+            <p>Runs Q4_K_M or Q5_K_M quantized with comfortable headroom. 4-6 tokens per second. Supports 5-10 concurrent users at typical enterprise usage patterns. The standard enterprise deployment configuration.</p>
+        </div>
+        <div class="hardware-card">
+            <h3>High-Throughput Setup</h3>
+            <p class="spec">8× H100 80GB (640GB total)</p>
+            <p>Runs at or near full BF16 precision. 15-20 tokens per second. Supports 20-50 concurrent users. Appropriate for organizations deploying Nemotron-4 as a primary productivity tool across a large team.</p>
+        </div>
+        <div class="hardware-card">
+            <h3>Cloud GPU Option</h3>
+            <p class="spec">Lambda Labs / CoreWeave 4× A100</p>
+            <p>For organizations not ready to purchase hardware, GPU cloud providers offer per-hour A100 clusters. NoCloudGPT configures and manages these deployments with full private networking, so data remains within the cloud tenant boundary.</p>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <h3>CPU Inference: Not Recommended</h3>
+        <p>While Ollama technically supports CPU inference for Nemotron-4 340B on systems with sufficient RAM (approximately 200GB for Q4), throughput drops to under 0.5 tokens per second — unusable for interactive sessions. CPU deployment is only appropriate for offline batch processing with no latency requirement.</p>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2>Deployment Steps: Nemotron-4 340B via Ollama</h2>
+
+    <div class="code-block">
+        <span class="comment"># Ensure Ollama is installed on your GPU host</span><br>
+        curl -fsSL https://ollama.ai/install.sh | sh<br><br>
+        <span class="comment"># Pull Nemotron-4 340B (downloads ~190GB at Q4)</span><br>
+        ollama pull nemotron4<br><br>
+        <span class="comment"># Test inference</span><br>
+        ollama run nemotron4 "Summarize the key provisions of Basel III capital requirements"<br><br>
+        <span class="comment"># Configure multi-GPU via CUDA_VISIBLE_DEVICES</span><br>
+        CUDA_VISIBLE_DEVICES=0,1,2,3 ollama serve &amp;<br><br>
+        <span class="comment"># Deploy OpenWebUI with authentication</span><br>
+        docker run -d -p 3000:8080 \<br>
+        &nbsp;&nbsp;--add-host=host.docker.internal:host-gateway \<br>
+        &nbsp;&nbsp;-e OLLAMA_BASE_URL=http://host.docker.internal:11434 \<br>
+        &nbsp;&nbsp;-e WEBUI_AUTH=true \<br>
+        &nbsp;&nbsp;-v open-webui:/app/backend/data \<br>
+        &nbsp;&nbsp;ghcr.io/open-webui/open-webui:main
+    </div>
+
+    <div class="info-box">
+        <h3>Multi-GPU Tensor Parallelism</h3>
+        <p>Ollama handles tensor parallelism automatically when multiple GPUs are visible. For optimal performance on 4× A100, ensure NVLink is enabled between GPU pairs. NoCloudGPT's deployment service includes GPU topology optimization as part of the on-premise installation package.</p>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2>Primary Enterprise Use Cases</h2>
+
+    <ul class="use-case-list">
+        <li><strong>Legal document review:</strong> Contract analysis, clause extraction, and risk flagging on M&A transaction documents where attorney-client privilege requires complete data isolation from third-party services.</li>
+        <li><strong>Financial research synthesis:</strong> Combining earnings reports, regulatory filings, and market data into structured analyst briefs — with the certainty that no material non-public information touches external infrastructure.</li>
+        <li><strong>Code generation at scale:</strong> Generating, reviewing, and documenting proprietary codebases. Nemotron-4's HumanEval score of 73.2% places it ahead of GPT-4's 67.0% on code tasks.</li>
+        <li><strong>Regulatory compliance drafting:</strong> Writing compliance documentation, policy updates, and regulatory response letters using a model that operates entirely within the regulated entity's IT perimeter.</li>
+        <li><strong>Scientific literature review:</strong> Pharmaceutical and biotech research teams using Nemotron-4 to synthesize clinical trial data, summarize publications, and draft regulatory submissions under 21 CFR Part 11 constraints.</li>
+        <li><strong>Defense and intelligence analysis:</strong> Processing classified or sensitive documents on air-gapped clusters. NVIDIA's provenance and open licensing make Nemotron-4 appropriate for defense procurement workflows.</li>
+        <li><strong>Training data generation:</strong> Using the Nemotron-4 Reward model alongside the base model to generate and quality-score synthetic training data for fine-tuning smaller domain-specific models — entirely on-premise.</li>
+    </ul>
+
+    <hr class="section-divider">
+
+    <h2>The Privacy Architecture of a Self-Hosted Nemotron-4 Deployment</h2>
+
+    <p>Understanding exactly what a private Nemotron-4 deployment eliminates — and what residual risks remain — is important for accurate compliance documentation.</p>
+
+    <h3>What Is Eliminated</h3>
+    <p>Running Nemotron-4 via Ollama on private hardware eliminates all inference data transmission to external parties. Your prompts, your context, and your generated outputs never leave the host machine. There is no logging to NVIDIA servers, no usage telemetry, no model improvement feedback loop that could expose your data. The model weights are downloaded once and stored locally — subsequent operation requires no internet connectivity.</p>
+
+    <h3>What Remains to Manage</h3>
+    <p>The model weights themselves were downloaded from Ollama's registry, which is a one-time internet connection. If your compliance requirements mandate air-gapped operation from day one, NoCloudGPT can ship pre-loaded hardware with the model weights pre-installed, requiring zero internet connectivity during installation. You remain responsible for securing the inference server itself — access controls, audit logging of who queried the model and when, and physical security of the GPU hardware.</p>
+
+    <h3>Logging and Auditability</h3>
+    <p>OpenWebUI provides built-in conversation logging stored in a local database. For organizations subject to e-discovery or regulatory examination requirements, this local logging is actually an advantage — you control the audit trail, its retention period, and who can access it, rather than relying on a vendor's logging infrastructure.</p>
+
+    <hr class="section-divider">
+
+    <h2>Licensing Information</h2>
+
+    <p>Nemotron 4 is released by NVIDIA under the <strong>NVIDIA Open Model License</strong>. This license permits both research and commercial use, but it is not fully permissive. There are restrictions around redistribution, using the model to train competing AI services, and large-scale commercial deployments.</p>
+
+    <p>For most standard internal business use cases, research, and tooling, commercial deployment is permitted. However, you should review the full license terms carefully if you plan to redistribute the model or build products directly based on it.</p>
+
+    <p><strong>Official model card:</strong></p>
+    <ul class="use-case-list">
+        <li><a href="https://huggingface.co/nvidia/Nemotron-4-340B-Instruct" target="_blank" rel="noopener" style="color:#76b900;">nvidia/Nemotron-4-340B-Instruct</a></li>
+    </ul>
+
+    <div class="warning-box">
+        <p><strong>Disclaimer:</strong> NoCloudGPT provides the software infrastructure to deploy AI models privately. We do not grant, manage, or verify licensing rights for third-party models. It is your responsibility to ensure your use of any model complies with its license terms. This does not constitute legal advice.</p>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2>Available Model Sizes</h2>
+
+    <p>Nemotron 4 is currently available in a single large size (340B). Different quantization levels significantly affect hardware requirements.</p>
+
+    <!-- INTERNAL: Verify Create individual size pages for Nemotron 4 variants with hardware benchmarks and deployment guidance before publishing. -->
+
+    <table class="benchmark-table">
+        <thead>
+            <tr>
+                <th>Model Size</th>
+                <th>Ollama Tag</th>
+                <th>Recommended NoCloudGPT Tier</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Nemotron 4 340B Instruct</strong></td>
+                <td><code style="font-family: monospace; color: #79c0ff;">nemotron4:340b-instruct</code></td>
+                <td>Enterprise</td>
+                <td>NVIDIA's flagship instruction-tuned model. Strong reasoning and coding performance. Requires substantial multi-GPU infrastructure. <a href="/models/quote.html" style="color:#76b900;">Get quote →</a></td>
+            </tr>
+            <tr>
+                <td><strong>Nemotron 4 340B Base</strong></td>
+                <td><code style="font-family: monospace; color: #79c0ff;">nemotron4:340b-base</code></td>
+                <td>Enterprise (Research)</td>
+                <td>Base model intended for research and custom fine-tuning. Not recommended for direct end-user deployment. <a href="/models/quote.html" style="color:#76b900;">Get quote →</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="info-box">
+        <p><strong>Hardware note:</strong> The 340B parameter size is among the largest openly available models. Running it effectively generally requires dedicated enterprise-grade GPU infrastructure. We can help scope the right hardware configuration for your workload.</p>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2>Deployment Tiers We Offer</h2>
+
+    <div class="tier-grid">
+        <div class="tier-card">
+            <h3>Assessment</h3>
+            <span class="price-label">One-time engagement</span>
+            <p>Hardware readiness assessment, network architecture review, and deployment planning for Nemotron-4 340B. Includes written specification document and hardware procurement guidance.</p>
+        </div>
+        <div class="tier-card recommended">
+            <h3>Full Deployment <span class="rec-badge">Popular</span></h3>
+            <span class="price-label">One-time + optional retainer</span>
+            <p>End-to-end installation on your hardware or GPU cloud tenant. Includes Ollama configuration, multi-GPU setup, OpenWebUI with SSO integration, and 30-day post-deployment support.</p>
+        </div>
+        <div class="tier-card">
+            <h3>Managed Service</h3>
+            <span class="price-label">Monthly retainer</span>
+            <p>Ongoing management of your Nemotron-4 deployment. Model updates, performance monitoring, user management, and priority support. Suitable for organizations without dedicated MLOps staff.</p>
+        </div>
+    </div>
+
+    <a href="/models/quote.html" class="btn-primary" style="display:inline-block; margin-top: 8px;">Request Deployment Quote</a>
+
+</div>
+
+<footer>
+    <p>
+        <a href="/">NoCloudGPT Home</a>
+        <a href="/models/nemotron/">Nemotron Overview</a>
+        <a href="/models/nemotron4/">Nemotron-4 340B</a>
+        <a href="/models/llama/">Llama</a>
+        <a href="/models/deepseek/">DeepSeek</a>
+        <a href="/models/granite/">Granite</a>
+        <a href="/models/deploy/">Deployment Guide</a>
+        <a href="/models/quote.html">Get Quote</a>
+    </p>
+    <p style="margin-top: 16px;">© 2025 NoCloudGPT. Private AI deployment specialists. Not affiliated with NVIDIA Corporation.</p>
+</footer>
+
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section style="border-top:1px solid #1e293b; background:#0f172a; padding:2rem 1.5rem; margin-top:3rem;">
+    <div style="max-width:56rem; margin:0 auto; font-size:0.75rem; color:#64748b;">
+      <p style="font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Artwork and source references</p>
+      <div style="display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Hero image</p>
+          
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Developer reference</p>
+          <p style="margin-top:0.25rem;">Nemotron 4 is developed by <a href="https://developer.nvidia.com/nemotron" target="_blank" rel="noopener" style="color:#67e8f9;">NVIDIA</a>. NoCloudGPT is an independent deployment service not affiliated with NVIDIA.</p>
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Model catalog</p>
+          <p style="margin-top:0.25rem;">See <a href="https://ollama.com/library/nemotron4" target="_blank" rel="noopener" style="color:#67e8f9;">Ollama library: nemotron4</a> for current tags and sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

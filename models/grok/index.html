@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Grok — xAI's AI Models | NoCloudGPT</title>
+  <meta name="description" content="Information about xAI Grok models and private deployment options with NoCloudGPT. Note: most Grok models are closed-source — see deployment options and alternatives.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/grok/">
+  <meta property="og:title" content="Grok — xAI AI Models | NoCloudGPT">
+  <meta property="og:description" content="Information about xAI Grok models and private deployment options with NoCloudGPT. Note: most Grok models are closed-source — see deployment options and alternatives.">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<section class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <a href="/models/" class="text-sm font-semibold text-cyan-300 hover:text-cyan-200">← Back to model catalog</a>
+      <div class="mt-8 mb-6 flex h-28 w-full max-w-xs items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900 text-sm text-slate-500">
+        <!-- INTERNAL: Verify /assets/models/grok/grok-hero.webp before publishing. -->
+      </div>
+      <p class="text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">Grok / xAI</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">xAI's Grok Models — What's Available for Private Deployment</h1>
+      <p class="mt-6 max-w-3xl text-lg text-slate-300">Grok is the AI model series developed by xAI, Elon Musk's AI company. Grok 1 (314B MoE) was released as open-weight in March 2024, but requires exceptional hardware. Grok 2 and later models are closed-source, API-only products. This page covers what is realistically deployable privately and when to consider alternatives.</p>
+      <p class="mt-4 max-w-3xl text-slate-400">IMPORTANT: Grok 1 (314B MoE) is the only truly open-weight Grok model. It requires enormous hardware to run. Grok 2+ are closed-source APIs only. For most private AI deployments, alternatives like DeepSeek, Llama 4, or Mixtral are the practical choice.</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/models/quote.html" class="rounded-xl bg-cyan-300 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+        <a href="/models/deploy/lightsail-guide.html" class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">Start the 90-day pilot</a>
+        <a href="/models/deploy/on-premise.html" class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">Request on-premise installation</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <div class="grid gap-10 lg:grid-cols-[1.55fr_0.95fr]">
+      <div class="space-y-14">
+
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who developed it</p>
+          <h2 class="mt-3 text-3xl font-black">xAI</h2>
+          <div class="mt-6 flex h-20 w-full max-w-xs items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900 text-sm text-slate-500">
+            <!-- INTERNAL: Verify /assets/models/grok/grok-developer.webp before publishing. -->
+          </div>
+          <p class="mt-6 text-slate-300">xAI is an AI company founded in 2023. Grok 1 was released as open-weight (Apache 2.0) in March 2024 — a 314B parameter MoE model. However, running Grok 1 privately requires multiple high-end GPUs and significant infrastructure investment. Grok 2 and Grok 3 are closed models accessible only through xAI's API, which is the opposite of private deployment.</p>
+        
+<!-- Secondary artwork -->
+<div class="secondary-artwork my-8 md:float-right md:ml-6 md:mb-4 md:max-w-[42%]">
+  <a href="https://commons.wikimedia.org/wiki/File%3AMessier83_-_Heic1403a.jpg" target="_blank" rel="noopener">
+    <img src="/models/grok/secondary.webp" alt="Grok secondary visual" class="rounded-xl border border-slate-700">
+  </a>
+  <p class="mt-1 text-center text-xs text-slate-400">
+    Source: <a href="https://commons.wikimedia.org/wiki/File%3AMessier83_-_Heic1403a.jpg" class="underline">Wikimedia Commons</a>
+  </p>
+</div>
+</section>
+
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Why teams choose it</p>
+          <h2 class="mt-3 text-3xl font-black">Fast, Efficient Pre-Built Private AI</h2>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6"><h3 class="text-lg font-bold text-cyan-200">Grok 1: Apache 2.0 at 314B MoE (with caveats)</h3><p class="mt-3 text-slate-400">Grok 1's open weights under Apache 2.0 are theoretically deployable. In practice, the 314B parameter count requires approximately 4× A100 80GB cards or equivalent — most organizations cannot practically self-host it.</p></div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6"><h3 class="text-lg font-bold text-cyan-200">For most use cases, consider alternatives</h3><p class="mt-3 text-slate-400">Llama 4, Mixtral 8x22B, and DBRX provide comparable or better quality under more practical hardware requirements with clearer commercial licensing and active Ollama support.</p></div>
+          </div>
+        </section>
+
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Best-fit workloads</p>
+          <h2 class="mt-3 text-3xl font-black">What to Use Grok / xAI For</h2>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><h3 class="text-base font-bold text-cyan-200">Evaluating xAI model options</h3><p class="mt-3 text-sm text-slate-400">Understanding what Grok models are available for self-hosting vs. API-only access.</p></div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><h3 class="text-base font-bold text-cyan-200">Research and comparison</h3><p class="mt-3 text-sm text-slate-400">Teams researching the open-weight AI landscape who want to understand xAI's positioning.</p></div>
+          </div>
+        </section>
+
+        <!-- SECTION: Who this model family is for -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who this model family is for</p>
+          <h2 class="mt-3 text-3xl font-black">Who This Model Family is For</h2>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">👤</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Personal use</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">For most individuals, self-hosting Grok is not realistic. The only open-weight version (Grok-1) has 314 billion parameters and requires multiple high-end GPUs just to load. If you are an enthusiast or researcher curious about xAI's architecture and want to study a genuinely massive open-weight model, Grok-1 is intellectually interesting — but for everyday personal use, a smaller, instruction-tuned model will serve you far better.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🏢</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Business / team use</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">Grok-1 is only practical for organizations with significant GPU infrastructure that specifically want a very large, fully transparent base model under their own control. Because the open Grok-1 is a base model (not heavily instruction-tuned like later Grok versions), your team should expect to invest in fine-tuning and prompt engineering before it behaves like the polished conversational experience available through xAI's API. For most teams that simply need a helpful assistant, newer and more efficient open models are usually the better choice.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">⚙️</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Developer &amp; technical use</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">Developers who want to inspect, modify, and experiment with a frontier-scale Mixture-of-Experts architecture will find Grok-1 genuinely valuable — it is one of the few truly large open-weight models available. You get full access to the weights and an interesting architecture worth studying. However, building reliable applications on top of it requires handling its base-model behavior, high hardware demands, and the lack of the tool-use and real-time features found only in xAI's closed versions.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🔬</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Data science &amp; research</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-400">This is where Grok-1 is most useful. Researchers studying large-scale Mixture-of-Experts models, scaling behavior, or working with an unmodified base model at frontier scale get rare, transparent access to a 314B-parameter system. It serves as an excellent reference point for academic work, benchmarking, and fine-tuning experiments — provided your lab or organization has the necessary compute resources.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Licensing information -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Licensing information</p>
+          <h2 class="mt-3 text-3xl font-black">Licensing Information</h2>
+          <p class="mt-5 text-slate-300">Grok-1 is released by xAI under the <strong class="text-white">Apache 2.0 License</strong>, which permits commercial use, modification, and redistribution. This is a genuinely permissive license for a model of this scale.</p>
+          <p class="mt-4 text-slate-300">Important limitations to understand:</p>
+          <ul class="mt-2 list-disc space-y-2 pl-5 text-slate-300">
+            <li>Only <strong class="text-white">Grok-1</strong> is open-weight. Grok-2 and all later versions are closed and available exclusively through xAI's API.</li>
+            <li>Grok-1 is a <strong class="text-white">base model</strong>, not a heavily instruction-tuned conversational model. Expect to fine-tune it for production-quality behavior.</li>
+            <li>Practical self-hosting is limited to well-resourced teams due to its massive size.</li>
+          </ul>
+          <p class="mt-5 text-slate-300"><strong class="text-white">Official source:</strong></p>
+          <ul class="mt-2 list-disc space-y-2 pl-5 text-slate-300">
+            <li><a href="https://huggingface.co/xai-org/grok-1" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">xai-org/grok-1 on Hugging Face</a></li>
+          </ul>
+          <div class="mt-5 rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5">
+            <p class="text-sm text-slate-300"><strong class="text-amber-300">Disclaimer:</strong> NoCloudGPT provides this licensing summary as a convenience reference only. It does not constitute legal advice. License terms can change. Always review the official model card and consult your legal counsel before deploying any model in a commercial or regulated context.</p>
+          </div>
+        </section>
+
+        <!-- SECTION: Available model sizes -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Available model sizes</p>
+          <h2 class="mt-3 text-3xl font-black">Available Model Sizes</h2>
+          <!-- INTERNAL: Verify Create individual model size detail pages if additional Grok variants become available before publishing. -->
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200">
+                <tr>
+                  <th class="px-4 py-3">Model Size</th>
+                  <th class="px-4 py-3">Ollama Tag</th>
+                  <th class="px-4 py-3">Recommended NoCloudGPT Tier</th>
+                  <th class="px-4 py-3">Notes</th>
+                  <th class="px-4 py-3"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Grok-1 (314B MoE)</td>
+                  <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">grok-1</code> (community builds)</td>
+                  <td class="px-4 py-3">Enterprise / Multi-GPU Cluster</td>
+                  <td class="px-4 py-3">The only open-weight version. Requires substantial multi-GPU infrastructure. Plan for fine-tuning before production use.</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Grok-2 and later</td>
+                  <td class="px-4 py-3">Not available for self-hosting</td>
+                  <td class="px-4 py-3">API-only</td>
+                  <td class="px-4 py-3">Closed models. Conversational, tool-using, and real-time features exist only in xAI's API and cannot be self-hosted.</td>
+                  <td class="px-4 py-3"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-5 rounded-2xl border border-slate-800 bg-slate-950 p-5">
+            <p class="text-sm text-slate-300"><strong class="text-white">Positioning note:</strong> Grok-1 is one of the largest openly released models. While intellectually significant, its practical self-hosting requirements are very high. For most use cases, newer and more efficient open models offer better performance-to-resource ratios.</p>
+          </div>
+        </section>
+
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Hardware and deployment reality</p>
+          <h2 class="mt-3 text-3xl font-black">Deployment Tiers</h2>
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200"><tr><th class="px-4 py-3">Model</th><th class="px-4 py-3">Tier</th><th class="px-4 py-3">Use</th></tr></thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr><td class="px-4 py-3 font-semibold text-white">Grok 1 (314B MoE) Q4</td><td class="px-4 py-3">Enterprise AI (160+ GB GPU)</td><td class="px-4 py-3">Theoretical — practically very difficult to deploy</td></tr>
+                <tr><td class="px-4 py-3 font-semibold text-white">Grok 2+ (closed)</td><td class="px-4 py-3">API only — not self-hostable</td><td class="px-4 py-3">Not available for private deployment</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Honest guidance</p>
+          <h2 class="mt-3 text-3xl font-black">When to Choose a Different Model</h2>
+          <div class="mt-6 space-y-4">
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><h3 class="text-base font-bold text-amber-300">Grok 2+ cannot be privately deployed</h3><p class="mt-2 text-sm text-slate-400">Grok 2 and later versions are closed-source, API-only products. They cannot be deployed on your own infrastructure. For open-weight alternatives at comparable quality, see Llama 4 or Mixtral. <a href="/models/llama4/" class="ml-1 text-cyan-300 hover:text-cyan-200">See Llama 4 →</a></p></div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6"><h3 class="text-base font-bold text-amber-300">Grok 1 hardware requirements are prohibitive for most</h3><p class="mt-2 text-sm text-slate-400">Running Grok 1 privately requires hardware most organizations don't have. The practical alternatives with similar capability are Mixtral 8x22B or DBRX. <a href="/models/mixtral/" class="ml-1 text-cyan-300 hover:text-cyan-200">See Mixtral →</a></p></div>
+          </div>
+        </section>
+
+        <section class="rounded-3xl border border-cyan-500/30 bg-cyan-950/40 p-8 md:p-10">
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Deploy with NoCloudGPT</p>
+          <h2 class="mt-3 text-3xl font-black">Start Your Private Grok / xAI Deployment</h2>
+          <p class="mt-5 text-slate-300">If you are specifically committed to a Grok 1 private deployment, NoCloudGPT will help you understand the hardware requirements and infrastructure design. For most organizations, we will recommend evaluating more practically deployable alternatives first.</p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <a href="/models/quote.html" class="rounded-2xl bg-cyan-300 p-5 text-center font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+            <a href="/models/deploy/lightsail-guide.html" class="rounded-2xl border border-slate-600 p-5 text-center font-bold text-white hover:bg-slate-900">Start the 90-day pilot</a>
+            <a href="/models/deploy/on-premise.html" class="rounded-2xl border border-slate-600 p-5 text-center font-bold text-white hover:bg-slate-900">Request on-premise installation</a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="space-y-6 lg:sticky lg:top-8 lg:self-start">
+        <div class="rounded-3xl border border-cyan-500/30 bg-cyan-950/60 p-7">
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Quick reference</p>
+          <h2 class="mt-3 text-2xl font-black">Grok / xAI deployment</h2>
+          <p class="mt-3 text-sm text-cyan-50">xAI's Grok. Only Grok 1 (314B) is open-weight — very large hardware requirement. Grok 2+ are API-only, not self-hostable.</p>
+          <dl class="mt-5 space-y-3 text-sm">
+            <div class="flex justify-between border-b border-cyan-900 pb-2"><dt class="text-slate-400">Developer</dt><dd class="font-semibold text-white">xAI</dd></div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2"><dt class="text-slate-400">Open-weight</dt><dd class="font-semibold text-white">Grok 1 only (314B)</dd></div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2"><dt class="text-slate-400">License (Grok 1)</dt><dd class="font-semibold text-white">Apache 2.0</dd></div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2"><dt class="text-slate-400">Grok 2+</dt><dd class="font-semibold text-white">Closed / API only</dd></div>
+            <div class="flex justify-between"><dt class="text-slate-400">Practical tier</dt><dd class="font-semibold text-white">Not recommended for most</dd></div>
+          </dl>
+          <a href="/models/quote.html" class="mt-6 block rounded-xl bg-cyan-300 px-5 py-3 text-center font-bold text-slate-950 hover:bg-cyan-200">Build a Grok / xAI quote</a>
+        </div>
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Best-fit workloads</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Research: understanding xAI model availability</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Grok 1 deployment (very large hardware only)</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Related pages</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/llama4/">Llama 4 — practical frontier alternative</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/mixtral/">Mixtral — Apache 2.0 high capability</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/dbrx/">DBRX — Databricks enterprise MoE</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/deepseek/">DeepSeek — reasoning and technical AI</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+  
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

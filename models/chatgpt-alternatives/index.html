@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>ChatGPT Alternatives: 30+ Open AI Models Compared (2026) | NoCloudGPT</title>
+  <meta name="description" content="Compare 13 open-source ChatGPT alternatives you can run locally — Llama 3.1, Zephyr, Mistral, OpenChat, Starling and more. Filter by licence, RAM, benchmark score, and use case." />
+  <link rel="canonical" href="https://nocloudgpt.com/models/chatgpt-alternatives/" />
+
+  <meta property="og:title" content="ChatGPT Alternatives: 30+ Open AI Models Compared (2026)" />
+  <meta property="og:description" content="Every major open-source ChatGPT alternative ranked by MT-Bench, licence, RAM requirement, and use case. Run any of them privately with Ollama." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://nocloudgpt.com/models/chatgpt-alternatives/" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #0f1117;
+      --surface:      #1a1d27;
+      --surface-2:    #22263a;
+      --border:       #2e3350;
+      --accent:       #6c8cff;
+      --accent-2:     #a78bfa;
+      --accent-3:     #34d399;
+      --warn:         #f59e0b;
+      --danger:       #ef4444;
+      --text:         #e2e8f0;
+      --muted:        #8892b0;
+      --heading:      #ffffff;
+      --radius:       12px;
+      --radius-sm:    6px;
+      --shadow:       0 4px 24px rgba(0,0,0,0.4);
+      --font:         'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono:    'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      --max-w:        1040px;
+      --transition:   0.2s ease;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.7;
+      padding: 0 1rem 5rem;
+    }
+
+    .page-wrap { max-width: var(--max-w); margin: 0 auto; }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      align-items: center; padding: 1.25rem 0;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0e1020 0%, #0f1117 50%, #141824 100%);
+      border: 1px solid rgba(108,140,255,0.25);
+      border-radius: var(--radius);
+      padding: 2.75rem 2.5rem 2.25rem;
+      margin-bottom: 2.5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(108,140,255,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--accent); margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+      font-weight: 800; color: var(--heading);
+      line-height: 1.15; margin-bottom: 0.9rem;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent-3); }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 680px; margin-bottom: 1.75rem;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.65rem 1.4rem;
+      font-size: 0.9rem; font-weight: 600;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: #839aff; border-color: #839aff; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Deployment Widget ── */
+    .deploy-widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 2.5rem;
+      overflow: hidden;
+    }
+    .deploy-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .deploy-tab {
+      flex: 1;
+      padding: 1rem;
+      text-align: center;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: 0.95rem;
+    }
+    .deploy-tab.active {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      background: var(--surface);
+    }
+    .deploy-tab:hover:not(.active) {
+      color: var(--text);
+    }
+    .deploy-content {
+      padding: 1.5rem 2.5rem;
+      display: none;
+    }
+    .deploy-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .deploy-intro {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 1.25rem;
+    }
+    .deploy-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .deploy-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .step-arrow {
+      color: var(--accent);
+      font-weight: 900;
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      margin-top: -0.1rem;
+    }
+    .alt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-3);
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(52,211,153,0.1);
+      border: 1px solid rgba(52,211,153,0.25);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+    .alt-link:hover {
+      background: rgba(52,211,153,0.2);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* ── Update badge ── */
+    .update-strip {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: rgba(52,211,153,0.06);
+      border: 1px solid rgba(52,211,153,0.2);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem;
+      font-size: 0.82rem;
+      margin-bottom: 2rem;
+    }
+    .update-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent-3); flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .update-strip strong { color: var(--accent-3); }
+    .update-strip span { color: var(--muted); }
+
+    /* ── Section headings ── */
+    h2 {
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--heading); margin: 3rem 0 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    h2 .h2-icon { font-size: 1.1rem; }
+    h3 { font-size: 1.1rem; font-weight: 600; color: var(--heading); margin: 1.75rem 0 0.75rem; }
+    p { margin-bottom: 1rem; color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--font-mono); font-size: 0.84em;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.1em 0.4em; border-radius: var(--radius-sm);
+      color: #a8d8ff;
+    }
+    ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+    li { margin-bottom: 0.4rem; }
+
+    /* ── Quick-pick matrix ── */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: border-color var(--transition), transform var(--transition);
+      text-decoration: none;
+      display: block;
+    }
+    .quick-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+    .quick-scenario {
+      font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .quick-model {
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--heading); margin-bottom: 0.35rem;
+    }
+    .quick-why { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .quick-badge {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700;
+      padding: 0.15rem 0.5rem; border-radius: 99px;
+      margin-top: 0.6rem; letter-spacing: 0.04em;
+    }
+    .badge-green  { background: rgba(52,211,153,0.12); color: var(--accent-3); border: 1px solid rgba(52,211,153,0.25); }
+    .badge-blue   { background: rgba(108,140,255,0.12); color: var(--accent);   border: 1px solid rgba(108,140,255,0.25); }
+    .badge-yellow { background: rgba(245,158,11,0.12);  color: var(--warn);     border: 1px solid rgba(245,158,11,0.25); }
+    .badge-purple { background: rgba(167,139,250,0.12); color: var(--accent-2); border: 1px solid rgba(167,139,250,0.25); }
+    .badge-sky    { background: rgba(56,189,248,0.12);  color: #bae6fd;         border: 1px solid rgba(56,189,248,0.25); }
+    .badge-red    { background: rgba(239,68,68,0.12);   color: #fca5a5;         border: 1px solid rgba(239,68,68,0.25); }
+
+    /* ── Filter bar ── */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      align-items: center; margin-bottom: 1.25rem;
+    }
+    .filter-label {
+      font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--muted); margin-right: 0.25rem;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(108,140,255,0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-btn[data-filter="commercial"].active {
+      background: rgba(52,211,153,0.1);
+      border-color: var(--accent-3);
+      color: var(--accent-3);
+    }
+    .filter-btn[data-filter="small"].active {
+      background: rgba(245,158,11,0.1);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .filter-btn[data-filter="speech"].active {
+      background: rgba(239,68,68,0.1);
+      border-color: #fca5a5;
+      color: #fca5a5;
+    }
+    .filter-count {
+      font-size: 0.75rem; color: var(--muted);
+      margin-left: auto; align-self: center;
+    }
+    #filterCount { color: var(--accent); font-weight: 700; }
+
+    /* ── Master table ── */
+    .table-wrap { overflow-x: auto; margin: 0 0 2rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 760px; }
+    thead th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700; font-size: 0.74rem;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 0.8rem 1rem; text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+    thead th:last-child  { border-radius: 0 var(--radius-sm) 0 0; }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition), opacity var(--transition);
+    }
+    tbody tr:hover { background: rgba(108,140,255,0.03); }
+    tbody tr.hidden { display: none; }
+    tbody td { padding: 0.8rem 1rem; vertical-align: middle; }
+    tbody td:first-child { font-weight: 700; }
+
+    .model-link {
+      color: var(--heading);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color var(--transition);
+    }
+    .model-link:hover { color: var(--accent); text-decoration: none; }
+    .model-sub { font-size: 0.74rem; color: var(--muted); font-weight: 400; margin-top: 0.15rem; }
+
+    .lic-mit     { color: var(--accent-3); font-weight: 700; font-size: 0.8rem; }
+    .lic-apache  { color: var(--accent);   font-weight: 700; font-size: 0.8rem; }
+    .lic-llama   { color: var(--warn);     font-weight: 700; font-size: 0.8rem; }
+    .lic-noncom  { color: var(--danger);   font-weight: 700; font-size: 0.8rem; }
+    .lic-mixed   { color: var(--accent-2); font-weight: 700; font-size: 0.8rem; }
+
+    .score-high { color: var(--accent-3); font-weight: 700; }
+    .score-mid  { color: var(--warn);     font-weight: 700; }
+    .score-low  { color: var(--muted);    font-weight: 700; }
+    .score-na   { color: var(--muted);    font-style: italic; font-size: 0.8rem; }
+
+    .ram-low  { color: var(--accent-3); font-size: 0.82rem; }
+    .ram-mid  { color: var(--warn);     font-size: 0.82rem; }
+    .ram-high { color: var(--danger);   font-size: 0.82rem; }
+
+    .ctx-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      padding: 0.15rem 0.5rem; border-radius: 99px;
+    }
+    .ctx-128k { background: rgba(52,211,153,0.1); color: var(--accent-3); }
+    .ctx-32k  { background: rgba(108,140,255,0.1); color: var(--accent);  }
+    .ctx-8k   { background: rgba(245,158,11,0.1);  color: var(--warn);    }
+    .ctx-4k   { background: rgba(239,68,68,0.1);   color: #fca5a5;        }
+    .ctx-na   { color: var(--muted); font-style: italic; font-size: 0.78rem; }
+
+    .use-pill {
+      display: inline-block; font-size: 0.7rem; font-weight: 600;
+      padding: 0.15rem 0.5rem; border-radius: 99px; margin: 0.1rem;
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ── Callouts ── */
+    .callout {
+      border-radius: var(--radius); padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0; border-left: 4px solid;
+      display: flex; gap: 0.75rem;
+    }
+    .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .callout-body { flex: 1; }
+    .callout-body p { margin-bottom: 0.4rem; }
+    .callout-body strong { display: block; margin-bottom: 0.3rem; font-size: 0.95rem; }
+    .callout-info    { background: rgba(108,140,255,0.07); border-color: var(--accent); }
+    .callout-info    .callout-icon, .callout-info    strong { color: var(--accent); }
+    .callout-warn    { background: rgba(245,158,11,0.07);  border-color: var(--warn); }
+    .callout-warn    .callout-icon, .callout-warn    strong { color: var(--warn); }
+    .callout-success { background: rgba(52,211,153,0.07);  border-color: var(--accent-3); }
+    .callout-success .callout-icon, .callout-success strong { color: var(--accent-3); }
+
+    /* ── Model card grid ── */
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .model-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex; flex-direction: column;
+      transition: border-color var(--transition), transform var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .model-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    }
+    .model-card:hover { transform: translateY(-2px); }
+
+    /* Per-model accent colours */
+    .mc-alpaca::before     { background: #f59e0b; }
+    .mc-alpaca:hover       { border-color: rgba(245,158,11,0.4); }
+    .mc-dolphin::before    { background: #06b6d4; }
+    .mc-dolphin:hover      { border-color: rgba(6,182,212,0.4); }
+    .mc-gpt2::before       { background: #34d399; }
+    .mc-gpt2:hover         { border-color: rgba(52,211,153,0.4); }
+    .mc-neuralchat::before { background: #f97316; }
+    .mc-neuralchat:hover   { border-color: rgba(249,115,22,0.4); }
+    .mc-hermes::before     { background: #a78bfa; }
+    .mc-hermes:hover       { border-color: rgba(167,139,250,0.4); }
+    .mc-openchat::before   { background: #22c55e; }
+    .mc-openchat:hover     { border-color: rgba(34,197,94,0.4); }
+    .mc-orca::before       { background: #fb923c; }
+    .mc-orca:hover         { border-color: rgba(251,146,60,0.4); }
+    .mc-orca2::before      { background: #e879f9; }
+    .mc-orca2:hover        { border-color: rgba(232,121,249,0.4); }
+    .mc-starling::before   { background: #fbbf24; }
+    .mc-starling:hover     { border-color: rgba(251,191,36,0.4); }
+    .mc-vicuna::before     { background: #2dd4bf; }
+    .mc-vicuna:hover       { border-color: rgba(45,212,191,0.4); }
+    .mc-whisper::before    { background: #f472b6; }
+    .mc-whisper:hover      { border-color: rgba(244,114,182,0.4); }
+    .mc-wizardlm::before   { background: #818cf8; }
+    .mc-wizardlm:hover     { border-color: rgba(129,140,248,0.4); }
+    .mc-zephyr::before     { background: #38bdf8; }
+    .mc-zephyr:hover       { border-color: rgba(56,189,248,0.4); }
+
+    .mc-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; margin-bottom: 0.75rem;
+    }
+    .mc-name {
+      font-size: 1.1rem; font-weight: 800; color: var(--heading);
+    }
+    .mc-date { font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
+    .mc-score-badge {
+      font-size: 0.85rem; font-weight: 800;
+      padding: 0.2rem 0.55rem; border-radius: var(--radius-sm);
+      background: var(--surface-2); color: var(--accent-3);
+      border: 1px solid var(--border);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .mc-score-badge.na { color: var(--muted); font-size: 0.72rem; }
+    .mc-body { font-size: 0.83rem; color: var(--muted); line-height: 1.55; flex: 1; margin-bottom: 1rem; }
+    .mc-meta {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .mc-tag {
+      font-size: 0.7rem; font-weight: 600;
+      padding: 0.15rem 0.5rem; border-radius: 99px;
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .mc-footer {
+      display: flex; justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem; border-top: 1px solid var(--border);
+    }
+    .mc-lic { font-size: 0.72rem; font-weight: 700; }
+    .mc-link {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--accent); text-decoration: none;
+      transition: color var(--transition);
+    }
+    .mc-link:hover { color: #a5baff; text-decoration: none; }
+
+    /* ── Licence legend ── */
+    .lic-legend {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.8rem;
+    }
+    .lic-item { display: flex; align-items: center; gap: 0.4rem; }
+    .lic-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Comparison shortcuts ── */
+    .compare-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem; margin: 1.5rem 0;
+    }
+    @media (max-width: 640px) { .compare-row { grid-template-columns: 1fr; } }
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-decoration: none;
+      transition: border-color var(--transition), transform var(--transition);
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .compare-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+    .compare-card-icon { font-size: 1.5rem; }
+    .compare-card-title { font-size: 0.9rem; font-weight: 700; color: var(--heading); }
+    .compare-card-sub   { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── Code block ── */
+    .code-block { background: #0a0e18; border: 1px solid var(--border); border-radius: var(--radius); margin: 1.25rem 0; overflow: hidden; }
+    .code-header { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 0.76rem; color: var(--muted); }
+    .code-header .lang { font-weight: 700; color: var(--accent); }
+    pre { padding: 1.25rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.65; color: #c9d1e0; }
+    .c-comment { color: #546e7a; }
+    .c-str { color: #a3be8c; }
+    .c-kw  { color: #a78bfa; }
+
+    /* ── Related paths ── */
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem; margin: 1.5rem 0;
+    }
+    .path-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-decoration: none;
+      transition: border-color var(--transition);
+      display: block;
+    }
+    .path-card:hover { border-color: var(--accent-3); text-decoration: none; }
+    .path-card-icon  { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .path-card-title { font-size: 0.9rem; font-weight: 700; color: var(--heading); margin-bottom: 0.3rem; }
+    .path-card-sub   { font-size: 0.79rem; color: var(--muted); }
+
+    /* ── Table note ── */
+    .table-note { font-size: 0.76rem; color: var(--muted); margin-top: 0.5rem; font-style: italic; }
+
+    @media (max-width: 700px) {
+      .hero { padding: 1.75rem 1.25rem 1.5rem; }
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
+      .deploy-content { padding: 1.25rem 1rem; }
+    }
+    @media (max-width: 420px) {
+      .quick-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "ChatGPT Alternatives: 30+ Open AI Models Compared",
+    "description": "Open-source language models you can run locally instead of ChatGPT, compared by benchmark score, licence, RAM requirement, and use case.",
+    "url": "https://nocloudgpt.com/models/chatgpt-alternatives/",
+    "numberOfItems": 13,
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Alpaca","url":"https://nocloudgpt.com/models/chatgpt-alternatives/alpaca/"},
+      {"@type":"ListItem","position":2,"name":"Dolphin","url":"https://nocloudgpt.com/models/chatgpt-alternatives/dolphin/"},
+      {"@type":"ListItem","position":3,"name":"GPT-2","url":"https://nocloudgpt.com/models/chatgpt-alternatives/gpt2/"},
+      {"@type":"ListItem","position":4,"name":"Neural Chat 7B","url":"https://nocloudgpt.com/models/chatgpt-alternatives/neural-chat/"},
+      {"@type":"ListItem","position":5,"name":"Nous Hermes 2","url":"https://nocloudgpt.com/models/chatgpt-alternatives/nous-hermes-2/"},
+      {"@type":"ListItem","position":6,"name":"OpenChat 3.5","url":"https://nocloudgpt.com/models/chatgpt-alternatives/openchat/"},
+      {"@type":"ListItem","position":7,"name":"Orca","url":"https://nocloudgpt.com/models/chatgpt-alternatives/orca/"},
+      {"@type":"ListItem","position":8,"name":"Orca 2","url":"https://nocloudgpt.com/models/chatgpt-alternatives/orca-2/"},
+      {"@type":"ListItem","position":9,"name":"Starling 7B","url":"https://nocloudgpt.com/models/chatgpt-alternatives/starling/"},
+      {"@type":"ListItem","position":10,"name":"Vicuna","url":"https://nocloudgpt.com/models/chatgpt-alternatives/vicuna/"},
+      {"@type":"ListItem","position":11,"name":"Whisper","url":"https://nocloudgpt.com/models/chatgpt-alternatives/whisper/"},
+      {"@type":"ListItem","position":12,"name":"WizardLM","url":"https://nocloudgpt.com/models/chatgpt-alternatives/wizardlm/"},
+      {"@type":"ListItem","position":13,"name":"Zephyr","url":"https://nocloudgpt.com/models/chatgpt-alternatives/zephyr/"}
+    ]
+  }
+  </script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+
+<body>
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<div class="page-wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <a href="/models/">Model Catalog</a>
+    <span>›</span>
+    <span>ChatGPT Alternatives</span>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-eyebrow">Complete Guide · Updated June 2026 · NoCloudGPT</div>
+    <h1>ChatGPT Alternatives:<br><em>30+ open AI models you can run privately</em></h1>
+    <p class="hero-sub">
+      Every model on this page runs entirely on your hardware —
+      no API keys, no usage logs, no data leaving your machine.
+      Browse the detailed cards below, or visit the
+      <a href="/models/" style="color:var(--accent);">full model catalog</a>
+      for 80+ families with per-family deployment guidance.
+    </p>
+    <div class="hero-actions">
+      <a href="/models/deploy/lightsail-guide.html" class="btn btn-primary">🚀 Run your first model</a>
+      <a href="#comparison-table" class="btn btn-ghost">📊 Jump to comparison table</a>
+      <a href="#model-cards" class="btn btn-ghost">🃏 Browse model cards</a>
+    </div>
+  </header>
+
+  <!-- ── Expansion notice ── -->
+  <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin:1.5rem 0;display:flex;align-items:flex-start;gap:0.75rem;">
+    <span style="font-size:1.2rem;line-height:1;">📢</span>
+    <div>
+      <strong style="color:var(--heading);">This page is being expanded.</strong>
+      <span style="color:var(--muted);"> The 13 detailed model cards below cover the original comparison. The full NoCloudGPT catalog now includes 80+ model families — see the
+        <a href="/models/" style="color:var(--accent);">complete model catalog</a> or browse
+        <a href="/models/llama/" style="color:var(--accent);">Llama</a>,
+        <a href="/models/deepseek/" style="color:var(--accent);">DeepSeek</a>,
+        <a href="/models/qwen/" style="color:var(--accent);">Qwen</a>,
+        <a href="/models/gemma/" style="color:var(--accent);">Gemma</a>, and
+        <a href="/models/mistral/" style="color:var(--accent);">Mistral</a> for the latest flagship families.</span>
+    </div>
+  </div>
+
+  <div class="deploy-widget">
+    <div class="deploy-tabs">
+      <div class="deploy-tab active" data-target="cloud-route">📱 The Cloud Route (Easy)</div>
+      <div class="deploy-tab" data-target="local-route">🖥️ The Local Route (Advanced)</div>
+    </div>
+    
+    <div class="deploy-content active" id="cloud-route">
+      <div class="deploy-intro">Take these three simple steps and deploy any of the AIs below with just a cell phone and a credit card:</div>
+      <ul class="deploy-steps">
+        <li>
+          <span class="step-arrow">&gt;</span>
+          <div><strong>1. Choose your intelligence.</strong> Pick a model from the quick-pick matrix below that fits your exact needs.</div>
+        </li>
+        <li>
+          <span class="step-arrow">&gt;</span>
+          <div><strong>2. Spin up a cloud GPU.</strong> Use a provider like RunPod or Lambda Labs to rent the necessary hardware for pennies an hour.</div>
+        </li>
+        <li>
+          <span class="step-arrow">&gt;</span>
+          <div><strong>3. Launch and chat.</strong> Paste your deployment command and interact with your private AI securely, straight from your phone's browser.</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="deploy-content" id="local-route">
+      <div class="deploy-intro">Looking to bypass the cloud entirely?</div>
+      <ul class="deploy-steps">
+        <li>
+          <span class="step-arrow">&gt;</span>
+          <div>Take full control of your data by running these models natively on your own hardware using Ollama. No monthly subscriptions, no data tracking.</div>
+        </li>
+      </ul>
+      <a href="/models/deploy/on-premise.html" class="alt-link">🚀 Deploy this on a home-brew server even faster and pay nothing monthly.</a>
+    </div>
+  </div>
+
+  <div class="update-strip">
+    <div class="update-dot"></div>
+    <div>
+      <strong>All 13 pages complete.</strong>
+      <span>Zephyr added July 2025. Scores reflect LMSYS Chatbot Arena and MT-Bench leaderboards as of publication.</span>
+    </div>
+  </div>
+
+  <h2><span class="h2-icon">⚡</span> Quick picks by use case</h2>
+  <p style="color:var(--muted);font-size:0.9rem;margin-top:-0.5rem;margin-bottom:1.25rem;">
+    Not sure where to start? These are the strongest choices for each common scenario. 
+    Full details and alternatives are in the comparison table below.
+  </p>
+
+  <div class="quick-grid">
+    <a href="/models/chatgpt-alternatives/openchat/" class="quick-card">
+      <div class="quick-scenario">Best overall 7B</div>
+      <div class="quick-model">OpenChat 3.5</div>
+      <div class="quick-why">7.81 MT-Bench with C-RLFT training. Runs on 5 GB RAM. Apache 2.0.</div>
+      <span class="quick-badge badge-green">Apache 2.0</span>
+    </a>
+    <a href="/models/chatgpt-alternatives/starling/" class="quick-card">
+      <div class="quick-scenario">Best conversation</div>
+      <div class="quick-model">Starling 7B β</div>
+      <div class="quick-why">8.09 MT-Bench using RLAIF + Nectar dataset. Top-ranked 7B at release.</div>
+      <span class="quick-badge badge-green">Apache 2.0</span>
+    </a>
+    <a href="/models/chatgpt-alternatives/nous-hermes-2/" class="quick-card">
+      <div class="quick-scenario">Best commercial use</div>
+      <div class="quick-model">Nous Hermes 2</div>
+      <div class="quick-why">Mixtral-based. Strong reasoning, Apache 2.0, good tool-use support.</div>
+      <span class="quick-badge badge-green">Apache 2.0</span>
+    </a>
+    <a href="/models/chatgpt-alternatives/wizardlm/" class="quick-card">
+      <div class="quick-scenario">Complex instructions</div>
+      <div class="quick-model">WizardLM-2 7B</div>
+      <div class="quick-why">Evol-Instruct training. 8.01 MT-Bench. 32K context. Apache 2.0.</div>
+      <span class="quick-badge badge-blue">32K context</span>
+    </a>
+    <a href="/models/chatgpt-alternatives/dolphin/" class="quick-card">
+      <div class="quick-scenario">Uncensored / custom</div>
+      <div class="quick-model">Dolphin 2.x</div>
+      <div class="quick-why">Finetuned to remove refusals. Requires operator-level safety controls.</div>
+      <span class="quick-badge badge-yellow">⚠ Operator responsibility</span>
+    </a>
+    <a href="/models/chatgpt-alternatives/whisper/" class="quick-card">
+      <div class="quick-scenario">Speech to text</div>
+      <div class="quick-model">Whisper large-v3-turbo</div>
+      <div class="quick-why">99+ languages. MIT licence. 809M params, 6 GB RAM.</div>
+      <span class="quick-badge badge-sky">MIT · Speech only</span>
+    </a>
+    <a href="/models/chatgpt-alternatives/zephyr/" class="quick-card">
+      <div class="quick-scenario">Most permissive licence</div>
+      <div class="quick-model">Zephyr 7B β</div>
+      <div class="quick-why">MIT licence — no attribution clause. 7.34 MT-Bench. dDPO aligned.</div>
+      <span class="quick-badge badge-sky">MIT</span>
+    </a>
+    <a href="/models/chatgpt-alternatives/neural-chat/" class="quick-card">
+      <div class="quick-scenario">Intel hardware</div>
+      <div class="quick-model">Neural Chat 7B</div>
+      <div class="quick-why">Optimised for Intel CPUs and Gaudi accelerators via OpenVINO.</div>
+      <span class="quick-badge badge-purple">Intel-optimised</span>
+    </a>
+    <a href="/models/chatgpt-alternatives/gpt2/" class="quick-card">
+      <div class="quick-scenario">Research / education</div>
+      <div class="quick-model">GPT-2</div>
+      <div class="quick-why">MIT licence. 1.5B max. Foundational reference for understanding transformers.</div>
+      <span class="quick-badge badge-green">MIT · 124M–1.5B</span>
+    </a>
+  </div>
+
+  <h2 id="comparison-table"><span class="h2-icon">📊</span> Full comparison table</h2>
+
+  <div class="lic-legend">
+    <span style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Licence key:</span>
+    <span class="lic-item"><span class="lic-dot" style="background:#34d399"></span><span class="lic-mit">MIT</span> — most permissive, no restrictions</span>
+    <span class="lic-item"><span class="lic-dot" style="background:#6c8cff"></span><span class="lic-apache">Apache 2.0</span> — permissive commercial use, attribution required</span>
+    <span class="lic-item"><span class="lic-dot" style="background:#f59e0b"></span><span class="lic-llama">Llama / Community</span> — permissive but with usage thresholds or restrictions</span>
+    <span class="lic-item"><span class="lic-dot" style="background:#ef4444"></span><span class="lic-noncom">Non-commercial</span> — research only, no commercial use</span>
+    <span class="lic-item"><span class="lic-dot" style="background:#a78bfa"></span><span class="lic-mixed">Mixed</span> — varies by variant</span>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="commercial">Commercial licence</button>
+    <button class="filter-btn" data-filter="small">≤ 6 GB RAM</button>
+    <button class="filter-btn" data-filter="highscore">MT-Bench ≥ 7.5</button>
+    <button class="filter-btn" data-filter="longctx">Long context (≥ 32K)</button>
+    <button class="filter-btn" data-filter="speech">Speech / STT</button>
+    <span class="filter-count">Showing <span id="filterCount">13</span> models</span>
+  </div>
+
+  <div class="table-wrap">
+    <table id="modelTable">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Creator</th>
+          <th>MT-Bench</th>
+          <th>Context</th>
+          <th>Min RAM</th>
+          <th>Licence</th>
+          <th>Best for</th>
+          <th>Guide</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr data-tags="noncom small">
+          <td>
+            <div class="model-link">Alpaca 7B</div>
+            <div class="model-sub">Stanford · March 2023</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">Stanford CRFM</td>
+          <td><span class="score-na">N/A*</span></td>
+          <td><span class="ctx-tag ctx-4k">4K</span></td>
+          <td class="ram-low">4–5 GB</td>
+          <td><span class="lic-noncom">Non-commercial</span></td>
+          <td><span class="use-pill">History</span><span class="use-pill">Education</span></td>
+          <td><a href="/models/chatgpt-alternatives/alpaca/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="commercial small highscore">
+          <td>
+            <div class="model-link">Dolphin 2.x</div>
+            <div class="model-sub">Eric Hartford · 2023–24</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">Eric Hartford</td>
+          <td><span class="score-high">~7.8</span></td>
+          <td><span class="ctx-tag ctx-32k">32K</span></td>
+          <td class="ram-low">5–6 GB</td>
+          <td><span class="lic-apache">Apache 2.0</span></td>
+          <td><span class="use-pill">Uncensored</span><span class="use-pill">Custom agents</span></td>
+          <td><a href="/models/chatgpt-alternatives/dolphin/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="commercial small">
+          <td>
+            <div class="model-link">GPT-2</div>
+            <div class="model-sub">OpenAI · Feb 2019</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">OpenAI</td>
+          <td><span class="score-na">N/A†</span></td>
+          <td><span class="ctx-tag ctx-4k">1K</span></td>
+          <td class="ram-low">1 GB</td>
+          <td><span class="lic-mit">MIT</span></td>
+          <td><span class="use-pill">Research</span><span class="use-pill">Education</span></td>
+          <td><a href="/models/chatgpt-alternatives/gpt2/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="commercial small highscore">
+          <td>
+            <div class="model-link">Neural Chat 7B</div>
+            <div class="model-sub">Intel · Nov 2023</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">Intel Labs</td>
+          <td><span class="score-high">7.98</span></td>
+          <td><span class="ctx-tag ctx-8k">8K</span></td>
+          <td class="ram-low">5–6 GB</td>
+          <td><span class="lic-apache">Apache 2.0</span></td>
+          <td><span class="use-pill">Intel HW</span><span class="use-pill">General</span></td>
+          <td><a href="/models/chatgpt-alternatives/neural-chat/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="commercial highscore longctx">
+          <td>
+            <div class="model-link">Nous Hermes 2</div>
+            <div class="model-sub">Nous Research · 2023–24</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">Nous Research</td>
+          <td><span class="score-high">~8.5</span></td>
+          <td><span class="ctx-tag ctx-32k">32K</span></td>
+          <td class="ram-mid">~50 GB</td>
+          <td><span class="lic-apache">Apache 2.0</span></td>
+          <td><span class="use-pill">Commercial</span><span class="use-pill">Reasoning</span></td>
+          <td><a href="/models/chatgpt-alternatives/nous-hermes-2/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="commercial small highscore">
+          <td>
+            <div class="model-link">OpenChat 3.5</div>
+            <div class="model-sub">Tsinghua · Oct 2023</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">Tsinghua THUNLP</td>
+          <td><span class="score-high">7.81</span></td>
+          <td><span class="ctx-tag ctx-8k">8K</span></td>
+          <td class="ram-low">5–6 GB</td>
+          <td><span class="lic-apache">Apache 2.0</span></td>
+          <td><span class="use-pill">Best overall 7B</span><span class="use-pill">Chat</span></td>
+          <td><a href="/models/chatgpt-alternatives/openchat/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="noncom">
+          <td>
+            <div class="model-link">Orca 1</div>
+            <div class="model-sub">Microsoft · June 2023</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">Microsoft Research</td>
+          <td><span class="score-mid">~7.0</span></td>
+          <td><span class="ctx-tag ctx-4k">4K</span></td>
+          <td class="ram-low">5–6 GB</td>
+          <td><span class="lic-noncom">Non-commercial</span></td>
+          <td><span class="use-pill">Reasoning</span><span class="use-pill">Research</span></td>
+          <td><a href="/models/chatgpt-alternatives/orca/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="noncom small">
+          <td>
+            <div class="model-link">Orca 2</div>
+            <div class="model-sub">Microsoft · Nov 2023</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">Microsoft Research</td>
+          <td><span class="score-mid">~7.2</span></td>
+          <td><span class="ctx-tag ctx-4k">4K</span></td>
+          <td class="ram-low">5–6 GB</td>
+          <td><span class="lic-noncom">Non-commercial</span></td>
+          <td><span class="use-pill">Reasoning</span><span class="use-pill">Strategy</span></td>
+          <td><a href="/models/chatgpt-alternatives/orca-2/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="commercial small highscore">
+          <td>
+            <div class="model-link">Starling 7B β</div>
+            <div class="model-sub">UC Berkeley · Nov 2023</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">UC Berkeley</td>
+          <td><span class="score-high">8.09</span></td>
+          <td><span class="ctx-tag ctx-8k">8K</span></td>
+          <td class="ram-low">5–6 GB</td>
+          <td><span class="lic-apache">Apache 2.0</span></td>
+          <td><span class="use-pill">Best 7B chat</span><span class="use-pill">RLAIF</span></td>
+          <td><a href="/models/chatgpt-alternatives/starling/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="noncom small highscore">
+          <td>
+            <div class="model-link">Vicuna 1.5</div>
+            <div class="model-sub">LMSYS · July 2023</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">LMSYS Org</td>
+          <td><span class="score-high">7.92</span></td>
+          <td><span class="ctx-tag ctx-4k">4K</span></td>
+          <td class="ram-low">5–6 GB</td>
+          <td><span class="lic-noncom">Non-commercial</span></td>
+          <td><span class="use-pill">ShareGPT style</span><span class="use-pill">Research</span></td>
+          <td><a href="/models/chatgpt-alternatives/vicuna/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="commercial small speech">
+          <td>
+            <div class="model-link">Whisper large-v3-turbo</div>
+            <div class="model-sub">OpenAI · Sept 2022 / Oct 2024</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">OpenAI</td>
+          <td><span class="score-na">STT only</span></td>
+          <td><span class="ctx-na">30s audio</span></td>
+          <td class="ram-low">6 GB</td>
+          <td><span class="lic-mit">MIT</span></td>
+          <td><span class="use-pill">Transcription</span><span class="use-pill">99+ langs</span></td>
+          <td><a href="/models/chatgpt-alternatives/whisper/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="commercial highscore longctx">
+          <td>
+            <div class="model-link">WizardLM-2 7B</div>
+            <div class="model-sub">Microsoft · April 2024</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">Microsoft Research</td>
+          <td><span class="score-high">8.01</span></td>
+          <td><span class="ctx-tag ctx-32k">32K</span></td>
+          <td class="ram-low">5–6 GB</td>
+          <td><span class="lic-mixed">Mixed by variant</span></td>
+          <td><span class="use-pill">Complex tasks</span><span class="use-pill">Coding</span></td>
+          <td><a href="/models/chatgpt-alternatives/wizardlm/" class="mc-link">Read →</a></td>
+        </tr>
+
+        <tr data-tags="commercial small highscore">
+          <td>
+            <div class="model-link">Zephyr 7B β</div>
+            <div class="model-sub">HuggingFace · Oct 2023</div>
+          </td>
+          <td style="color:var(--muted);font-size:0.84rem;">HuggingFace</td>
+          <td><span class="score-high">7.34</span></td>
+          <td><span class="ctx-tag ctx-8k">8K</span></td>
+          <td class="ram-low">5–6 GB</td>
+          <td><span class="lic-mit">MIT</span></td>
+          <td><span class="use-pill">MIT licence</span><span class="use-pill">Alignment study</span></td>
+          <td><a href="/models/chatgpt-alternatives/zephyr/" class="mc-link">Read →</a></td>
+        </tr>
+
+      </tbody>
+    </table>
+    <p class="table-note">
+      * Alpaca predates MT-Bench; contemporary evaluations show it performing below Llama 2-era models.
+      † GPT-2 is a completion model, not a chat assistant — MT-Bench is not applicable.
+      MT-Bench scores from LMSYS Chatbot Arena public leaderboard. RAM figures for Q4_K_M INT4 quantisation via Ollama.
+      Nous Hermes 2 shown as Mixtral 8x7B (47B) variant; a 7B/13B variant exists requiring 5–6 GB RAM.
+    </p>
+  </div>
+
+  <h2 id="model-cards"><span class="h2-icon">🃏</span> Model cards</h2>
+  <p style="color:var(--muted);font-size:0.9rem;margin-top:-0.5rem;margin-bottom:1.5rem;">
+    Each card links to the full guide page. The score shown is MT-Bench unless marked otherwise.
+  </p>
+
+  <div class="model-grid">
+
+    <div class="model-card mc-alpaca">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">Alpaca 7B</div>
+          <div class="mc-date">Stanford CRFM · March 2023</div>
+        </div>
+        <div class="mc-score-badge na">Historical</div>
+      </div>
+      <div class="mc-body">
+        The model that started the open-source instruction-following wave. 
+        Fine-tuned Llama on 52K instructions generated for $500 using 
+        GPT-3.5 self-instruct. No longer competitive but foundationally 
+        important for understanding how the field developed.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">4K context</span>
+        <span class="mc-tag">4–5 GB RAM</span>
+        <span class="mc-tag">52K self-instruct</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-noncom">Non-commercial</span>
+        <a href="/models/chatgpt-alternatives/alpaca/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-dolphin">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">Dolphin 2.x</div>
+          <div class="mc-date">Eric Hartford · 2023–2024</div>
+        </div>
+        <div class="mc-score-badge">~7.8</div>
+      </div>
+      <div class="mc-body">
+        Fine-tuned on the Dolphin dataset to remove alignment guardrails, 
+        making it the preferred base for custom agents where the operator 
+        implements their own safety layer. Available in Mistral, Mixtral, 
+        and Llama 3 variants. Commercial use permitted.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">32K context</span>
+        <span class="mc-tag">5–6 GB RAM</span>
+        <span class="mc-tag">Uncensored</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-apache">Apache 2.0</span>
+        <a href="/models/chatgpt-alternatives/dolphin/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-gpt2">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">GPT-2</div>
+          <div class="mc-date">OpenAI · February 2019</div>
+        </div>
+        <div class="mc-score-badge na">Completion</div>
+      </div>
+      <div class="mc-body">
+        OpenAI's landmark 2019 model, now fully open under MIT. 
+        Not a chat assistant — a text completion model. Indispensable 
+        as a teaching reference: small enough to study in full, 
+        well-documented, and available in four sizes from 124M to 1.5B.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">1K context</span>
+        <span class="mc-tag">1 GB RAM (large)</span>
+        <span class="mc-tag">124M–1.5B</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-mit">MIT</span>
+        <a href="/models/chatgpt-alternatives/gpt2/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-neuralchat">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">Neural Chat 7B</div>
+          <div class="mc-date">Intel Labs · November 2023</div>
+        </div>
+        <div class="mc-score-badge">7.98</div>
+      </div>
+      <div class="mc-body">
+        Intel's fine-tune of Mistral 7B, optimised for Intel CPU and 
+        Gaudi accelerator deployment via OpenVINO. Achieved 7.98 
+        MT-Bench — briefly the highest-scoring 7B model. 
+        Ideal when deploying on Intel enterprise hardware.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">8K context</span>
+        <span class="mc-tag">5–6 GB RAM</span>
+        <span class="mc-tag">Intel OpenVINO</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-apache">Apache 2.0</span>
+        <a href="/models/chatgpt-alternatives/neural-chat/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-hermes">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">Nous Hermes 2</div>
+          <div class="mc-date">Nous Research · 2023–2024</div>
+        </div>
+        <div class="mc-score-badge">~8.5</div>
+      </div>
+      <div class="mc-body">
+        Nous Research's flagship fine-tune series, available on 
+        Mistral 7B, Mixtral 8x7B, and Yi 34B bases. The Mixtral 
+        variant is best for commercial deployments requiring strong 
+        reasoning and tool use. All variants are Apache 2.0.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">32K context</span>
+        <span class="mc-tag">7B / 47B variants</span>
+        <span class="mc-tag">Tool use</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-apache">Apache 2.0</span>
+        <a href="/models/chatgpt-alternatives/nous-hermes-2/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-openchat">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">OpenChat 3.5</div>
+          <div class="mc-date">Tsinghua THUNLP · Oct 2023</div>
+        </div>
+        <div class="mc-score-badge">7.81</div>
+      </div>
+      <div class="mc-body">
+        Uses Conditioned Reinforcement Learning Fine-Tuning (C-RLFT) 
+        to distinguish between GPT-4 and GPT-3.5 quality training data. 
+        7.81 MT-Bench matches ChatGPT 3.5 on this benchmark. 
+        Strong first choice for most general-purpose local chat.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">8K context</span>
+        <span class="mc-tag">5–6 GB RAM</span>
+        <span class="mc-tag">C-RLFT</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-apache">Apache 2.0</span>
+        <a href="/models/chatgpt-alternatives/openchat/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-orca">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">Orca 1</div>
+          <div class="mc-date">Microsoft Research · June 2023</div>
+        </div>
+        <div class="mc-score-badge">~7.0</div>
+      </div>
+      <div class="mc-body">
+        Introduced "explanation tuning" — training on GPT-4's 
+        reasoning traces, not just its answers. Demonstrated that 
+        small models could learn to reason at much higher quality 
+        when given step-by-step explanations during training. 
+        Llama 2 base; non-commercial only.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">4K context</span>
+        <span class="mc-tag">5–6 GB RAM</span>
+        <span class="mc-tag">Explanation tuning</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-noncom">Non-commercial</span>
+        <a href="/models/chatgpt-alternatives/orca/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-orca2">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">Orca 2</div>
+          <div class="mc-date">Microsoft Research · Nov 2023</div>
+        </div>
+        <div class="mc-score-badge">~7.2</div>
+      </div>
+      <div class="mc-body">
+        Extends Orca's approach by teaching "cautious reasoning" — 
+        training models to select appropriate problem-solving strategies 
+        (step-by-step, recall, direct answer) rather than defaulting 
+        to one approach for all tasks. Llama 2 base; non-commercial only.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">4K context</span>
+        <span class="mc-tag">5–6 GB RAM</span>
+        <span class="mc-tag">Strategy selection</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-noncom">Non-commercial</span>
+        <a href="/models/chatgpt-alternatives/orca-2/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-starling">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">Starling 7B β</div>
+          <div class="mc-date">UC Berkeley · November 2023</div>
+        </div>
+        <div class="mc-score-badge">8.09</div>
+      </div>
+      <div class="mc-body">
+        UC Berkeley's RLAIF (Reinforcement Learning from AI Feedback) 
+        model. Trained PairRM on the Nectar dataset — 183K prompts 
+        with GPT-4-ranked completions — then fine-tuned OpenChat 3.5 
+        against it. Highest MT-Bench score at the 7B scale at release.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">8K context</span>
+        <span class="mc-tag">5–6 GB RAM</span>
+        <span class="mc-tag">RLAIF / PairRM</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-apache">Apache 2.0</span>
+        <a href="/models/chatgpt-alternatives/starling/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-vicuna">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">Vicuna 1.5</div>
+          <div class="mc-date">LMSYS Org · July 2023</div>
+        </div>
+        <div class="mc-score-badge">7.92</div>
+      </div>
+      <div class="mc-body">
+        Fine-tuned on 70K real ShareGPT conversations — making it 
+        unusually naturalistic in multi-turn dialogue compared to 
+        synthetically trained alternatives. Llama 2 base. 
+        Non-commercial only (CC BY NC 4.0). Foundational LMSYS benchmark model.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">4K context</span>
+        <span class="mc-tag">5–6 GB RAM</span>
+        <span class="mc-tag">ShareGPT data</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-noncom">Non-commercial</span>
+        <a href="/models/chatgpt-alternatives/vicuna/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-whisper">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">Whisper large-v3-turbo</div>
+          <div class="mc-date">OpenAI · Sept 2022 / Oct 2024</div>
+        </div>
+        <div class="mc-score-badge na">STT model</div>
+      </div>
+      <div class="mc-body">
+        OpenAI's best speech-to-text model, now MIT licensed. 
+        large-v3-turbo (809M params, Oct 2024) delivers 
+        large-v3 quality at 3× the speed. Supports 99+ languages 
+        with automatic language detection. Runs locally in 6 GB RAM.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">99+ languages</span>
+        <span class="mc-tag">6 GB RAM</span>
+        <span class="mc-tag">809M params</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-mit">MIT</span>
+        <a href="/models/chatgpt-alternatives/whisper/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-wizardlm">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">WizardLM-2 7B</div>
+          <div class="mc-date">Microsoft Research · April 2024</div>
+        </div>
+        <div class="mc-score-badge">8.01</div>
+      </div>
+      <div class="mc-body">
+        Uses Evol-Instruct to automatically generate increasingly 
+        complex training data through 5 rounds of LLM-driven evolution. 
+        WizardLM-2 7B (Mistral base, Apache 2.0, 32K context) achieves 
+        8.01 MT-Bench. WizardCoder 34B reaches 73.2% HumanEval.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">32K context</span>
+        <span class="mc-tag">5–6 GB RAM</span>
+        <span class="mc-tag">Evol-Instruct</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-mixed">Mixed by variant</span>
+        <a href="/models/chatgpt-alternatives/wizardlm/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+    <div class="model-card mc-zephyr">
+      <div class="mc-header">
+        <div>
+          <div class="mc-name">Zephyr 7B β</div>
+          <div class="mc-date">HuggingFace · October 2023</div>
+        </div>
+        <div class="mc-score-badge">7.34</div>
+      </div>
+      <div class="mc-body">
+        HuggingFace's proof that alignment without human labellers works. 
+        Uses Direct Preference Optimisation (dDPO) with the 
+        AI-generated UltraFeedback dataset. MIT licence — the most 
+        permissive in this guide. Reference model for studying modern 
+        alignment techniques.
+      </div>
+      <div class="mc-meta">
+        <span class="mc-tag">8K context</span>
+        <span class="mc-tag">5–6 GB RAM</span>
+        <span class="mc-tag">dDPO / UltraFeedback</span>
+      </div>
+      <div class="mc-footer">
+        <span class="mc-lic lic-mit">MIT</span>
+        <a href="/models/chatgpt-alternatives/zephyr/" class="mc-link">Full guide →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Expanded catalog grid ── -->
+  <h2><span class="h2-icon">🗂️</span> Full catalog: 80+ additional private AI families</h2>
+  <p style="color:var(--muted);margin-bottom:1.5rem;">The model cards above cover the original 13 comparison families in depth. These additional families are covered on their own pages in the NoCloudGPT catalog. Each links to a full page with hardware requirements, licensing, and deployment guidance.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.75rem;margin-bottom:2.5rem;">
+    <a href="/models/llama/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Llama</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Meta's flagship. Most deployed open AI.</div></a>
+    <a href="/models/deepseek/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>DeepSeek</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Reasoning and coding. MIT licensed.</div></a>
+    <a href="/models/qwen/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Qwen</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">0.5B to 72B. Multilingual. Wide size ladder.</div></a>
+    <a href="/models/gemma/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Gemma</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Google's open AI. Runs on 2 GB.</div></a>
+    <a href="/models/mistral/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Mistral</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">European AI. Apache 2.0. 128K context.</div></a>
+    <a href="/models/phi/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Phi</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Microsoft's small-but-sharp reasoning model.</div></a>
+    <a href="/models/llama4/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Llama 4</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Vision, 10M context, MoE efficiency.</div></a>
+    <a href="/models/deepseek-r1/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>DeepSeek R1</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Shows its reasoning. Auditable chain-of-thought.</div></a>
+    <a href="/models/mixtral/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Mixtral</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">47B MoE. Near-70B quality, less compute.</div></a>
+    <a href="/models/command-r/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Command R</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Cohere RAG. Answers from your documents.</div></a>
+    <a href="/models/granite/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Granite</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">IBM-backed enterprise AI. Certified training data.</div></a>
+    <a href="/models/llava/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>LLaVA</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Open vision AI. Analyze images privately.</div></a>
+    <a href="/models/falcon/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Falcon</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">TII. Arabic-first, permissive commercial terms.</div></a>
+    <a href="/models/aya/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Aya</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Cohere. 100+ languages, not just English.</div></a>
+    <a href="/models/cogito/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Cogito</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Reasoning and agentic tool use.</div></a>
+    <a href="/models/deepseek-coder/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>DeepSeek Coder</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Private Copilot alternative. NDA-safe.</div></a>
+    <a href="/models/qwen2.5-coder/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Qwen Coder</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">40+ languages. 1.5B to 72B.</div></a>
+    <a href="/models/olmo/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>OLMo</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">Fully open: weights, data, checkpoints.</div></a>
+    <a href="/models/phi4/" style="display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--text);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><strong>Phi-4</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:0.25rem;">14B, MIT license, no GPU required.</div></a>
+    <a href="/models/" style="display:flex;align-items:center;justify-content:center;background:transparent;border:1px dashed var(--border);border-radius:var(--radius-sm);padding:0.75rem 1rem;text-decoration:none;color:var(--accent);font-weight:600;">+ 60 more families →</a>
+  </div>
+
+  <h2><span class="h2-icon">⚖️</span> How these compare to proprietary models</h2>
+
+  <div class="compare-row">
+    <a href="/models/compare/compare-vs-chatgpt/index.html" class="compare-card">
+      <div class="compare-card-icon">🤖</div>
+      <div class="compare-card-title">vs ChatGPT (GPT-4o)</div>
+      <div class="compare-card-sub">Privacy, cost, benchmark comparison. When local models match GPT-4 and when they don't.</div>
+    </a>
+    <a href="/models/compare/vs-claude/index.html" class="compare-card">
+      <div class="compare-card-icon">🧠</div>
+      <div class="compare-card-title">vs Claude 3.5 Sonnet</div>
+      <div class="compare-card-sub">Long-context performance, safety approach, and which local models come closest.</div>
+    </a>
+    <a href="/models/compare/vs-copilot/index.html" class="compare-card">
+      <div class="compare-card-icon">💻</div>
+      <div class="compare-card-title">vs GitHub Copilot</div>
+      <div class="compare-card-sub">Code completion, IDE integration, and cost analysis for local coding alternatives.</div>
+    </a>
+  </div>
+
+  <h2><span class="h2-icon">🚀</span> Getting started</h2>
+
+  <p>
+    All models on this page can be running locally in under five minutes 
+    using Ollama. The quickstart covers installation on macOS, Linux, 
+    and Windows, with hardware recommendations matched to each model.
+  </p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="lang">bash — try any model in one command</span>
+    </div>
+    <pre><span class="c-comment"># Install Ollama: https://ollama.com
+# Then pick any model from this page:</span>
+
+ollama run openchat    <span class="c-comment"># Best overall 7B — Apache 2.0</span>
+ollama run starling    <span class="c-comment"># Best 7B conversation — Apache 2.0</span>
+ollama run zephyr      <span class="c-comment"># Most permissive licence — MIT</span>
+ollama run wizardlm2   <span class="c-comment"># Complex instructions — Apache 2.0</span>
+ollama run dolphin     <span class="c-comment"># Uncensored custom agents</span>
+ollama run whisper     <span class="c-comment"># Speech-to-text — MIT</span></pre>
+  </div>
+
+  <div class="path-grid">
+    <a href="/models/deploy/lightsail-guide.html" class="path-card">
+      <div class="path-card-icon">🚀</div>
+      <div class="path-card-title">Quickstart: Ollama setup</div>
+      <div class="path-card-sub">macOS, Linux, Windows — with hardware requirements per model size.</div>
+    </a>
+    <a href="/models/compare/compare-vs-chatgpt/index.html" class="path-card">
+      <div class="path-card-icon">⚖️</div>
+      <div class="path-card-title">vs ChatGPT: full comparison</div>
+      <div class="path-card-sub">Privacy risks, benchmark gaps, and recommended local alternatives by use case.</div>
+    </a>
+    <a href="/models/compare/vs-claude/index.html" class="path-card">
+      <div class="path-card-icon">🧠</div>
+      <div class="path-card-title">vs Claude: full comparison</div>
+      <div class="path-card-sub">Long-context analysis, Constitutional AI vs open alignment methods.</div>
+    </a>
+    <a href="/models/compare/vs-copilot/index.html" class="path-card">
+      <div class="path-card-icon">💻</div>
+      <div class="path-card-title">vs Copilot: full comparison</div>
+      <div class="path-card-sub">Code-focused evaluation, IDE plugins, and WizardCoder vs Copilot benchmarks.</div>
+    </a>
+  </div>
+
+  <div class="callout callout-success">
+    <div class="callout-icon">✓</div>
+    <div class="callout-body">
+      <strong>Every model on this page runs without an internet connection</strong>
+      <p>
+        After the initial download, all inference is local. No prompts 
+        are sent to external servers. No usage data is collected. 
+        Your conversations stay on your machine. This guide exists 
+        because that privacy guarantee matters — and because the 
+        quality of open-source models now makes it practical.
+      </p>
+    </div>
+  </div>
+
+</div><script>
+  (function() {
+    const tabs = document.querySelectorAll('.deploy-tab');
+    const contents = document.querySelectorAll('.deploy-content');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active class from all tabs and contents
+        tabs.forEach(t => t.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+
+        // Add active class to clicked tab and corresponding content
+        tab.classList.add('active');
+        document.getElementById(tab.getAttribute('data-target')).classList.add('active');
+      });
+    });
+  })();
+</script>
+
+<script>
+(function () {
+  const btns  = document.querySelectorAll('.filter-btn');
+  const rows  = document.querySelectorAll('#modelTable tbody tr');
+  const count = document.getElementById('filterCount');
+
+  function applyFilter(filter) {
+    let visible = 0;
+    rows.forEach(function (row) {
+      const tags = row.getAttribute('data-tags') || '';
+      if (filter === 'all' || tags.includes(filter)) {
+        row.classList.remove('hidden');
+        visible++;
+      } else {
+        row.classList.add('hidden');
+      }
+    });
+    count.textContent = visible;
+  }
+
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      applyFilter(btn.getAttribute('data-filter'));
+    });
+  });
+})();
+</script>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Llama Models — Private AI Foundation Models for Business | NoCloudGPT</title>
+  <meta name="description" content="Deploy Meta's Llama model family on infrastructure you control. No API keys. No third-party data exposure. Private AI for business workflows, document analysis, coding assistance, and daily knowledge work — running on your server from day one.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/llama/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="border-b border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <a href="/models/" class="text-sm font-semibold text-cyan-300 hover:text-cyan-200">← Back to model catalog</a>
+            <!-- INTERNAL: hero.webp sourced from https://ollama.com/library/llama -->
+      <a href="https://ollama.com/library/llama" target="_blank" rel="noopener noreferrer" class="inline-block">
+<img
+        src="/models/llama/hero.webp"
+        alt="Llama model family — private AI deployment with NoCloudGPT"
+        width="1200"
+        height="600"
+        class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/llama" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+      <div class="mt-8 mb-6 flex h-28 w-full max-w-xs items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900 text-sm text-slate-500" style="display:none;">
+      </div>
+
+      <p class="text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">Llama Model Family</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">
+        The Private AI Foundation Most Businesses Should Start With
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg text-slate-300">
+        Meta's Llama family is one of the most widely deployed open-weight model lineages available.
+        It runs reliably across an enormous range of everyday tasks, scales from a small private server
+        to a full on-premise GPU cluster, and keeps every prompt inside infrastructure you control.
+      </p>
+      <p class="mt-4 max-w-3xl text-slate-400">
+        No subscription. No API keys routed through a third party. No uncertainty about what happens
+        when someone pastes a client brief, a medical note, or an internal strategy document into the
+        chat window.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/models/quote.html"
+           class="rounded-xl bg-cyan-300 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-200">
+          Build your deployment quote
+        </a>
+        <a href="/models/deploy/lightsail-guide.html"
+           class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">
+          Start the 90-day pilot
+        </a>
+        <a href="/models/deploy/on-premise.html"
+           class="rounded-xl border border-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-900">
+          Request on-premise installation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAIN CONTENT + SIDEBAR
+  ============================================================ -->
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <div class="grid gap-10 lg:grid-cols-[1.55fr_0.95fr]">
+
+      <!-- ── LEFT COLUMN ── -->
+      <div class="space-y-14">
+
+        <!-- SECTION 1: What this model family is -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">What this model family is</p>
+          <h2 class="mt-3 text-3xl font-black">A General-Purpose Private AI That Covers the Majority of Daily Work</h2>
+          <p class="mt-5 text-slate-300">
+            Llama is a family of open-weight large language models. Open-weight means the model weights
+            are publicly released so they can be downloaded, run locally, and deployed on hardware you own
+            or rent — without routing traffic through Meta or any third-party inference provider.
+          </p>
+          <p class="mt-4 text-slate-300">
+            The family spans a wide range of sizes, from lightweight models suitable for a single-board
+            computer or small cloud instance, to large models that benefit from a dedicated GPU server.
+            Each generation has improved instruction-following, reasoning, and context handling compared
+            to the previous one.
+          </p>
+          <p class="mt-4 text-slate-300">
+            Llama's strength is breadth. It does not hyper-specialize the way a dedicated coding model
+            or a vision model does. What it offers instead is reliable, capable general intelligence that
+            covers the majority of everyday AI tasks — writing, summarization, research, Q&amp;A, light
+            coding assistance, and document analysis — without requiring you to manage a different model
+            for each workflow.
+          </p>
+          <p class="mt-4 text-slate-300">
+            For a business that needs one dependable private AI to replace or supplement commercial tools,
+            Llama is where most deployments should begin.
+          </p>
+        </section>
+
+        <!-- SECTION 2: Who developed it -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who developed it</p>
+          <h2 class="mt-3 text-3xl font-black">Meta AI Research</h2>
+          <div class="mt-6 flex h-20 w-full max-w-xs items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900 text-sm text-slate-500">
+          </div>
+
+          <p class="mt-6 text-slate-300">
+            Llama is developed by Meta AI, the artificial intelligence research division of Meta Platforms.
+            The Llama model series was first released publicly in early 2023 and has since become one of
+            the most widely used open-weight model lineages in both research and production deployments
+            worldwide.
+          </p>
+          <p class="mt-4 text-slate-300">
+            Meta releases Llama weights under a custom license that permits commercial use subject to
+            certain conditions. NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.
+            particularly for Llama 3.x releases, as license conditions have varied across versions.
+          </p>
+          <p class="mt-4 text-slate-300">
+            NoCloudGPT is an independent deployment service. We are not affiliated with, endorsed by,
+            or partnered with Meta. We help businesses deploy Llama on their own infrastructure using
+            open-source tooling.
+          </p>
+        </section>
+
+        <!-- SECTION 3: Why teams choose it -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Why teams choose it</p>
+          <h2 class="mt-3 text-3xl font-black">Five Reasons Llama Is the Right Starting Point</h2>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">1. Genuine data privacy</h3>
+              <p class="mt-3 text-slate-400">
+                When Llama runs on your server, no prompt ever leaves your infrastructure. Not to Meta,
+                not to NoCloudGPT, not to any cloud AI provider. For legal, HR, finance, healthcare, and
+                government contracting teams, this is not a nice-to-have — it is a compliance requirement.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">2. No ongoing per-token cost</h3>
+              <p class="mt-3 text-slate-400">
+                Commercial AI APIs charge per token. At scale, those costs add up quickly and unpredictably.
+                A private Llama deployment has a predictable infrastructure cost: the server it runs on,
+                nothing else. Heavy users typically recover the deployment cost within weeks.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">3. Broad task coverage</h3>
+              <p class="mt-3 text-slate-400">
+                Writing, summarization, document review, research Q&amp;A, light coding help, internal
+                knowledge base queries — Llama handles all of these in a single deployment. For most
+                organizations, one Llama instance replaces several fragmented commercial tools.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 class="text-lg font-bold text-cyan-200">4. Right-sizeable deployment</h3>
+              <p class="mt-3 text-slate-400">
+                Llama's range of model sizes means you can start small, prove value on a modest cloud
+                instance, and scale up to on-premise GPU hardware only when actual usage justifies it.
+                You are not locked into a fixed tier from day one.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 md:col-span-2">
+              <h3 class="text-lg font-bold text-cyan-200">5. Mature ecosystem and fine-tuning track record</h3>
+              <p class="mt-3 text-slate-400">
+                Llama has been deployed, tested, fine-tuned, and extended by thousands of teams worldwide.
+                There is a large body of public work on how to configure it well, quantize it efficiently,
+                and customize it for specific domains. When you encounter a challenge, solutions are usually
+                documented — unlike proprietary models where the internals are opaque.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- SECTION: Who this model family is for -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who this model family is for</p>
+          <h2 class="mt-3 text-3xl font-black">Four Perspectives on Deploying This Family</h2>
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">👤</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Personal use</span>
+              </div>
+              <h3 class="text-base font-bold text-cyan-200">Private assistant for writing, research, and daily Q&A</h3>
+              <p class="mt-2 text-sm text-slate-400">Llama 3.1 8B on a modest home server or 4 GB Lightsail instance handles everyday writing help, document Q&A, research summarization, and learning assistance. The instruction-tuned variants work well from day one without prompt engineering expertise. Running cost is the server — no subscriptions, no usage limits.</p>
+              
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🏢</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Business &amp; team use</span>
+              </div>
+              <h3 class="text-base font-bold text-cyan-200">Replacing per-seat SaaS AI for knowledge work teams</h3>
+              <p class="mt-2 text-sm text-slate-400">Small teams find Llama covers drafting, document review, internal Q&A, and summarization well enough to handle most daily knowledge work at a flat infrastructure cost. For 5–50 person teams, the economics shift significantly once staff are using the assistant heavily enough that per-token billing adds up.</p>
+              
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">⚙️</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Developer &amp; technical use</span>
+              </div>
+              <h3 class="text-base font-bold text-cyan-200">Backbone for tools, agents, RAG pipelines, and APIs</h3>
+              <p class="mt-2 text-sm text-slate-400">Most open-source AI tooling (LangChain, LlamaIndex, Ollama API, OpenWebUI) is built and tested against Llama first. Integration patterns are the best-documented of any open family. The community fine-tune ecosystem is large, and the Llama architecture is well-understood for building reliable agentic systems.</p>
+              
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg">🔬</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Data science &amp; research</span>
+              </div>
+              <h3 class="text-base font-bold text-cyan-200">General NLP baseline, instruction-following research, and annotation tasks</h3>
+              <p class="mt-2 text-sm text-slate-400">Llama serves as a well-understood general baseline for benchmarking, instruction-following experiments, and classification or data annotation pipelines. It handles structured output reliably, which matters for systematic extraction and labeling work. The broad deployment history gives it extensive evaluation literature to compare against.</p>
+              <p class="mt-2 text-xs text-slate-500 italic">Not specialized for mathematics or code — DeepSeek Coder or Qwen Coder outperform Llama on those tasks at comparable sizes.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Best-fit workloads -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Best-fit workloads</p>
+          <h2 class="mt-3 text-3xl font-black">What to Use Llama For</h2>
+          <p class="mt-5 text-slate-300">
+            Llama performs well across a wide range of professional and personal tasks. The following
+            workloads are where most NoCloudGPT customers see immediate, measurable value.
+          </p>
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Business writing and communications</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Draft reports, rewrite customer emails, generate policy documents, prepare board summaries,
+                and produce consistent internal communications — with repeatable prompts your team can
+                reuse every day.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Document review and summarization</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Feed contracts, financial reports, regulatory filings, or lengthy internal documents into
+                Llama to produce summaries, flag key clauses, and extract structured information — all
+                without uploading files to an external service.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Internal knowledge base Q&amp;A</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                When paired with a retrieval layer (RAG), Llama becomes a private search assistant over
+                your internal documentation, HR policies, technical manuals, and institutional knowledge.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Research and analysis support</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                Analysts, researchers, and consultants use Llama to process large amounts of text, compare
+                sources, structure findings, and produce draft reports faster than manual methods allow.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Daily knowledge work across departments</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                HR, legal, operations, and finance teams use Llama for internal question answering, text
+                processing, and communications support with no setup required after the initial deployment.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-cyan-200">Home assistant and private learning</h3>
+              <p class="mt-3 text-sm text-slate-400">
+                For individuals, Llama on a home server or mini-PC provides a capable, private assistant
+                for writing, research, and learning. No subscriptions, no usage limits, no company reading
+                your conversations.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 5: Which size should you choose? -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Which size should you choose?</p>
+          <h2 class="mt-3 text-3xl font-black">Matching Llama Model Size to Your Project</h2>
+          <p class="mt-5 text-slate-300">
+            Llama is available in several parameter sizes. Larger models generally produce higher-quality
+            output but require more RAM and compute. Smaller models run on modest hardware and are faster
+            to respond, but may struggle with complex instructions or lengthy documents. NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.
+            current available Llama model sizes (e.g., 1B, 3B, 8B, 70B, and any 3.x releases) before
+            publishing.
+          </p>
+          <p class="mt-4 text-slate-300">
+            Actual performance also depends on quantization level, context length in use, concurrent
+            users, and the specific hardware you are running on. The guidance below is directional.
+            NoCloudGPT will help you size the right configuration for your workload before the pilot begins.
+          </p>
+
+          <div class="mt-6 space-y-4">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="text-lg font-bold text-white">Small models (~1B–3B parameters)</h3>
+                <span class="rounded-full bg-slate-700 px-3 py-1 text-xs font-bold text-slate-200">Starter / Private pilot</span>
+              </div>
+              <p class="mt-3 text-slate-400">
+                These models run on very modest hardware, including some consumer laptops and small cloud
+                instances with 4 GB or less of RAM. They are a useful starting point for testing a private
+                deployment workflow, but output quality and instruction-following are more limited than
+                larger models. Best for simple Q&amp;A, short text tasks, and proof-of-concept pilots where
+                proving the infrastructure matters more than peak performance.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="text-lg font-bold text-white">Medium models (~7B–8B parameters)</h3>
+                <span class="rounded-full bg-cyan-800 px-3 py-1 text-xs font-bold text-cyan-100">Practical default</span>
+              </div>
+              <p class="mt-3 text-slate-400">
+                The 8B range is where most NoCloudGPT business deployments begin. These models run on a
+                cloud instance with 8–16 GB of RAM, respond at a usable speed for interactive work, and
+                produce noticeably better results than smaller models across writing, summarization, and
+                analysis tasks. This is the recommended tier for teams that are moving from a commercial
+                AI tool to a private deployment and need daily-use quality without GPU hardware.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="text-lg font-bold text-white">Large models (~70B parameters)</h3>
+                <span class="rounded-full bg-violet-800 px-3 py-1 text-xs font-bold text-violet-100">GPU / On-premise planning</span>
+              </div>
+              <p class="mt-3 text-slate-400">
+                The 70B size produces output that is competitive with strong commercial models on many
+                tasks. It requires a dedicated GPU server or a well-specified on-premise machine. This
+                tier is appropriate for organizations with high-volume workloads, demanding document
+                analysis tasks, or performance requirements that a smaller model cannot meet. Plan for
+                a proper hardware conversation before committing to this tier.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        
+
+        <!-- SECTION: Licensing information (improved) -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Licensing information</p>
+          <h2 class="mt-3 text-3xl font-black">License Summary</h2>
+          <p class="mt-5 text-slate-300">Llama models use custom community licenses that vary by generation. Most commercial use is permitted, but each version has specific conditions. The Llama 3 license includes a notable provision: if your product or service reaches 700 million monthly active users, you must request a separate commercial license from Meta. Verify the current terms for the specific generation you are deploying.</p>
+          <div class="mt-5 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200">
+                <tr>
+                  <th class="px-4 py-3">Model / generation</th>
+                  <th class="px-4 py-3">License</th>
+                  <th class="px-4 py-3">Commercial use</th>
+                  <th class="px-4 py-3">Verify</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr><td class="px-4 py-3  font-semibold text-white">Llama 2 (all sizes)</td><td class="px-4 py-3">Llama 2 Community License</td><td class="px-4 py-3"><span class="text-green-400">✓ Permitted</span></td><td class="px-4 py-3"><a href="https://huggingface.co/meta-llama/Llama-2-7b-hf" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">meta-llama/Llama-2-7b-hf →</a></td></tr>
+<tr><td class="px-4 py-3  font-semibold text-white">Llama 3 / 3.1 / 3.2</td><td class="px-4 py-3">Llama 3 Community License</td><td class="px-4 py-3"><span class="text-amber-400">Verify scope</span></td><td class="px-4 py-3"><a href="https://huggingface.co/meta-llama/Meta-Llama-3-8B" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">meta-llama/Meta-Llama-3-8B →</a></td></tr>
+<tr><td class="px-4 py-3  font-semibold text-white">Llama 3.3 70B</td><td class="px-4 py-3">Llama 3.3 Community License</td><td class="px-4 py-3"><span class="text-amber-400">Verify scope</span></td><td class="px-4 py-3"><a href="https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">meta-llama/Llama-3.3-70B-Instruct →</a></td></tr>
+<tr><td class="px-4 py-3  font-semibold text-white">Llama 4 Scout / Maverick</td><td class="px-4 py-3">Confirm at time of deployment</td><td class="px-4 py-3"><span class="text-amber-400">Verify scope</span></td><td class="px-4 py-3"><a href="https://huggingface.co/meta-llama" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">meta-llama org page →</a></td></tr>
+
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-xs text-slate-500">The 700M MAU threshold in Llama 3's license is rarely relevant for NoCloudGPT deployments (private internal use). License information sourced from Hugging Face model cards. Always verify current terms before commercial deployment. NoCloudGPT is not a legal advisor.</p>
+        </section>
+
+        <!-- SECTION: Available model sizes (Phase 4 — quote links planning) -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Available model sizes</p>
+          <h2 class="mt-3 text-3xl font-black">Sizes Available for Private Deployment</h2>
+          <p class="mt-5 text-slate-300">
+            The following sizes are currently available through Ollama for private deployment.
+            NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.
+            NoCloudGPT will confirm hardware requirements and select the right quantization before your pilot begins.
+          </p>
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200">
+                <tr>
+                  <th class="px-4 py-3">Model</th>
+                  <th class="px-4 py-3">Deployment tier</th>
+                  <th class="px-4 py-3">Best for</th>
+                  <th class="px-4 py-3"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Llama 3.1 8B</td>
+                  <td class="px-4 py-3">Starter AI — 4–8 GB</td>
+                  <td class="px-4 py-3">Everyday assistant, writing, Q&A</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Llama 3.1 70B</td>
+                  <td class="px-4 py-3">Heavy AI — GPU required</td>
+                  <td class="px-4 py-3">Complex reasoning, demanding analysis</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Llama 3.3 70B</td>
+                  <td class="px-4 py-3">Heavy AI — GPU required</td>
+                  <td class="px-4 py-3">Dec 2024 quality upgrade at 70B</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs">Get quote →</a></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Llama 4 Scout</td>
+                  <td class="px-4 py-3">Heavy AI — 20+ GB GPU</td>
+                  <td class="px-4 py-3">Vision + long-context support to confirm</td>
+                  <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs">Get quote →</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-xs text-slate-500">
+            Detailed model-size planning, pull commands, quantization guidance, and deployment pricing can be reviewed during NoCloudGPT scoping.
+            <!-- INTERNAL: Verify Link each row to individual model-size pages when created before publishing. -->
+          </p>
+        </section>
+
+        <!-- SECTION 6: Hardware and deployment reality -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Hardware and deployment reality</p>
+          <h2 class="mt-3 text-3xl font-black">What You Actually Need to Run Llama</h2>
+          <p class="mt-5 text-slate-300">
+            RAM, response speed, and the number of users a deployment can support all vary depending on
+            the model size you choose, the quantization level applied, how long your context windows are,
+            and how many users are active at the same time. There is no single answer that fits every
+            deployment. The table below gives directional guidance.
+          </p>
+
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-950 text-cyan-200">
+                <tr>
+                  <th class="px-4 py-3">Deployment tier</th>
+                  <th class="px-4 py-3">Typical model fit</th>
+                  <th class="px-4 py-3">Best use case</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Lightsail 4 GB</td>
+                  <td class="px-4 py-3">Small models at Q4/Q5 quantization</td>
+                  <td class="px-4 py-3">Single-user pilots. Proving the infrastructure. Light tasks only.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Lightsail 8–16 GB</td>
+                  <td class="px-4 py-3">8B model at Q4/Q5 quantization</td>
+                  <td class="px-4 py-3">Small business daily use. Interactive response times. Recommended starting tier for teams.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Entry GPU server</td>
+                  <td class="px-4 py-3">8B at full precision or early 70B at quantized</td>
+                  <td class="px-4 py-3">Higher-quality output. Faster responses. Multi-user workloads where responsiveness matters.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">On-premise server</td>
+                  <td class="px-4 py-3">Any size — spec to workload</td>
+                  <td class="px-4 py-3">Complete physical control. Strict data residency. Full-team production deployment.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="mt-5 text-slate-400 text-sm">
+            Most customers start on a Lightsail 8 GB instance to validate workflows, then move to
+            on-premise hardware once usage patterns are established. NoCloudGPT guides this transition
+            as part of the deployment service.
+          </p>
+        </section>
+
+        <!-- SECTION 7: When to choose another model -->
+        <section>
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Honest guidance</p>
+          <h2 class="mt-3 text-3xl font-black">When to Choose a Different Model Instead</h2>
+          <p class="mt-5 text-slate-300">
+            Llama is a strong general-purpose starting point, but it is not always the best choice for
+            every specific use case. Here is where to consider alternatives.
+          </p>
+          <div class="mt-6 space-y-4">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">Your primary use case is software development or code review</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Code Llama, DeepSeek Coder, and Qwen Coder are purpose-built for software engineering
+                tasks and typically outperform a general Llama model on complex code generation, debugging,
+                and code review at equivalent sizes.
+                <a href="/models/codellama/" class="ml-1 text-cyan-300 hover:text-cyan-200">See Code Llama →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">You need advanced mathematical or scientific reasoning</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                DeepSeek's reasoning-focused models and Qwen's technical variants are often better choices
+                for structured reasoning, math, and technical problem-solving workloads.
+                <a href="/models/deepseek/" class="ml-1 text-cyan-300 hover:text-cyan-200">See DeepSeek →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">Your workloads are primarily multilingual</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Qwen's model family has been specifically optimized for Chinese and multilingual tasks and
+                may outperform Llama in those settings.
+                <a href="/models/qwen/" class="ml-1 text-cyan-300 hover:text-cyan-200">See Qwen →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">You need to analyze images or documents with visuals</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Base Llama models do not process images. For vision-language tasks — reading screenshots,
+                analyzing diagrams, extracting data from scanned documents — consider LLaVA or a
+                multimodal-capable model variant.
+                <a href="/models/llava/" class="ml-1 text-cyan-300 hover:text-cyan-200">See LLaVA →</a>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+              <h3 class="text-base font-bold text-amber-300">You need private semantic search or document retrieval</h3>
+              <p class="mt-2 text-sm text-slate-400">
+                Llama is a generative model, not an embedding model. For building private search over
+                documents, you need a dedicated embedding model alongside or instead of a generative model.
+                <a href="/models/#embeddings" class="ml-1 text-cyan-300 hover:text-cyan-200">See Embeddings →</a>
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 8: Deploy this model with NoCloudGPT -->
+        <section class="rounded-3xl border border-cyan-500/30 bg-cyan-950/40 p-8 md:p-10">
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Deploy with NoCloudGPT</p>
+          <h2 class="mt-3 text-3xl font-black">Start Your Private Llama Deployment</h2>
+          <p class="mt-5 text-slate-300">
+            NoCloudGPT's 90-day Lightsail pilot includes full setup, model configuration, and access
+            to OpenWebUI — the interface your team will actually use. Most installations are live within
+            one business day. On-premise installations are available for organizations with existing
+            hardware or strict data residency requirements.
+          </p>
+          <p class="mt-4 text-slate-300">
+            We help you choose the right model size and quantization for your workload, configure the
+            system prompt and access controls, and make sure the first session is actually useful rather
+            than a blank prompt box.
+          </p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <a href="/models/quote.html"
+               class="rounded-2xl bg-cyan-300 p-5 text-center font-bold text-slate-950 hover:bg-cyan-200">
+              Build your deployment quote
+            </a>
+            <a href="/models/deploy/lightsail-guide.html"
+               class="rounded-2xl border border-slate-600 p-5 text-center font-bold text-white hover:bg-slate-900">
+              Start the 90-day pilot
+            </a>
+            <a href="/models/deploy/on-premise.html"
+               class="rounded-2xl border border-slate-600 p-5 text-center font-bold text-white hover:bg-slate-900">
+              Request on-premise installation
+            </a>
+          </div>
+        </section>
+
+      </div>
+      <!-- ── END LEFT COLUMN ── -->
+
+      <!-- ── RIGHT SIDEBAR ── -->
+      <aside class="space-y-6 lg:sticky lg:top-8 lg:self-start">
+
+        <!-- Quick-reference card -->
+        <div class="rounded-3xl border border-cyan-500/30 bg-cyan-950/60 p-7">
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Quick reference</p>
+          <h2 class="mt-3 text-2xl font-black">Llama deployment</h2>
+          <p class="mt-3 text-sm text-cyan-50">
+            General-purpose private AI for writing, document analysis, research, operations, and
+            daily knowledge work across business and home environments.
+          </p>
+          <dl class="mt-5 space-y-3 text-sm">
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Developer</dt>
+              <dd class="font-semibold text-white">Meta AI</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Model type</dt>
+              <dd class="font-semibold text-white">General LLM</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Sizes available</dt>
+              <dd class="font-semibold text-white">NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">Starter tier</dt>
+              <dd class="font-semibold text-white">Lightsail 8 GB</dd>
+            </div>
+            <div class="flex justify-between border-b border-cyan-900 pb-2">
+              <dt class="text-slate-400">License</dt>
+              <dd class="font-semibold text-white">NoCloudGPT will confirm current model availability, license terms, tags, and hardware fit before deployment begins.</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-400">Vision support</dt>
+              <dd class="font-semibold text-white">Not in base models</dd>
+            </div>
+          </dl>
+          <a href="/models/quote.html"
+             class="mt-6 block rounded-xl bg-cyan-300 px-5 py-3 text-center font-bold text-slate-950 hover:bg-cyan-200">
+            Build a Llama quote
+          </a>
+        </div>
+
+        <!-- Best-fit workloads -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Best-fit workloads</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Business writing and communications</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Document review and summarization</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Internal knowledge base Q&amp;A</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Research and analysis support</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Daily HR, legal, and operations work</li>
+            <li class="flex gap-2"><span class="text-cyan-400">✓</span> Home assistant and private learning</li>
+          </ul>
+        </div>
+
+        <!-- INTERNAL: Verify final model artwork before publishing. -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Model artwork</h3>
+          <!-- INTERNAL: Verify Replace with final Llama family card artwork before publishing. -->
+          <div class="mt-4 flex h-32 w-full items-center justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-950 text-xs text-slate-500 text-center px-4">
+          </div>
+        </div>
+
+        <!-- Related pages -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-7">
+          <h3 class="text-base font-bold uppercase tracking-widest text-slate-400">Related pages</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/codellama/">Code Llama — private coding assistant</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/deepseek/">DeepSeek — reasoning and technical work</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/qwen/">Qwen — multilingual and broad coverage</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/mistral/">Mistral — efficient European open models</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/llava/">LLaVA — vision and image understanding</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/#embeddings">Embeddings — private search and RAG</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/deploy/lightsail-guide.html">90-day Lightsail pilot guide</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/deploy/on-premise.html">On-premise Linux installation</a></li>
+          </ul>
+        </div>
+
+      </aside>
+      <!-- ── END SIDEBAR ── -->
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER NOTE
+  ============================================================ -->
+  <footer class="border-t border-slate-800 bg-slate-950 px-6 py-10 text-center text-sm text-slate-500">
+    <p>NoCloudGPT is an independent deployment service. All model names and trademarks are the property of their respective developers. NoCloudGPT is not affiliated with or endorsed by Meta, Meta AI, or any model developer referenced on this page.</p>
+  
+  <!-- ============================================================
+       LICENSING DISCLAIMER
+  ============================================================ -->
+  </footer>
+
+
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section class="border-t border-slate-800 bg-slate-900 px-6 py-8">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Artwork and source references</p>
+      <div class="mt-4 grid gap-4 text-xs text-slate-500 md:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <p class="font-semibold text-slate-400">Hero image</p>
+          <p class="mt-1">AI-generated abstract artwork created for NoCloudGPT. Original work, no third-party license required.</p>
+          <!-- INTERNAL: Verify Replace with licensed photo from Unsplash when available before publishing. -->
+          <!-- Unsplash search reference: https://unsplash.com/s/photos/private-ai-server -->
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Developer reference</p>
+          <p class="mt-1">Llama is developed by <a href="https://ai.meta.com/llama/" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">Meta AI</a>. NoCloudGPT is an independent deployment service and is not affiliated with or endorsed by Meta AI.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-400">Model catalog reference</p>
+          <p class="mt-1">See the <a href="https://ollama.com/library/llama" target="_blank" rel="noopener" class="text-cyan-600 hover:text-cyan-500">Ollama library page for Llama</a> for current model tags, sizes, and release notes.</p>
+          <!-- card.webp, sidebar.webp, og.webp: TODO — see models/artwork-sources.md -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

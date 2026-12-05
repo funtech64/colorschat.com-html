@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>ShieldGemma — Private AI Safety and Content Classification | NoCloudGPT</title>
+  <meta name="description" content="Deploy ShieldGemma privately with NoCloudGPT. Google's open safety classifier evaluates AI outputs for harmful content — running on your infrastructure, classifying without sending conversations to Google.">
+  <link rel="canonical" href="https://nocloudgpt.com/models/shieldgemma/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/brand/brand-mark.png">
+  <meta property="og:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nocloudgpt.com/brand/colors-chat-workspace.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/chrome.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="ecosystem-bar" data-spectrum-chrome="1">
+  <div class="ecosystem-inner">
+    <span class="ecosystem-label">COLORS.chat network</span>
+    <div>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-spectrum-header="1">
+  <div class="nav-wrap">
+    <a href="/" class="lockup" aria-label="COLORS.chat via NoCloudGPT">
+      <span class="spectrum-mark" aria-hidden="true"></span>
+      <span class="lockup-text">
+        <strong class="wordmark">COLORS.chat</strong>
+        <span>Private deployment · NoCloudGPT</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/software.html">Product</a>
+      <a href="/models/deploy/">Deploy</a>
+      <a href="/models/" aria-current="page">Models</a>
+      <a href="/pricing.html">Licensing</a>
+      <a href="/services.html">Services</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-primary" href="https://colors.chat" target="_blank" rel="noopener">Order now</a>
+    </nav>
+  </div>
+</header>
+<aside class="catalog-artwork-rail" data-spectrum-artwork="1">
+  <figure>
+    <img src="/brand/colors-chat-workspace.jpg" width="1400" height="933" alt="COLORS.chat workspace with Spectrum Mark and gradient wordmark">
+  </figure>
+  <div>
+    <p class="eyebrow">COLORS.chat artwork</p>
+    <p>These models run in the <strong>COLORS.chat</strong> workspace — on your Mac, your Linux server, or your cloud. COLORS.chat, powered by colorsXUI.</p>
+  </div>
+</aside>
+
+<header class="border-b border-slate-800 bg-slate-950">
+<!-- INTERNAL: hero.webp sourced from https://ollama.com/library/shieldgemma -->
+      <a href="https://ollama.com/library/shieldgemma" target="_blank" rel="noopener noreferrer" class="inline-block">
+        <img
+          src="/models/shieldgemma/hero.webp"
+          alt="shieldgemma model family hero"
+          width="1200"
+          height="600"
+          class="mt-8 mb-2 w-full max-w-xs rounded-2xl object-cover"
+        />
+      </a>
+      <p class="mb-6 text-xs text-slate-500">Source: <a href="https://ollama.com/library/shieldgemma" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-400">Ollama</a></p>
+
+    <div class="mx-auto max-w-6xl px-6 py-12">
+      <a href="/models/" class="text-sm font-semibold text-cyan-300">← Back to model menu</a>
+      <p class="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-cyan-300">ShieldGemma</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">ShieldGemma — AI Safety Classification That Runs on Your Infrastructure, Not Google's</h1>
+  <!-- INTERNAL: Verify Add hero.webp — see models/artwork-sources.md, row: shieldgemma before publishing. -->
+
+      <p class="mt-6 max-w-3xl text-lg text-slate-300">ShieldGemma is Google's open safety classifier — a model specifically trained to evaluate whether AI inputs and outputs contain harmful content across defined safety categories. Deploy it as a local guardrail layer in your private AI pipeline without routing user conversations to an external safety service.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/models/quote.html" class="rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+        <a href="/models/deploy/lightsail-guide.html" class="rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:bg-slate-900">Start the 90-day Lightsail pilot</a>
+        <a href="/models/deploy/on-premise.html" class="rounded-xl border border-slate-700 px-5 py-3 font-bold text-white hover:bg-slate-900">Request on-premise installation</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <section class="grid gap-8 lg:grid-cols-[1.55fr_0.95fr]">
+      <article class="rounded-3xl border border-slate-800 bg-slate-900 p-8 md:p-10">
+
+        <p class="text-slate-300">When an organization deploys a private AI system — whether a customer service chatbot, an internal assistant, a content moderation tool, or a public-facing product — they take on responsibility for what that system outputs. A private LLM running on your infrastructure has no external safety layer. The model's own alignment training is the only guardrail, and for most open-weight models, that alignment is imperfect and variable across different prompt patterns.</p>
+        <p class="mt-4 text-slate-300">ShieldGemma provides a second layer of defense. It is a 2B to 9B classifier — trained specifically to evaluate text for harmful content across Google's defined safety taxonomy — that can be inserted into an AI pipeline as an input filter, output filter, or both. Before a user's message reaches your main LLM, ShieldGemma can evaluate it for prompt injection attempts, jailbreak patterns, and harmful content requests. Before the LLM's response reaches the user, ShieldGemma can evaluate it for dangerous instructions, sexually explicit content, harassment, and other defined harm categories. If the classifier flags a message, the pipeline can route it to a refusal response, a human review queue, or simply log it for analysis.</p>
+        <p class="mt-4 text-slate-300">The critical differentiator for private AI deployments is that ShieldGemma runs on your infrastructure. Using an external safety API — even Google's own Perspective API or similar services — means every user conversation, including the sensitive context that often surrounds harmful content requests, passes through a third-party server. For applications handling legally privileged conversations, confidential business discussions, or any personal information, this creates the same privacy exposure that motivated the private AI deployment in the first place. ShieldGemma eliminates this by running the safety classification entirely locally.</p>
+
+        <h2 class="mt-10 text-3xl font-black">What ShieldGemma Classifies</h2>
+        <p class="mt-5 text-slate-300">ShieldGemma is trained against a specific set of harm categories derived from Google's safety policy framework. Understanding what it classifies — and what it does not — is important for building accurate expectations about what a ShieldGemma deployment will and will not catch.</p>
+        <p class="mt-4 text-slate-300">The primary classification categories include: dangerous content (instructions for weapons, self-harm, or illegal activities that could enable real-world harm), sexually explicit content (material inappropriate for general audiences), harassment and hate speech (targeted personal attacks and content denigrating protected groups), and prompt injection attacks (attempts to override or manipulate the system's instructions through user input). ShieldGemma can evaluate both the input side — what a user sends — and the output side — what the AI generates in response.</p>
+        <p class="mt-4 text-slate-300">What ShieldGemma does not replace: it is a classifier, not a comprehensive ethical review system. It evaluates against defined categories and will not catch every possible harmful output — particularly subtle manipulation, factually incorrect but not overtly harmful content, or harms specific to domain contexts it was not trained on. It is one layer in a defense-in-depth approach to AI safety, not a complete solution.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Where ShieldGemma Consistently Delivers</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Input filtering for customer-facing AI</h3>
+            <p class="mt-3 text-slate-400">Before user messages reach your main LLM, ShieldGemma screens for prompt injection attempts, jailbreak patterns, and overtly harmful requests. The classification adds minimal latency (ShieldGemma 2B processes in under a second) while catching the highest-risk input patterns before they consume expensive main model inference.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Output validation before delivery</h3>
+            <p class="mt-3 text-slate-400">ShieldGemma evaluates LLM outputs before they are sent to users, flagging responses containing dangerous instructions, explicit content, or harassment. For applications using open-weight models without strong safety alignment — or models where jailbreaks are a known risk — output filtering provides a backstop against the most damaging failures.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Audit logging and compliance evidence</h3>
+            <p class="mt-3 text-slate-400">ShieldGemma classification results, logged with conversation IDs and timestamps, create an auditable record of safety decisions in your AI system. For organizations subject to AI Act compliance requirements, internal governance reviews, or litigation discovery, this log demonstrates that a safety layer was operating and what it classified.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Replacing external moderation APIs</h3>
+            <p class="mt-3 text-slate-400">Organizations currently using OpenAI's moderation endpoint, Perspective API, or similar cloud safety services can replace those API calls with local ShieldGemma inference. The privacy improvement is significant — no conversation content leaves the network — and the per-classification cost drops to infrastructure cost alone.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Multi-tenant platform guardrails</h3>
+            <p class="mt-3 text-slate-400">SaaS platforms offering AI features to customers need a safety layer that operates on customer data without exposing that data to third parties. Private ShieldGemma deployment provides safety classification for every tenant's conversations on the platform's own infrastructure, keeping customer data fully contained.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 class="text-xl font-bold text-cyan-200">Research and red-team evaluation</h3>
+            <p class="mt-3 text-slate-400">Security researchers and AI safety teams evaluating model vulnerabilities can use ShieldGemma to systematically classify outputs across adversarial test suites without sending potentially sensitive test prompts to external APIs. The local deployment allows unrestricted red-team testing against the classifier itself and against the main model combination.</p>
+          </div>
+        </div>
+
+        <!-- SECTION: Who this model family is for -->
+        <p class="text-sm font-bold uppercase tracking-widest text-cyan-400">Who this model family is for</p>
+        <h2 class="mt-3 text-3xl font-black">Who This Model Family is For</h2>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">👤</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Personal use</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">ShieldGemma is not a chatbot — it does not write, answer questions, or generate text. Its only role is to act as a safety classifier. For personal use, it is only relevant if you are building your own private AI setup and want an automated filter that flags toxic, harmful, or unsafe content before it reaches you. Most individuals will not need it unless they are actively constructing a custom moderation pipeline.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">🏢</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Business / team use</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">This is where ShieldGemma delivers real value. If your organization runs a private AI assistant (for employees or customers) and you need to moderate both user inputs and model outputs without sending data to a third-party moderation service, ShieldGemma gives you a self-hosted safety layer. It is especially useful for customer-facing tools, internal knowledge systems, or any deployment where you must catch hate speech, harassment, sexually explicit content, or dangerous instructions while keeping all data inside your own infrastructure.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">⚙️</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Developer &amp; technical use</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">Developers use ShieldGemma as a guard model placed in front of or alongside a generative model (such as Gemma, Llama, Mistral, or Qwen). It evaluates text against defined harm categories and returns a clear safety judgment with a probability score. You can then programmatically block, flag, log, or escalate the content. Because it is a focused classifier rather than a general LLM, integration is predictable and lightweight.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-lg">🔬</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Data science &amp; research</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-400">Researchers studying content safety, moderation reliability, or adversarial prompting will find ShieldGemma a transparent and reproducible baseline. You can benchmark its performance against your own labeled datasets, tune decision thresholds, and audit how well your generative models behave across the four standard harm categories. It is particularly useful for building internal safety evaluations in an offline, auditable environment.</p>
+          </div>
+        </div>
+
+        <!-- SECTION: Licensing information -->
+        <p class="mt-10 text-sm font-bold uppercase tracking-widest text-cyan-400">Licensing information</p>
+        <h2 class="mt-3 text-3xl font-black">Licensing Information</h2>
+        <p class="mt-5 text-slate-300">ShieldGemma is released by Google under the <strong class="text-white">Gemma Terms of Use</strong>. This license permits commercial use, including deploying ShieldGemma as a moderation layer in commercial products and internal systems, provided you comply with Google's Prohibited Use Policy.</p>
+        <p class="mt-4 text-slate-300">The license is more permissive than many closed models but is not a standard open-source license like Apache 2.0. You must pass the use restrictions forward if you redistribute the model.</p>
+        <p class="mt-5 text-slate-300"><strong class="text-white">Official model card:</strong></p>
+        <ul class="mt-2 list-disc space-y-2 pl-5 text-slate-300">
+          <li><a href="https://huggingface.co/google/shieldgemma-2b" target="_blank" rel="noopener" class="text-cyan-300 hover:text-cyan-200">google/shieldgemma-2b on Hugging Face</a></li>
+        </ul>
+        <div class="mt-5 rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5">
+          <p class="text-sm text-slate-300"><strong class="text-amber-300">Disclaimer:</strong> NoCloudGPT provides this licensing summary as a convenience reference only. It does not constitute legal advice. License terms can change. Always review the official model card and consult your legal counsel before deploying any model in a commercial or regulated context.</p>
+        </div>
+
+        <!-- SECTION: Available model sizes -->
+        <p class="mt-10 text-sm font-bold uppercase tracking-widest text-cyan-400">Available model sizes</p>
+        <h2 class="mt-3 text-3xl font-black">Available Model Sizes</h2>
+        <!-- INTERNAL: Verify Create individual model size detail pages for shieldgemma-2b, shieldgemma-9b, and shieldgemma-27b with threshold tuning guidance and benchmark data before publishing. -->
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200">
+              <tr>
+                <th class="px-4 py-3">Model Size</th>
+                <th class="px-4 py-3">Ollama Tag</th>
+                <th class="px-4 py-3">Recommended NoCloudGPT Tier</th>
+                <th class="px-4 py-3">Notes</th>
+                <th class="px-4 py-3"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-900 text-slate-300">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">ShieldGemma 2B</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">shieldgemma:2b</code></td>
+                <td class="px-4 py-3">Starter</td>
+                <td class="px-4 py-3">Lightweight guard model. Best for high-throughput input/output screening where low latency matters most.</td>
+                <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">ShieldGemma 9B</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">shieldgemma:9b</code></td>
+                <td class="px-4 py-3">Standard / Professional</td>
+                <td class="px-4 py-3">Stronger classification accuracy on nuanced or borderline content. A solid default for most production moderation pipelines.</td>
+                <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-white">ShieldGemma 27B</td>
+                <td class="px-4 py-3"><code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-200">shieldgemma:27b</code></td>
+                <td class="px-4 py-3">Professional / Enterprise</td>
+                <td class="px-4 py-3">Highest accuracy for subtle or context-dependent harm detection. Best when moderation quality is critical.</td>
+                <td class="px-4 py-3"><a href="/models/quote.html" class="text-cyan-300 hover:text-cyan-200 text-xs whitespace-nowrap">Get quote →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-5 rounded-2xl border border-slate-800 bg-slate-950 p-5">
+          <p class="text-sm text-slate-300"><strong class="text-white">Note:</strong> ShieldGemma is a <strong class="text-white">safety classifier</strong>, not a generative model. It evaluates text and returns safety signals. You decide what action to take (block, flag, log, etc.) in your own application logic.</p>
+        </div>
+
+        <p class="mt-5 text-slate-300">ShieldGemma 2B is small enough to co-deploy on the same instance as a primary LLM without meaningful memory competition on a 16 GB or larger deployment. For high-throughput applications, a dedicated ShieldGemma instance with a load-balanced API endpoint scales independently from the main model, allowing safety classification capacity to be adjusted separately from generation capacity.</p>
+
+        <h2 class="mt-10 text-3xl font-black">Deploy ShieldGemma on Your Infrastructure</h2>
+        <p class="mt-5 text-slate-300">NoCloudGPT configures ShieldGemma as part of a complete private AI deployment — co-deployed with your primary model or on a dedicated safety classification instance with API integration into your existing AI pipeline. Logging configuration, threshold tuning, and integration with human review workflows are available for regulated industry deployments.</p>
+        <div class="mt-6 grid gap-3 md:grid-cols-3">
+          <a href="/models/quote.html" class="rounded-2xl bg-cyan-300 p-5 font-bold text-slate-950 hover:bg-cyan-200">Build your deployment quote</a>
+          <a href="/models/deploy/lightsail-guide.html" class="rounded-2xl border border-slate-700 p-5 font-bold text-white hover:bg-slate-950">Start the 90-day Lightsail pilot</a>
+          <a href="/models/deploy/on-premise.html" class="rounded-2xl border border-slate-700 p-5 font-bold text-white hover:bg-slate-950">Request on-premise installation</a>
+        </div>
+      </article>
+
+      <aside class="space-y-6">
+        <div class="rounded-3xl border border-cyan-500/30 bg-cyan-950/60 p-8">
+          <p class="text-sm font-bold uppercase tracking-widest text-cyan-200">ShieldGemma deployment</p>
+          <h2 class="mt-3 text-3xl font-black">AI safety classification that never phones home. Your guardrail. Your infrastructure.</h2>
+          <p class="mt-4 text-cyan-50">ShieldGemma runs your safety layer locally — classifying inputs and outputs without routing user conversations through Google or any external service. Real guardrails for private AI deployments.</p>
+          <a href="/models/quote.html" class="mt-6 inline-block rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Build a ShieldGemma quote</a>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Best-fit workloads</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li>Customer-facing AI safety layer</li>
+            <li>Replacing cloud moderation APIs</li>
+            <li>AI Act compliance evidence</li>
+            <li>Multi-tenant platform guardrails</li>
+            <li>Output validation before delivery</li>
+            <li>Red-team and adversarial evaluation</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Key differentiators</h3>
+          <ul class="mt-4 space-y-3 text-slate-300">
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Classifies inputs and outputs independently</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>No conversation data leaves your network</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>2B variant co-deploys on existing instance</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Auditable classification logs for compliance</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 text-cyan-400">✓</span><span>Google's safety taxonomy — well-documented categories</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-bold">Related pages</h3>
+          <ul class="mt-4 space-y-3">
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/llama-guard-3/">Llama Guard 3</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/granite-guardian/">Granite Guardian</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/bespoke-minicheck/">Bespoke-Minicheck</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/gemma/">Gemma family</a></li>
+            <li><a class="text-cyan-300 hover:text-cyan-200" href="/models/quote.html">Get a deployment quote</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="mt-16 border-t border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-6xl px-6 py-10 text-sm text-slate-500">
+      <p>© 2025 NoCloudGPT. Private AI deployment on Amazon Lightsail and on-premise Linux servers.</p>
+      <p class="mt-2">
+        <a href="/" class="text-cyan-400 hover:text-cyan-300">Home</a> ·
+        <a href="/models/" class="text-cyan-400 hover:text-cyan-300">Model menu</a> ·
+        <a href="/models/quote.html" class="text-cyan-400 hover:text-cyan-300">Get a quote</a>
+      </p>
+    </div>
+  </footer>
+  <!-- ============================================================
+       ARTWORK AND SOURCE REFERENCES
+  ============================================================ -->
+  <section style="border-top:1px solid #1e293b; background:#0f172a; padding:2rem 1.5rem; margin-top:3rem;">
+    <div style="max-width:56rem; margin:0 auto; font-size:0.75rem; color:#64748b;">
+      <p style="font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Artwork and source references</p>
+      <div style="display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Hero image</p>
+          
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Developer reference</p>
+          <p style="margin-top:0.25rem;">ShieldGemma is developed by <a href="https://deepmind.google/models/gemma/" target="_blank" rel="noopener" style="color:#67e8f9;">Google DeepMind</a>. NoCloudGPT is an independent deployment service not affiliated with Google DeepMind.</p>
+        </div>
+        <div>
+          <p style="font-weight:600; color:#94a3b8;">Model catalog</p>
+          <p style="margin-top:0.25rem;">See <a href="https://ollama.com/library/shieldgemma" target="_blank" rel="noopener" style="color:#67e8f9;">Ollama library: shieldgemma</a> for current tags and sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="site-footer" data-spectrum-footer="1">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="lockup" style="margin-bottom:0.8rem;">
+        <span class="spectrum-mark" aria-hidden="true"></span>
+        <span class="lockup-text">
+          <strong class="wordmark">COLORS.chat</strong>
+          <span>via NoCloudGPT</span>
+        </span>
+      </a>
+      <p>Colorado, USA · Remote services available · In-person: Denver Metro Area only</p>
+      <p>© 2026 NoCloudGPT · COLORS.chat, powered by colorsXUI</p>
+    </div>
+    <div>
+      <h3>Network</h3>
+      <a href="https://colorschat.com" target="_blank" rel="noopener">colorschat.com · YouTube</a>
+      <a href="https://colors.chat" target="_blank" rel="noopener">colors.chat · Order now</a>
+      <a href="https://terminal.glass" target="_blank" rel="noopener">terminal.glass · Deploy</a>
+      <a href="https://terminal.glass/pricing/" target="_blank" rel="noopener">Glass License pricing</a>
+    </div>
+    <div>
+      <h3>This site</h3>
+      <a href="/software.html">Product</a>
+      <a href="/models/">Model catalog</a>
+      <a href="/models/deploy/">Deployment guides</a>
+      <a href="/pricing.html">Licensing overview</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
